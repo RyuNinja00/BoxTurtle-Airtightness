@@ -1,0 +1,21 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: humidity_log.csv>
+index,test,local_timestamp,elapsed_min_from_test_or_dryer_start,temp_c,rh_pct,absolute_humidity_g_m3,equiv_rh_at_18_4_c_pct,notes
+0,A,2026-12-05,-1.0,18.4,17,2.6679,17.0,"Before removing sieves; -1 is marker, not elapsed time"
+1,A,2026-12-05,0.0,18.5,24,3.7889,24.142,No desiccant/filament
+2,A,2026-12-05,5.0,18.5,25,3.9467,25.148,No desiccant/filament
+3,A,2026-12-05,15.0,18.8,25,4.0173,25.598,No desiccant/filament
+4,A,2026-12-05,30.0,17.5,31,4.6117,29.386,No desiccant/filament
+5,A,2026-12-05,60.0,15.0,34,4.3511,27.725,No desiccant/filament
+6,A,2026-12-05,120.0,13.4,37,4.2932,27.356,No desiccant/filament
+7,A,2026-12-05,240.0,13.5,42,4.9035,31.245,No desiccant/filament
+8,B,2026-12-05 18:25,0.0,13.5,42,4.9035,31.245,Dryer start
+9,B,2026-12-05 ,,14.5,37,4.5929,29.266,First check; exact elapsed unknown
+10,B,2026-12-05 18:40,15.0,20.2,30,5.2336,33.349,
+11,B,2026-12-05 18:55,30.0,23.0,24,4.9216,31.36,
+12,B,2026-12-05 19:28,63.0,25.9,22,5.3143,33.863,
+13,B,2026-12-05 19:53,88.0,26.9,20,5.1076,32.545,Perimeter taped between 63 and 88 min
+14,B,2026-12-05 20:25,120.0,27.8,16,4.2943,27.363,
+15,B,2026-12-05 21:39,194.0,30.4,16,4.948,31.529,Heater off approximately here
+16,C,2026-12-05 23:49,324.0,18.4,13,2.0402,13.0,130 min after heater off
+17,C,2026-12-06 09:18,893.0,12.6,20,2.2087,14.074,No opening after heater off; empty
