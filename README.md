@@ -4,7 +4,7 @@
 
 Independent retrofit for a four-lane BoxTurtle V1 with LDO injection-molded trays and official enclosure. Preserve factory feeding, switch action, respooling, wiring and cooling while reducing moisture ingress. Goal: sustained 5–10% RH at comparable room temperature, using molecular sieves and no continuous heating. Not yet achieved or guaranteed.
 
-> **Upload status:** Documentation is present. The original CAD, STLs, generation scripts and other binary files are still pending transfer from the full project archive. Links to those files will not resolve until the full upload is completed.
+> **Upload status:** Documentation is present. The four main generation scripts are present; original CAD, STLs, reference inputs and other files are still pending transfer from the full project archive. Links to those files will not resolve until the full upload is completed.
 
 ## Start here
 - [Handoff and next actions](HANDOFF.md)
