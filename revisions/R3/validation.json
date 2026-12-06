@@ -1,0 +1,214 @@
+{
+  "scope": "V1 sample rail profile, no verified enclosure extrusion profile; test coupons only",
+  "parts": {
+    "BT-S05_loose_12mm_TPU": {
+      "valid_solid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "extents_mm": [
+        12.0,
+        11.2,
+        8.25
+      ],
+      "volume_mm3": 573.485
+    },
+    "BT-S05_nominal_12mm_TPU": {
+      "valid_solid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "extents_mm": [
+        12.0,
+        11.5,
+        8.4
+      ],
+      "volume_mm3": 613.595
+    },
+    "BT-S05_compression_12mm_TPU": {
+      "valid_solid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "extents_mm": [
+        12.0,
+        11.787,
+        8.56
+      ],
+      "volume_mm3": 645.136
+    },
+    "BT-S09_unused_PTFE_cap_ID3.8_TPU": {
+      "valid_solid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "extents_mm": [
+        7.598,
+        7.599,
+        12.0
+      ],
+      "volume_mm3": 430.964
+    },
+    "BT-S09_unused_PTFE_cap_ID4.0_TPU": {
+      "valid_solid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "extents_mm": [
+        7.598,
+        7.599,
+        12.0
+      ],
+      "volume_mm3": 418.711
+    },
+    "BT-S09_unused_PTFE_cap_ID4.2_TPU": {
+      "valid_solid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "extents_mm": [
+        7.598,
+        7.599,
+        12.0
+      ],
+      "volume_mm3": 405.831
+    },
+    "BT-S09_feeder_tip_cap_ID7.8_TPU": {
+      "valid_solid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "extents_mm": [
+        11.197,
+        11.199,
+        8.0
+      ],
+      "volume_mm3": 501.461
+    },
+    "BT-S09_feeder_tip_cap_ID8.0_TPU": {
+      "valid_solid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "extents_mm": [
+        11.197,
+        11.199,
+        8.0
+      ],
+      "volume_mm3": 486.57
+    },
+    "BT-S09_feeder_tip_cap_ID8.2_TPU": {
+      "valid_solid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "extents_mm": [
+        11.197,
+        11.199,
+        8.0
+      ],
+      "volume_mm3": 471.302
+    }
+  },
+  "tray_bores": {
+    "extruder_mount_front": {
+      "center_xy_mm": [
+        8.732,
+        166.847
+      ],
+      "material_intersection_mm3": 0.141372,
+      "approx_material_thickness_mm": 2.0,
+      "within_R2_plan_bounds": false
+    },
+    "extruder_mount_rear": {
+      "center_xy_mm": [
+        8.732,
+        102.273
+      ],
+      "material_intersection_mm3": 0.141372,
+      "approx_material_thickness_mm": 2.0,
+      "within_R2_plan_bounds": false
+    },
+    "respooler_center": {
+      "center_xy_mm": [
+        15,
+        182.95
+      ],
+      "material_intersection_mm3": 0.0,
+      "approx_material_thickness_mm": 0.0,
+      "within_R2_plan_bounds": true
+    },
+    "respooler_side_A": {
+      "center_xy_mm": [
+        2.674,
+        183.423
+      ],
+      "material_intersection_mm3": 0.0,
+      "approx_material_thickness_mm": 0.0,
+      "within_R2_plan_bounds": true
+    },
+    "respooler_side_B": {
+      "center_xy_mm": [
+        27.326,
+        183.423
+      ],
+      "material_intersection_mm3": 0.0,
+      "approx_material_thickness_mm": 0.0,
+      "within_R2_plan_bounds": true
+    },
+    "switch_retainer": {
+      "center_xy_mm": [
+        37.968,
+        196.982
+      ],
+      "material_intersection_mm3": 0.141372,
+      "approx_material_thickness_mm": 2.0,
+      "within_R2_plan_bounds": true
+    }
+  },
+  "rail_slot": {
+    "BT-S05_loose_12mm_TPU": {
+      "overlap_with_reference_rail_mm3": 0,
+      "profile_method": "nominal cavity eroded by four 0.15mm shifted rail cuts",
+      "nominal_slot_volume_mm3": 560.7949,
+      "unfilled_slot_volume_mm3": 40.1095
+    },
+    "BT-S05_nominal_12mm_TPU": {
+      "overlap_with_reference_rail_mm3": 0,
+      "profile_method": "exact cavity",
+      "nominal_slot_volume_mm3": 560.7949,
+      "unfilled_slot_volume_mm3": 0.0
+    },
+    "BT-S05_compression_12mm_TPU": {
+      "overlap_with_reference_rail_mm3": 31.54118,
+      "profile_method": "nominal cavity union 1.025 transverse scale",
+      "nominal_slot_volume_mm3": 560.7949,
+      "unfilled_slot_volume_mm3": 0.0
+    }
+  },
+  "feeder_tip_bounds_mm": [
+    11.0576,
+    204.634,
+    150.3922,
+    19.0576,
+    212.634,
+    160.3922
+  ],
+  "feeder_tip_cap_fit": {
+    "BT-S09_feeder_tip_cap_ID7.8_TPU": {
+      "nominal_intersection_mm3": 3.593982,
+      "axial_top_clearance_mm": 0.05,
+      "insertion_depth_mm": 5.95
+    },
+    "BT-S09_feeder_tip_cap_ID8.0_TPU": {
+      "nominal_intersection_mm3": 0,
+      "axial_top_clearance_mm": 0.05,
+      "insertion_depth_mm": 5.95
+    },
+    "BT-S09_feeder_tip_cap_ID8.2_TPU": {
+      "nominal_intersection_mm3": 0,
+      "axial_top_clearance_mm": 0.05,
+      "insertion_depth_mm": 5.95
+    }
+  }
+}
