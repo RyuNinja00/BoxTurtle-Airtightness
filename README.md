@@ -1,20 +1,24 @@
 # BoxTurtle Airtightness — V1 retrofit
 
-**Engineering work in progress (R3, 2026-12-06). Powered-off fit checks only for the hood. Not a production-ready kit.**
+**Engineering work in progress (R3 + independent review, 2026-12-06). Nothing has been printed or fit-checked yet. Not a production-ready kit.**
+
+> **Read the [2026-12-06 review](docs/REVIEW-2026-12-06.md) first.** The R2 hood as modelled has no pass-through for the lane PTFE tube and is on hold. The plan now starts with measurement and the desiccant side, then leak localisation, and designs seals only for proven paths.
 
 Independent retrofit for a four-lane BoxTurtle V1 with LDO injection-molded trays and official enclosure. Preserve factory feeding, switch action, respooling, wiring and cooling while reducing moisture ingress. Goal: sustained 5–10% RH at comparable room temperature, using molecular sieves and no continuous heating. Not yet achieved or guaranteed.
 
 ## Start here
 - [Handoff and next actions](HANDOFF.md)
+- [Independent review and revised direction (2026-12-06)](docs/REVIEW-2026-12-06.md)
+- [Analysis scripts](analysis/)
 - [Project context and design history](docs/CONTEXT.md)
 - [Current parts / BOM](docs/PARTS.md)
 - [Research, upstream sources and CAD provenance](research/SOURCES.md)
 - [Test protocol and humidity measurements](research/TESTS.md) and [raw CSV](research/humidity_log.csv)
 - [Validation and reproducibility](docs/VALIDATION.md)
-- [Repository upload instructions](docs/GITHUB.md)
+- [Repository notes](docs/GITHUB.md)
 
 ## Current design
-Use **R2 + R3** together, not R3 alone. R2 contains the hood, two rail brackets per lane, conformal gaskets and split wire seals; R3 adds T-slot plug and unused-lane cap fit coupons and penetration analysis. R0/R1 are superseded history, not recommended for operation.
+Historical baseline is **R2 + R3**. R2 is on hold pending the review findings; no revision is approved for printing beyond fit gauges. R2 contains the hood, two rail brackets per lane, conformal gaskets and split wire seals; R3 adds T-slot plug and unused-lane cap fit coupons and penetration analysis. R0/R1 are superseded history, not recommended for operation.
 
 | Revision | Folder | Role |
 |---|---|---|
