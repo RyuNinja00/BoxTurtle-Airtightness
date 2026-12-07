@@ -9,3 +9,6 @@
 - [Sensirion SHT45](https://sensirion.com/products/catalog/SHT45), possible low-RH sensor upgrade; not installed.
 
 Upstream [GPL v3 license](https://github.com/ArmoredTurtle/BoxTurtle/blob/3ea3410/LICENSE.md); standard text included in `upstream/LICENSE-GPL-3.0.txt`. Original upstream geometry remains attributed to ArmoredTurtle and its contributors; extracted/adapted reference shapes and retrofit studies are marked as modifications, 2026-12-06. Preserve upstream license and notices if distributing derivatives; review licensing of new material and V1.1 before making repository public. This package does not assert a new license on the owner's independent notes or photographs. No official endorsement.
+
+- Original design conversation (ChatGPT, shared): https://chatgpt.com/share/6b163dd0-28d8-83e8-98db-54bbb1497cd9. Compared in `docs/REVIEW-2026-12-06.md` §6.
+- Upstream LDO injection-moulded tray accessories: commit [`de5b079`](https://github.com/ArmoredTurtle/BoxTurtle/commit/de5b079) (2025-10-03) adds desiccant cases and lid only (`STLs/Option_Parts/trays/LDO_injection_tray/`, `CAD/Option_Parts/Desiccant Case Injection Molded.step`). No moulded tray geometry is published there.

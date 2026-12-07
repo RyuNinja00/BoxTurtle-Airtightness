@@ -16,3 +16,7 @@ See `docs/REVIEW-2026-12-06.md` §3–4 and `analysis/humidity_model.py`.
 - **Leak localisation:** powered off, slight positive pressure through one dryer port, smoke or incense at seams, door corners, extrusion ends and tray notches from the bay side. Then seal suspects one at a time with removable tape or putty and measure Δk. Only paths that move k get designed parts.
 - **Permeation check:** with every gap path temporarily sealed, the remaining k approximates panel and part permeation plus unknown leaks.
 - **Sequence:** baseline (off/on), then desiccant improvements, then localisation and temporary seals, then designed parts, then storage validation with dried filament.
+- **Flashlight test (from the original chat):** powered off, room dark, bright light in the electronics bay. Look into each tray and around the door and dryer ports, and photograph any light. Run it before the smoke test.
+- **Sieve jar test:** about 100 g of sieves in a sealed 500 mL glass jar with one sensor for 12–24 h. If it can't get well below the enclosure reading, the sieves (regeneration or loading) are the limit, not the enclosure.
+- **PolyDryer configuration:** record it in every test as running, connected-off, or removed with ports sealed. Compare all three for k.
+- **Log fan state:** record whether the bay fans are running. Tests A–C were powered with fans intermittent.
