@@ -1,0 +1,649 @@
+[
+  {
+    "id": 0,
+    "path": [
+      "BT_Simple v3",
+      "Frame v1:1",
+      "Extrusions:1",
+      "360mm 2020:1"
+    ],
+    "name": "360mm 2020",
+    "box": [
+      -30.0,
+      -10.0,
+      -10.0,
+      330.0,
+      10.0,
+      10.0
+    ],
+    "vol": 70530.291
+  },
+  {
+    "id": 1,
+    "path": [
+      "BT_Simple v3",
+      "Frame v1:1",
+      "Extrusions:1",
+      "220mm 2020:1"
+    ],
+    "name": "220mm 2020",
+    "box": [
+      -50.0,
+      10.0,
+      -10.0,
+      -30.0,
+      230.0,
+      10.0
+    ],
+    "vol": 43101.844
+  },
+  {
+    "id": 2,
+    "path": [
+      "BT_Simple v3",
+      "Frame v1:1",
+      "Extrusions:1",
+      "360mm 2020:2"
+    ],
+    "name": "360mm 2020",
+    "box": [
+      -30.004,
+      229.998,
+      -10.002,
+      330.004,
+      250.002,
+      10.002
+    ],
+    "vol": 70530.291
+  },
+  {
+    "id": 3,
+    "path": [
+      "BT_Simple v3",
+      "Frame v1:1",
+      "Extrusions:1",
+      "360mm 2020:3"
+    ],
+    "name": "360mm 2020",
+    "box": [
+      -30.004,
+      -10.002,
+      69.998,
+      330.004,
+      10.002,
+      90.002
+    ],
+    "vol": 70530.291
+  },
+  {
+    "id": 4,
+    "path": [
+      "BT_Simple v3",
+      "Frame v1:1",
+      "Extrusions:1",
+      "360mm 2020:4"
+    ],
+    "name": "360mm 2020",
+    "box": [
+      -30.004,
+      229.998,
+      69.998,
+      330.004,
+      250.002,
+      90.002
+    ],
+    "vol": 70530.291
+  },
+  {
+    "id": 5,
+    "path": [
+      "BT_Simple v3",
+      "Frame v1:1",
+      "Extrusions:1",
+      "220mm 2020:2"
+    ],
+    "name": "220mm 2020",
+    "box": [
+      329.998,
+      9.996,
+      -10.002,
+      350.002,
+      230.004,
+      10.002
+    ],
+    "vol": 43101.844
+  },
+  {
+    "id": 6,
+    "path": [
+      "BT_Simple v3",
+      "Frame v1:1",
+      "Extrusions:1",
+      "220mm 2020:3"
+    ],
+    "name": "220mm 2020",
+    "box": [
+      -50.002,
+      9.996,
+      69.998,
+      -29.998,
+      230.004,
+      90.002
+    ],
+    "vol": 43101.844
+  },
+  {
+    "id": 7,
+    "path": [
+      "BT_Simple v3",
+      "Frame v1:1",
+      "Extrusions:1",
+      "220mm 2020:4"
+    ],
+    "name": "220mm 2020",
+    "box": [
+      329.998,
+      9.996,
+      69.998,
+      350.002,
+      230.004,
+      90.002
+    ],
+    "vol": 43101.844
+  },
+  {
+    "id": 8,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Tray_No_Hardware:1",
+      "No_Hardware_Plain v1:1"
+    ],
+    "name": "No_Hardware_Plain v1",
+    "box": [
+      -30.0,
+      5.0,
+      56.991,
+      60.0,
+      235.0,
+      90.0
+    ],
+    "vol": 148496.72
+  },
+  {
+    "id": 9,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Bowden_Inlet:1",
+      "[a]_feeder_x4:1"
+    ],
+    "name": "[a]_feeder_x4",
+    "box": [
+      11.058,
+      204.634,
+      150.392,
+      19.058,
+      212.634,
+      160.392
+    ],
+    "vol": 273.178
+  },
+  {
+    "id": 10,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "motor_mount_x4:1",
+      "gearbox_cover_x4:1"
+    ],
+    "name": "gearbox_cover_x4",
+    "box": [
+      7.174,
+      178.892,
+      78.324,
+      22.826,
+      203.833,
+      105.222
+    ],
+    "vol": 2956.509
+  },
+  {
+    "id": 11,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "motor_mount_x4:1",
+      "trigger_x4:1"
+    ],
+    "name": "trigger_x4",
+    "box": [
+      7.399,
+      199.704,
+      41.224,
+      30.301,
+      223.831,
+      113.392
+    ],
+    "vol": 8152.454
+  },
+  {
+    "id": 12,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "motor_mount_x4:1",
+      "=>[0:1:1:18]"
+    ],
+    "name": "SOLID",
+    "box": [
+      5.174,
+      178.892,
+      56.991,
+      24.826,
+      219.731,
+      93.241
+    ],
+    "vol": 11068.592
+  },
+  {
+    "id": 13,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "frame_right_x4:1"
+    ],
+    "name": "frame_right_x4",
+    "box": [
+      -4.826,
+      178.892,
+      56.991,
+      7.174,
+      233.0,
+      105.222
+    ],
+    "vol": 12816.166
+  },
+  {
+    "id": 14,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "frame_left_x4:1"
+    ],
+    "name": "frame_left_x4",
+    "box": [
+      22.826,
+      178.892,
+      56.991,
+      34.826,
+      233.0,
+      105.222
+    ],
+    "vol": 12895.676
+  },
+  {
+    "id": 15,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Depressor:1"
+    ],
+    "name": "Depressor",
+    "box": [
+      7.567,
+      199.704,
+      113.392,
+      22.769,
+      217.564,
+      137.061
+    ],
+    "vol": 4156.499
+  },
+  {
+    "id": 16,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Hardware:1",
+      "M3x8 SHCS:1"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      35.218,
+      194.232,
+      50.391,
+      40.718,
+      199.732,
+      59.391
+    ],
+    "vol": 101.801
+  },
+  {
+    "id": 17,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Hardware:1",
+      "M2x10 STS v1:1"
+    ],
+    "name": "M2x10 STS v1",
+    "box": [
+      21.581,
+      212.466,
+      45.461,
+      33.181,
+      216.266,
+      49.261
+    ],
+    "vol": 41.673
+  },
+  {
+    "id": 18,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Hardware:1",
+      "M3 Washer:1"
+    ],
+    "name": "M3 Washer",
+    "box": [
+      34.468,
+      193.482,
+      53.391,
+      41.468,
+      200.482,
+      53.891
+    ],
+    "vol": 15.221
+  },
+  {
+    "id": 19,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Hardware:1",
+      "M2x10 STS v1:2"
+    ],
+    "name": "M2x10 STS v1",
+    "box": [
+      21.575,
+      212.461,
+      52.056,
+      33.19,
+      216.27,
+      55.866
+    ],
+    "vol": 41.673
+  },
+  {
+    "id": 20,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Bottom^D2F-L_Straight:1"
+    ],
+    "name": "D2F_Bottom^D2F-L_Straight",
+    "box": [
+      23.581,
+      212.86,
+      44.2,
+      29.381,
+      215.86,
+      57.0
+    ],
+    "vol": 144.763
+  },
+  {
+    "id": 21,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Top^D2F-L_Straight:1"
+    ],
+    "name": "D2F_Top^D2F-L_Straight",
+    "box": [
+      23.631,
+      213.66,
+      44.25,
+      29.331,
+      219.36,
+      56.95
+    ],
+    "vol": 81.395
+  },
+  {
+    "id": 22,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Button^D2F-L_Straight:1"
+    ],
+    "name": "D2F_Button^D2F-L_Straight",
+    "box": [
+      24.681,
+      217.86,
+      51.9,
+      28.281,
+      220.36,
+      53.1
+    ],
+    "vol": 8.32
+  },
+  {
+    "id": 23,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Pin^D2F-L_Straight:1"
+    ],
+    "name": "D2F_Pin^D2F-L_Straight",
+    "box": [
+      26.281,
+      209.36,
+      50.15,
+      26.681,
+      213.36,
+      51.05
+    ],
+    "vol": 1.382
+  },
+  {
+    "id": 24,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Hinge^D2F-L_Straight:1"
+    ],
+    "name": "D2F_Hinge^D2F-L_Straight",
+    "box": [
+      23.731,
+      218.438,
+      43.364,
+      29.231,
+      222.654,
+      56.37
+    ],
+    "vol": 10.986
+  },
+  {
+    "id": 25,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Pin^D2F-L_Straight:2"
+    ],
+    "name": "D2F_Pin^D2F-L_Straight",
+    "box": [
+      26.28,
+      209.36,
+      45.069,
+      26.681,
+      213.36,
+      45.971
+    ],
+    "vol": 1.382
+  },
+  {
+    "id": 26,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Pin^D2F-L_Straight:3"
+    ],
+    "name": "D2F_Pin^D2F-L_Straight",
+    "box": [
+      26.28,
+      209.36,
+      55.229,
+      26.681,
+      213.36,
+      56.131
+    ],
+    "vol": 1.382
+  },
+  {
+    "id": 27,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Pin^D2F-L_Straight:4"
+    ],
+    "name": "D2F_Pin^D2F-L_Straight",
+    "box": [
+      26.28,
+      209.36,
+      50.149,
+      26.681,
+      213.36,
+      51.051
+    ],
+    "vol": 1.382
+  },
+  {
+    "id": 28,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "Wire_Section_One:1"
+    ],
+    "name": "Wire_Section_One",
+    "box": [
+      25.877,
+      180.23,
+      44.919,
+      34.793,
+      210.689,
+      56.279
+    ],
+    "vol": 71.288
+  },
+  {
+    "id": 29,
+    "path": [
+      "BT_Simple v3",
+      "Lanes:1",
+      "Lane:4",
+      "Feed-Trigger_Retainer v2:2",
+      "=>[0:1:1:35]"
+    ],
+    "name": "SOLID",
+    "box": [
+      29.381,
+      188.482,
+      44.0,
+      43.826,
+      219.36,
+      56.991
+    ],
+    "vol": 1564.443
+  },
+  {
+    "id": 30,
+    "path": [
+      "BT_Simple v3",
+      "Skirts:1",
+      "Front:1",
+      "Hex_Front v2:1"
+    ],
+    "name": "Hex_Front v2",
+    "box": [
+      -34.8,
+      237.508,
+      5.2,
+      334.8,
+      250.008,
+      74.8
+    ],
+    "vol": 114003.366
+  }
+]

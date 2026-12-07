@@ -1,0 +1,306 @@
+{
+  "scope": "V1 partial reference assembly; molded tray, full electronics and physical checks pending",
+  "parts": {
+    "BT-S01_R2_hood_ABS": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        59.0,
+        64.7,
+        41.0
+      ]
+    },
+    "BT-S08_R2_rail_bracket_ABS": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        14.0,
+        15.0,
+        33.5
+      ]
+    },
+    "BT-S01_R2_contour_left_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        33.0,
+        57.5,
+        7.441
+      ]
+    },
+    "BT-S01_R2_contour_right_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        13.0,
+        57.5,
+        7.441
+      ]
+    },
+    "BT-S01_R2_front_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        55.0,
+        7.2,
+        1.25
+      ]
+    },
+    "BT-S03_R2_wire_1.2mm_lower_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        15.2,
+        5.8,
+        7.5
+      ]
+    },
+    "BT-S03_R2_wire_1.2mm_upper_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        15.2,
+        5.8,
+        13.741
+      ]
+    },
+    "BT-S03_R2_wire_1.6mm_lower_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        15.2,
+        5.8,
+        7.5
+      ]
+    },
+    "BT-S03_R2_wire_1.6mm_upper_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        15.2,
+        5.8,
+        13.741
+      ]
+    },
+    "BT-S03_R2_wire_2.0mm_lower_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        15.2,
+        5.8,
+        7.5
+      ]
+    },
+    "BT-S03_R2_wire_2.0mm_upper_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        15.2,
+        5.8,
+        13.741
+      ]
+    },
+    "BT-S03_R2_wire_2.4mm_lower_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        15.2,
+        5.8,
+        7.5
+      ]
+    },
+    "BT-S03_R2_wire_2.4mm_upper_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        15.2,
+        5.8,
+        13.741
+      ]
+    },
+    "BT-S08_shim_0.5mm": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        8.998,
+        8.999,
+        0.5
+      ]
+    },
+    "BT-S08_shim_1.0mm": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        8.998,
+        8.999,
+        1.0
+      ]
+    },
+    "BT-S08_shim_1.5mm": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "winding": true,
+      "size_mm": [
+        8.998,
+        8.999,
+        1.5
+      ]
+    }
+  },
+  "rigid_interference_mm3": {
+    "hood": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0,
+      "13": 0.0,
+      "14": 0.0,
+      "15": 0.0,
+      "16": 0.0,
+      "17": 0.0,
+      "18": 0.0,
+      "19": 0.0,
+      "20": 0.0,
+      "21": 0.0,
+      "22": 0.0,
+      "23": 0.0,
+      "24": 0.0,
+      "25": 0.0,
+      "26": 0.0,
+      "27": 0.0,
+      "28": 0.0,
+      "29": 0.0,
+      "30": 0.0
+    },
+    "left_bracket": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0,
+      "13": 0.0,
+      "14": 0.0,
+      "15": 0.0,
+      "16": 0.0,
+      "17": 0.0,
+      "18": 0.0,
+      "19": 0.0,
+      "20": 0.0,
+      "21": 0.0,
+      "22": 0.0,
+      "23": 0.0,
+      "24": 0.0,
+      "25": 0.0,
+      "26": 0.0,
+      "27": 0.0,
+      "28": 0.0,
+      "29": 0.0,
+      "30": 0.0
+    },
+    "right_bracket": {
+      "2": 0.0,
+      "4": 0.0,
+      "8": 0.0,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0,
+      "13": 0.0,
+      "14": 0.0,
+      "15": 0.0,
+      "16": 0.0,
+      "17": 0.0,
+      "18": 0.0,
+      "19": 0.0,
+      "20": 0.0,
+      "21": 0.0,
+      "22": 0.0,
+      "23": 0.0,
+      "24": 0.0,
+      "25": 0.0,
+      "26": 0.0,
+      "27": 0.0,
+      "28": 0.0,
+      "29": 0.0,
+      "30": 0.0
+    }
+  },
+  "motion": {
+    "-10": 4.4547,
+    "-8": 4.4637,
+    "-6": 4.5453,
+    "-4": 4.6992,
+    "-2": 4.9255,
+    "0": 5.2236,
+    "2": 5.5515,
+    "4": 5.9506,
+    "6": 5.4789,
+    "8": 3.4836,
+    "10": 1.5098
+  },
+  "gasket": {
+    "BT-S01_R2_contour_left_TPU": {
+      "tray_nominal_overlap_mm3": 83.7976,
+      "rail_nominal_overlap_mm3": 0.0,
+      "hood_overlap_mm3": 0.0,
+      "other_stationary_overlap_mm3": {}
+    },
+    "BT-S01_R2_contour_right_TPU": {
+      "tray_nominal_overlap_mm3": 63.3234,
+      "rail_nominal_overlap_mm3": 0.0,
+      "hood_overlap_mm3": 0.0,
+      "other_stationary_overlap_mm3": {}
+    },
+    "BT-S01_R2_front_TPU": {
+      "tray_nominal_overlap_mm3": 0.0,
+      "rail_nominal_overlap_mm3": 28.4337,
+      "hood_overlap_mm3": 0.0,
+      "other_stationary_overlap_mm3": {}
+    },
+    "BT-S03_R2_wire_1.6mm_lower_TPU": {
+      "tray_nominal_overlap_mm3": 0.0,
+      "rail_nominal_overlap_mm3": 0.0,
+      "hood_overlap_mm3": 6.831,
+      "other_stationary_overlap_mm3": {}
+    },
+    "BT-S03_R2_wire_1.6mm_upper_TPU": {
+      "tray_nominal_overlap_mm3": 19.2745,
+      "rail_nominal_overlap_mm3": 0.0,
+      "hood_overlap_mm3": 4.602,
+      "other_stationary_overlap_mm3": {}
+    }
+  }
+}
