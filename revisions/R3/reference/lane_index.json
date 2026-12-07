@@ -1,0 +1,2266 @@
+[
+  {
+    "id": 0,
+    "path": [
+      "Lane",
+      "Tray_No_Hardware:1",
+      "No_Hardware_Plain v1:1"
+    ],
+    "name": "No_Hardware_Plain v1",
+    "box": [
+      -3.632,
+      5.0,
+      36.991,
+      86.368,
+      235.0,
+      70.0
+    ],
+    "vol": 148496.72
+  },
+  {
+    "id": 1,
+    "path": [
+      "Lane",
+      "Hardware:1",
+      "M3 Threaded Insert:1"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      32.6,
+      164.347,
+      36.991,
+      37.6,
+      169.347,
+      40.841
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 2,
+    "path": [
+      "Lane",
+      "Hardware:1",
+      "M3x8 SHCS:1"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      32.35,
+      164.097,
+      30.991,
+      37.85,
+      169.597,
+      41.991
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 3,
+    "path": [
+      "Lane",
+      "Hardware:1",
+      "M3 Threaded Insert:2"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      32.6,
+      99.773,
+      36.991,
+      37.6,
+      104.773,
+      40.841
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 4,
+    "path": [
+      "Lane",
+      "Hardware:1",
+      "M3x8 SHCS:2"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      32.35,
+      99.523,
+      30.991,
+      37.85,
+      105.023,
+      41.991
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 5,
+    "path": [
+      "Lane",
+      "Hardware:1",
+      "M3 Threaded Insert:4"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      32.6,
+      164.347,
+      36.991,
+      37.6,
+      169.347,
+      40.841
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 6,
+    "path": [
+      "Lane",
+      "Hardware:1",
+      "M3 Threaded Insert:5"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      61.835,
+      194.482,
+      36.991,
+      66.835,
+      199.482,
+      40.841
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 7,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Extruder:1",
+      "extruder_housing_x4:1"
+    ],
+    "name": "extruder_housing_x4",
+    "box": [
+      27.015,
+      97.784,
+      -7.53,
+      50.585,
+      171.357,
+      36.991
+    ],
+    "vol": 43572.26
+  },
+  {
+    "id": 8,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Extruder:1",
+      "[a]_guidler_x4:1"
+    ],
+    "name": "[a]_guidler_x4",
+    "box": [
+      27.415,
+      118.635,
+      -11.43,
+      48.585,
+      159.994,
+      6.967
+    ],
+    "vol": 6131.065
+  },
+  {
+    "id": 9,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Extruder:1",
+      "motor_plate_x4:1"
+    ],
+    "name": "motor_plate_x4",
+    "box": [
+      19.965,
+      105.284,
+      -14.531,
+      33.023,
+      163.857,
+      36.991
+    ],
+    "vol": 13605.494
+  },
+  {
+    "id": 10,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3 Washer:1"
+    ],
+    "name": "M3 Washer",
+    "box": [
+      24.06,
+      111.99,
+      -11.727,
+      24.61,
+      117.99,
+      -5.727
+    ],
+    "vol": 11.116
+  },
+  {
+    "id": 11,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3x8 SHCS:1"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      19.965,
+      155.839,
+      28.973,
+      30.965,
+      161.339,
+      34.473
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 12,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3 Threaded Insert:1"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      23.165,
+      119.635,
+      -3.324,
+      27.015,
+      124.635,
+      1.676
+    ],
+    "vol": 38.43
+  },
+  {
+    "id": 13,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3x8 SHCS:2"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      19.965,
+      155.839,
+      -5.012,
+      30.965,
+      161.339,
+      0.488
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 14,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3x8 SHCS:3"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      19.69,
+      107.802,
+      28.973,
+      30.69,
+      113.302,
+      34.473
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 15,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3x30 BHCS:1"
+    ],
+    "name": "M3x30 BHCS",
+    "box": [
+      20.585,
+      119.285,
+      -3.674,
+      52.235,
+      124.985,
+      2.026
+    ],
+    "vol": 238.016
+  },
+  {
+    "id": 16,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3 Threaded Insert:2"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      27.015,
+      108.052,
+      29.223,
+      30.865,
+      113.052,
+      34.223
+    ],
+    "vol": 38.43
+  },
+  {
+    "id": 17,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3 Threaded Insert:3"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      27.015,
+      156.089,
+      -4.762,
+      30.865,
+      161.089,
+      0.238
+    ],
+    "vol": 38.43
+  },
+  {
+    "id": 18,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3 Threaded Insert:4"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      27.015,
+      156.089,
+      29.223,
+      30.865,
+      161.089,
+      34.223
+    ],
+    "vol": 38.43
+  },
+  {
+    "id": 19,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3 Threaded Insert:5"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      35.115,
+      150.994,
+      -7.53,
+      40.115,
+      155.994,
+      -3.68
+    ],
+    "vol": 38.43
+  },
+  {
+    "id": 20,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "ECAS Bowden Collet:1",
+      "Plunger (1):1"
+    ],
+    "name": "Plunger (1)",
+    "box": [
+      37.415,
+      102.084,
+      1.758,
+      46.415,
+      108.084,
+      10.758
+    ],
+    "vol": 114.278
+  },
+  {
+    "id": 21,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "ECAS Bowden Collet:1",
+      "Collet Body (1):1"
+    ],
+    "name": "Collet Body (1)",
+    "box": [
+      36.69,
+      103.884,
+      1.033,
+      47.14,
+      109.019,
+      11.483
+    ],
+    "vol": 116.764
+  },
+  {
+    "id": 22,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "ECAS Bowden Collet:1",
+      "Seal Retainer (1):1"
+    ],
+    "name": "Seal Retainer (1)",
+    "box": [
+      37.915,
+      108.234,
+      2.258,
+      45.915,
+      110.584,
+      10.258
+    ],
+    "vol": 43.642
+  },
+  {
+    "id": 23,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "ECAS Bowden Collet:1",
+      "Grab Ring (1):1"
+    ],
+    "name": "Grab Ring (1)",
+    "box": [
+      38.115,
+      108.084,
+      2.504,
+      45.715,
+      108.78,
+      10.012
+    ],
+    "vol": 3.597
+  },
+  {
+    "id": 24,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "ECAS Bowden Collet (1):1",
+      "Plunger (1):2"
+    ],
+    "name": "Plunger (1)",
+    "box": [
+      37.415,
+      161.057,
+      1.757,
+      46.415,
+      167.057,
+      10.757
+    ],
+    "vol": 114.278
+  },
+  {
+    "id": 25,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "ECAS Bowden Collet (1):1",
+      "Collet Body (1):2"
+    ],
+    "name": "Collet Body (1)",
+    "box": [
+      36.69,
+      160.122,
+      1.032,
+      47.14,
+      165.257,
+      11.482
+    ],
+    "vol": 116.764
+  },
+  {
+    "id": 26,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "ECAS Bowden Collet (1):1",
+      "Seal Retainer (1):2"
+    ],
+    "name": "Seal Retainer (1)",
+    "box": [
+      37.915,
+      158.557,
+      2.257,
+      45.915,
+      160.907,
+      10.257
+    ],
+    "vol": 43.642
+  },
+  {
+    "id": 27,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "ECAS Bowden Collet (1):1",
+      "Grab Ring (1):2"
+    ],
+    "name": "Grab Ring (1)",
+    "box": [
+      38.115,
+      160.361,
+      2.503,
+      45.715,
+      161.057,
+      10.012
+    ],
+    "vol": 3.597
+  },
+  {
+    "id": 28,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3x8 SHCS (1):1"
+    ],
+    "name": "M3x8 SHCS (1)",
+    "box": [
+      16.61,
+      112.24,
+      -11.477,
+      27.61,
+      117.74,
+      -5.977
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 29,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3x8 SHCS (2):1"
+    ],
+    "name": "M3x8 SHCS (2)",
+    "box": [
+      16.015,
+      136.112,
+      25.265,
+      27.015,
+      141.612,
+      30.765
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 30,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "BMG Gear Kit:1",
+      "MR825 Ballbearing 5x8x2:1"
+    ],
+    "name": "MR825 Ballbearing 5x8x2",
+    "box": [
+      44.775,
+      138.084,
+      6.506,
+      47.552,
+      146.084,
+      14.584
+    ],
+    "vol": 75.816
+  },
+  {
+    "id": 31,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "BMG Gear Kit:1",
+      "MR825 Ballbearing 5x8x2 (1):1"
+    ],
+    "name": "MR825 Ballbearing 5x8x2 (1)",
+    "box": [
+      20.476,
+      138.084,
+      6.595,
+      23.253,
+      146.084,
+      14.673
+    ],
+    "vol": 75.816
+  },
+  {
+    "id": 32,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "BMG Gear Kit:1",
+      "20x3mm Pin:1"
+    ],
+    "name": "20x3mm Pin",
+    "box": [
+      27.415,
+      140.448,
+      0.407,
+      47.715,
+      143.448,
+      3.407
+    ],
+    "vol": 143.492
+  },
+  {
+    "id": 33,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "BMG Gear Kit:1",
+      "Tensioner:1"
+    ],
+    "name": "Tensioner",
+    "box": [
+      31.545,
+      147.424,
+      -27.68,
+      43.685,
+      159.564,
+      -2.429
+    ],
+    "vol": 690.202
+  },
+  {
+    "id": 34,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "BMG Gear Kit:1",
+      "Spur Gear 50t:1"
+    ],
+    "name": "Spur Gear 50t",
+    "box": [
+      19.965,
+      128.834,
+      -2.659,
+      49.435,
+      155.323,
+      23.837
+    ],
+    "vol": 2857.613
+  },
+  {
+    "id": 35,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "BMG Gear Kit:1",
+      "BMG_Idler:1"
+    ],
+    "name": "BMG_Idler",
+    "box": [
+      30.915,
+      137.205,
+      -2.807,
+      44.915,
+      146.69,
+      6.64
+    ],
+    "vol": 597.331
+  },
+  {
+    "id": 36,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3 Threaded Insert:6"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      41.949,
+      152.959,
+      -4.53,
+      46.949,
+      157.959,
+      -0.68
+    ],
+    "vol": 38.43
+  },
+  {
+    "id": 37,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "M3x8 SHCS:4"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      41.699,
+      152.709,
+      -7.53,
+      47.199,
+      158.209,
+      3.47
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 38,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "MR63ZZ bearing:1"
+    ],
+    "name": "MR63ZZ bearing",
+    "box": [
+      37.584,
+      121.634,
+      4.861,
+      43.594,
+      127.634,
+      10.872
+    ],
+    "vol": 53.014
+  },
+  {
+    "id": 39,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "Omron D2HW-C201H v2:1"
+    ],
+    "name": "Omron D2HW-C201H v2",
+    "box": [
+      28.427,
+      108.884,
+      9.276,
+      39.038,
+      127.384,
+      19.887
+    ],
+    "vol": 628.087
+  },
+  {
+    "id": 40,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "LDO-36STH20-1004AHG v6 v1:1",
+      "T10 SpurGear:1"
+    ],
+    "name": "T10 SpurGear",
+    "box": [
+      21.965,
+      123.853,
+      6.643,
+      25.965,
+      129.805,
+      12.618
+    ],
+    "vol": 55.186
+  },
+  {
+    "id": 41,
+    "path": [
+      "Lane",
+      "Extruders:1",
+      "Smol-D2HW v2:1",
+      "Hardware:1",
+      "LDO-36STH20-1004AHG v6 v1:1",
+      "LDO Stepper:1"
+    ],
+    "name": "LDO Stepper",
+    "box": [
+      2.465,
+      108.629,
+      -11.946,
+      25.965,
+      147.725,
+      31.207
+    ],
+    "vol": 18169.48
+  },
+  {
+    "id": 42,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Bowden_Inlet:1",
+      "[a]_feeder_x4:1"
+    ],
+    "name": "[a]_feeder_x4",
+    "box": [
+      37.425,
+      204.634,
+      130.392,
+      45.425,
+      212.634,
+      140.392
+    ],
+    "vol": 273.178
+  },
+  {
+    "id": 43,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Bowden_Inlet:1",
+      "4x3 Bowden 50mm:1"
+    ],
+    "name": "4x3 Bowden 50mm",
+    "box": [
+      39.425,
+      206.634,
+      85.392,
+      43.425,
+      210.634,
+      135.392
+    ],
+    "vol": 274.889
+  },
+  {
+    "id": 44,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "motor_mount_x4:1",
+      "gearbox_cover_x4:1"
+    ],
+    "name": "gearbox_cover_x4",
+    "box": [
+      33.542,
+      178.892,
+      58.324,
+      49.194,
+      203.833,
+      85.222
+    ],
+    "vol": 2956.509
+  },
+  {
+    "id": 45,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "motor_mount_x4:1",
+      "trigger_x4:1"
+    ],
+    "name": "trigger_x4",
+    "box": [
+      33.767,
+      199.704,
+      21.224,
+      56.669,
+      223.831,
+      93.392
+    ],
+    "vol": 8152.454
+  },
+  {
+    "id": 46,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "motor_mount_x4:1",
+      "=>[0:1:1:47]"
+    ],
+    "name": "SOLID",
+    "box": [
+      31.542,
+      178.892,
+      36.991,
+      51.194,
+      219.731,
+      73.241
+    ],
+    "vol": 11068.592
+  },
+  {
+    "id": 47,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "frame_right_x4:1"
+    ],
+    "name": "frame_right_x4",
+    "box": [
+      21.542,
+      178.892,
+      36.991,
+      33.542,
+      233.0,
+      85.222
+    ],
+    "vol": 12816.166
+  },
+  {
+    "id": 48,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "frame_left_x4:1"
+    ],
+    "name": "frame_left_x4",
+    "box": [
+      49.194,
+      178.892,
+      36.991,
+      61.194,
+      233.0,
+      85.222
+    ],
+    "vol": 12895.676
+  },
+  {
+    "id": 49,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "Helical_Gears v2:1",
+      "Respooler_Gears:1",
+      "helical_gear_30_teeth_x4:1"
+    ],
+    "name": "helical_gear_30_teeth_x4",
+    "box": [
+      25.542,
+      182.954,
+      58.224,
+      31.917,
+      206.953,
+      82.224
+    ],
+    "vol": 1727.183
+  },
+  {
+    "id": 50,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "Helical_Gears v2:1",
+      "Respooler_Gears:1",
+      "helical_gear_15_teeth_x4:1"
+    ],
+    "name": "helical_gear_15_teeth_x4",
+    "box": [
+      26.917,
+      188.579,
+      46.749,
+      34.917,
+      201.293,
+      59.497
+    ],
+    "vol": 508.733
+  },
+  {
+    "id": 51,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Frame:1",
+      "Helical_Gears v2:1",
+      "gear_30_spacer_x4:1"
+    ],
+    "name": "gear_30_spacer_x4",
+    "box": [
+      31.917,
+      189.779,
+      65.049,
+      57.117,
+      200.129,
+      75.399
+    ],
+    "vol": 756.699
+  },
+  {
+    "id": 52,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "lightbox v1:1",
+      "Lightbox v5:1",
+      "[c]_led_diffuser_x4:1"
+    ],
+    "name": "[c]_led_diffuser_x4",
+    "box": [
+      34.45,
+      220.804,
+      79.775,
+      48.248,
+      232.413,
+      91.424
+    ],
+    "vol": 508.056
+  },
+  {
+    "id": 53,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "lightbox v1:1",
+      "Lightbox v5:1",
+      "LED_Retainer:1"
+    ],
+    "name": "LED_Retainer",
+    "box": [
+      29.805,
+      219.144,
+      74.79,
+      52.93,
+      231.823,
+      89.519
+    ],
+    "vol": 685.82
+  },
+  {
+    "id": 54,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "lightbox v1:1",
+      "Lightbox v5:1",
+      "=>[0:1:1:59]"
+    ],
+    "name": "SOLID",
+    "box": [
+      24.542,
+      194.706,
+      63.2,
+      58.194,
+      238.079,
+      93.451
+    ],
+    "vol": 5787.657
+  },
+  {
+    "id": 55,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:1",
+      "Wheel v2:1",
+      "Wheel:1",
+      "Tire:1"
+    ],
+    "name": "Tire",
+    "box": [
+      0.762,
+      173.071,
+      48.341,
+      20.559,
+      216.836,
+      92.106
+    ],
+    "vol": 4436.974
+  },
+  {
+    "id": 56,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:1",
+      "Wheel v2:1",
+      "Wheel:1",
+      "=>[0:1:1:64]"
+    ],
+    "name": "SOLID",
+    "box": [
+      -0.838,
+      171.154,
+      46.424,
+      19.863,
+      218.754,
+      94.024
+    ],
+    "vol": 16701.503
+  },
+  {
+    "id": 57,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:1",
+      "Wheel v2:1",
+      "Hardware:1",
+      "M3x6 SHCS:2"
+    ],
+    "name": "M3x6 SHCS",
+    "box": [
+      9.302,
+      192.204,
+      74.193,
+      14.802,
+      197.704,
+      83.193
+    ],
+    "vol": 101.801
+  },
+  {
+    "id": 58,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:1",
+      "Wheel v2:1",
+      "Hardware:1",
+      "M3 Threaded Insert:2"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      9.552,
+      192.454,
+      75.443,
+      14.552,
+      197.454,
+      79.293
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 59,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:1",
+      "Wheel v2:1",
+      "Hardware:1",
+      "M3 Threaded Insert:1"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      9.552,
+      185.885,
+      67.724,
+      14.552,
+      189.735,
+      72.724
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 60,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:1",
+      "Wheel v2:1",
+      "Hardware:1",
+      "M3x6 SHCS:1"
+    ],
+    "name": "M3x6 SHCS",
+    "box": [
+      9.302,
+      181.885,
+      67.474,
+      14.802,
+      190.885,
+      72.974
+    ],
+    "vol": 101.801
+  },
+  {
+    "id": 61,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:1",
+      "Wheel v2:1",
+      "Drive:1"
+    ],
+    "name": "Drive",
+    "box": [
+      6.859,
+      180.265,
+      55.354,
+      21.709,
+      209.824,
+      84.947
+    ],
+    "vol": 6015.581
+  },
+  {
+    "id": 62,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:2",
+      "Wheel v2:1",
+      "Wheel:1",
+      "Tire:1"
+    ],
+    "name": "Tire",
+    "box": [
+      62.169,
+      173.071,
+      48.341,
+      81.967,
+      216.836,
+      92.106
+    ],
+    "vol": 4436.974
+  },
+  {
+    "id": 63,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:2",
+      "Wheel v2:1",
+      "Wheel:1",
+      "=>[0:1:1:72]"
+    ],
+    "name": "SOLID",
+    "box": [
+      62.865,
+      171.154,
+      46.424,
+      83.567,
+      218.754,
+      94.024
+    ],
+    "vol": 16701.503
+  },
+  {
+    "id": 64,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:2",
+      "Wheel v2:1",
+      "Hardware:1",
+      "M3x6 SHCS:2"
+    ],
+    "name": "M3x6 SHCS",
+    "box": [
+      67.926,
+      192.204,
+      74.193,
+      73.426,
+      197.704,
+      83.193
+    ],
+    "vol": 101.801
+  },
+  {
+    "id": 65,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:2",
+      "Wheel v2:1",
+      "Hardware:1",
+      "M3 Threaded Insert:2"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      68.176,
+      192.454,
+      75.443,
+      73.176,
+      197.454,
+      79.293
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 66,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:2",
+      "Wheel v2:1",
+      "Hardware:1",
+      "M3 Threaded Insert:1"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      68.176,
+      200.173,
+      67.724,
+      73.176,
+      204.023,
+      72.724
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 67,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:2",
+      "Wheel v2:1",
+      "Hardware:1",
+      "M3x6 SHCS:1"
+    ],
+    "name": "M3x6 SHCS",
+    "box": [
+      67.926,
+      199.023,
+      67.474,
+      73.426,
+      208.023,
+      72.974
+    ],
+    "vol": 101.801
+  },
+  {
+    "id": 68,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Wheel v3:2",
+      "Wheel v2:1",
+      "Drive:1"
+    ],
+    "name": "Drive",
+    "box": [
+      61.354,
+      180.084,
+      55.354,
+      76.204,
+      209.642,
+      84.947
+    ],
+    "vol": 6015.581
+  },
+  {
+    "id": 69,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "E-spooler V3:1",
+      "Depressor:1"
+    ],
+    "name": "Depressor",
+    "box": [
+      33.935,
+      199.704,
+      93.392,
+      49.137,
+      217.564,
+      117.061
+    ],
+    "vol": 4156.499
+  },
+  {
+    "id": 70,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Electronics:1",
+      "rgbw_led_pcb:1"
+    ],
+    "name": "rgbw_led_pcb",
+    "box": [
+      36.75,
+      220.38,
+      79.053,
+      46.25,
+      228.123,
+      86.796
+    ],
+    "vol": 141.535
+  },
+  {
+    "id": 71,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "ECAS Bowden Collet:1",
+      "Plunger (1):1"
+    ],
+    "name": "Plunger (1)",
+    "box": [
+      36.925,
+      204.734,
+      33.791,
+      45.925,
+      213.734,
+      39.791
+    ],
+    "vol": 114.278
+  },
+  {
+    "id": 72,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "ECAS Bowden Collet:1",
+      "Collet Body (1):1"
+    ],
+    "name": "Collet Body (1)",
+    "box": [
+      36.2,
+      204.009,
+      35.591,
+      46.65,
+      214.459,
+      40.726
+    ],
+    "vol": 116.764
+  },
+  {
+    "id": 73,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "ECAS Bowden Collet:1",
+      "Seal Retainer (1):1"
+    ],
+    "name": "Seal Retainer (1)",
+    "box": [
+      37.425,
+      205.234,
+      39.941,
+      45.425,
+      213.234,
+      42.291
+    ],
+    "vol": 43.642
+  },
+  {
+    "id": 74,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "ECAS Bowden Collet:1",
+      "Grab Ring (1):1"
+    ],
+    "name": "Grab Ring (1)",
+    "box": [
+      37.625,
+      205.48,
+      39.791,
+      45.225,
+      212.988,
+      40.487
+    ],
+    "vol": 3.597
+  },
+  {
+    "id": 75,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3x10 SHCS:1"
+    ],
+    "name": "M3x10 SHCS",
+    "box": [
+      35.594,
+      202.661,
+      67.491,
+      48.594,
+      208.161,
+      72.991
+    ],
+    "vol": 130.076
+  },
+  {
+    "id": 76,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "MR148ZZ:1"
+    ],
+    "name": "MR148ZZ",
+    "box": [
+      21.542,
+      187.954,
+      63.224,
+      25.542,
+      201.954,
+      77.224
+    ],
+    "vol": 414.69
+  },
+  {
+    "id": 77,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "8x80mm shaft:1"
+    ],
+    "name": "8x80mm shaft",
+    "box": [
+      1.417,
+      190.954,
+      66.224,
+      81.417,
+      198.954,
+      74.224
+    ],
+    "vol": 4021.239
+  },
+  {
+    "id": 78,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3 Threaded Insert (1):1"
+    ],
+    "name": "M3 Threaded Insert (1)",
+    "box": [
+      33.542,
+      212.218,
+      45.537,
+      37.392,
+      217.218,
+      50.537
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 79,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3 Threaded Insert (2):1"
+    ],
+    "name": "M3 Threaded Insert (2)",
+    "box": [
+      45.344,
+      212.218,
+      45.537,
+      49.194,
+      217.218,
+      50.537
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 80,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "MR63 Bearing:1"
+    ],
+    "name": "MR63 Bearing",
+    "box": [
+      40.189,
+      208.911,
+      67.241,
+      42.689,
+      214.911,
+      73.241
+    ],
+    "vol": 53.014
+  },
+  {
+    "id": 81,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3x8 SHCS:1"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      27.742,
+      211.968,
+      45.287,
+      38.742,
+      217.468,
+      50.787
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 82,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "6x3 Magnet:1"
+    ],
+    "name": "6x3 Magnet",
+    "box": [
+      38.368,
+      219.831,
+      40.968,
+      44.368,
+      222.831,
+      46.968
+    ],
+    "vol": 84.637
+  },
+  {
+    "id": 83,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "6x3 Magnet (1):1"
+    ],
+    "name": "6x3 Magnet (1)",
+    "box": [
+      38.368,
+      216.731,
+      40.968,
+      44.368,
+      219.731,
+      46.968
+    ],
+    "vol": 84.637
+  },
+  {
+    "id": 84,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3 Threaded Insert:2"
+    ],
+    "name": "M3 Threaded Insert",
+    "box": [
+      38.868,
+      180.454,
+      58.324,
+      43.868,
+      185.454,
+      62.174
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 85,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3x10 SHCS:2"
+    ],
+    "name": "M3x10 SHCS",
+    "box": [
+      38.618,
+      180.204,
+      49.674,
+      44.118,
+      185.704,
+      62.674
+    ],
+    "vol": 130.076
+  },
+  {
+    "id": 86,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "MR148ZZ:2"
+    ],
+    "name": "MR148ZZ",
+    "box": [
+      57.187,
+      187.954,
+      63.224,
+      61.187,
+      201.954,
+      77.224
+    ],
+    "vol": 414.69
+  },
+  {
+    "id": 87,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "MR63 Bearing:2"
+    ],
+    "name": "MR63 Bearing",
+    "box": [
+      40.189,
+      202.661,
+      67.241,
+      42.689,
+      208.661,
+      73.241
+    ],
+    "vol": 53.014
+  },
+  {
+    "id": 88,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3x8 SHCS:2"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      43.994,
+      211.968,
+      45.287,
+      54.994,
+      217.468,
+      50.787
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 89,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3x8 SHCS:3"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      34.689,
+      209.161,
+      67.491,
+      45.689,
+      214.661,
+      72.991
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 90,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3 Threaded Insert (1):2"
+    ],
+    "name": "M3 Threaded Insert (1)",
+    "box": [
+      26.542,
+      180.923,
+      44.991,
+      31.542,
+      185.923,
+      48.841
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 91,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3 Threaded Insert (1):3"
+    ],
+    "name": "M3 Threaded Insert (1)",
+    "box": [
+      51.194,
+      180.923,
+      44.991,
+      56.194,
+      185.923,
+      48.841
+    ],
+    "vol": 38.431
+  },
+  {
+    "id": 92,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3x8 SHCS:5"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      27.358,
+      210.111,
+      78.642,
+      38.358,
+      215.611,
+      84.142
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 93,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "M3x8 SHCS:4"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      44.493,
+      210.111,
+      78.642,
+      55.493,
+      215.611,
+      84.142
+    ],
+    "vol": 115.939
+  },
+  {
+    "id": 94,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "ZIP TIE v1:2"
+    ],
+    "name": "ZIP TIE v1",
+    "box": [
+      46.029,
+      203.265,
+      50.902,
+      52.636,
+      209.813,
+      54.594
+    ],
+    "vol": 25.521
+  },
+  {
+    "id": 95,
+    "path": [
+      "Lane",
+      "E-Spooler v5:1",
+      "Hardware:1",
+      "ZIP TIE v1:1"
+    ],
+    "name": "ZIP TIE v1",
+    "box": [
+      46.029,
+      206.017,
+      38.738,
+      52.636,
+      212.565,
+      42.43
+    ],
+    "vol": 25.521
+  },
+  {
+    "id": 96,
+    "path": [
+      "Lane",
+      "Idler v1:1",
+      "Roller:1"
+    ],
+    "name": "Roller",
+    "box": [
+      -1.819,
+      20.593,
+      57.07,
+      84.581,
+      38.593,
+      75.07
+    ],
+    "vol": 11402.391
+  },
+  {
+    "id": 97,
+    "path": [
+      "Lane",
+      "Idler v1:1",
+      "Hardware:1",
+      "MR148ZZ:1"
+    ],
+    "name": "MR148ZZ",
+    "box": [
+      -2.369,
+      22.594,
+      59.07,
+      1.631,
+      36.594,
+      73.07
+    ],
+    "vol": 414.69
+  },
+  {
+    "id": 98,
+    "path": [
+      "Lane",
+      "Idler v1:1",
+      "Hardware:1",
+      "MR148ZZ:2"
+    ],
+    "name": "MR148ZZ",
+    "box": [
+      81.131,
+      22.594,
+      59.07,
+      85.131,
+      36.594,
+      73.07
+    ],
+    "vol": 414.69
+  },
+  {
+    "id": 99,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Hardware:1",
+      "M3x8 SHCS:1"
+    ],
+    "name": "M3x8 SHCS",
+    "box": [
+      61.585,
+      194.232,
+      30.391,
+      67.085,
+      199.732,
+      39.391
+    ],
+    "vol": 101.801
+  },
+  {
+    "id": 100,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Hardware:1",
+      "M2x10 STS v1:1"
+    ],
+    "name": "M2x10 STS v1",
+    "box": [
+      47.948,
+      212.466,
+      25.461,
+      59.548,
+      216.266,
+      29.261
+    ],
+    "vol": 41.673
+  },
+  {
+    "id": 101,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Hardware:1",
+      "M3 Washer:1"
+    ],
+    "name": "M3 Washer",
+    "box": [
+      60.835,
+      193.482,
+      33.391,
+      67.835,
+      200.482,
+      33.891
+    ],
+    "vol": 15.221
+  },
+  {
+    "id": 102,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Hardware:1",
+      "M2x10 STS v1:2"
+    ],
+    "name": "M2x10 STS v1",
+    "box": [
+      47.948,
+      212.466,
+      32.061,
+      59.548,
+      216.266,
+      35.861
+    ],
+    "vol": 41.673
+  },
+  {
+    "id": 103,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Bottom^D2F-L_Straight:1"
+    ],
+    "name": "D2F_Bottom^D2F-L_Straight",
+    "box": [
+      49.948,
+      212.86,
+      24.2,
+      55.748,
+      215.86,
+      37.0
+    ],
+    "vol": 144.763
+  },
+  {
+    "id": 104,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Top^D2F-L_Straight:1"
+    ],
+    "name": "D2F_Top^D2F-L_Straight",
+    "box": [
+      49.998,
+      213.66,
+      24.25,
+      55.698,
+      219.36,
+      36.95
+    ],
+    "vol": 81.395
+  },
+  {
+    "id": 105,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Button^D2F-L_Straight:1"
+    ],
+    "name": "D2F_Button^D2F-L_Straight",
+    "box": [
+      51.048,
+      217.86,
+      31.9,
+      54.648,
+      220.36,
+      33.1
+    ],
+    "vol": 8.32
+  },
+  {
+    "id": 106,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Pin^D2F-L_Straight:1"
+    ],
+    "name": "D2F_Pin^D2F-L_Straight",
+    "box": [
+      52.648,
+      209.36,
+      30.15,
+      53.048,
+      213.36,
+      31.05
+    ],
+    "vol": 1.382
+  },
+  {
+    "id": 107,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Hinge^D2F-L_Straight:1"
+    ],
+    "name": "D2F_Hinge^D2F-L_Straight",
+    "box": [
+      50.098,
+      218.438,
+      23.364,
+      55.598,
+      222.654,
+      36.37
+    ],
+    "vol": 10.986
+  },
+  {
+    "id": 108,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Pin^D2F-L_Straight:2"
+    ],
+    "name": "D2F_Pin^D2F-L_Straight",
+    "box": [
+      52.648,
+      209.36,
+      25.069,
+      53.049,
+      213.36,
+      25.971
+    ],
+    "vol": 1.382
+  },
+  {
+    "id": 109,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Pin^D2F-L_Straight:3"
+    ],
+    "name": "D2F_Pin^D2F-L_Straight",
+    "box": [
+      52.648,
+      209.36,
+      35.229,
+      53.049,
+      213.36,
+      36.131
+    ],
+    "vol": 1.382
+  },
+  {
+    "id": 110,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Electronics:1",
+      "D2F-L_Straight v1:1",
+      "D2F_Pin^D2F-L_Straight:4"
+    ],
+    "name": "D2F_Pin^D2F-L_Straight",
+    "box": [
+      52.648,
+      209.36,
+      30.149,
+      53.049,
+      213.36,
+      31.051
+    ],
+    "vol": 1.382
+  },
+  {
+    "id": 111,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "Wire_Section_One:1"
+    ],
+    "name": "Wire_Section_One",
+    "box": [
+      52.245,
+      180.23,
+      24.919,
+      61.161,
+      210.689,
+      36.279
+    ],
+    "vol": 71.288
+  },
+  {
+    "id": 112,
+    "path": [
+      "Lane",
+      "Feed-Trigger_Retainer v2:2",
+      "=>[0:1:1:111]"
+    ],
+    "name": "SOLID",
+    "box": [
+      55.748,
+      188.482,
+      24.0,
+      70.193,
+      219.36,
+      36.991
+    ],
+    "vol": 1564.443
+  }
+]

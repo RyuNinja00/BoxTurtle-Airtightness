@@ -1,0 +1,82 @@
+{
+  "status": "powered-off fit check only; one anchor, no antirotation or gasket compression validation",
+  "anchor_center_assembly_mm": [
+    37.968,
+    196.982,
+    53.391
+  ],
+  "tab_thickness_mm": 2,
+  "hole_diameter_mm": 3.6,
+  "tool_access_diameter_mm": 8,
+  "nominal_replacement_screw": "M3x10 SHCS, retain original washer; verify original engagement and no bottoming",
+  "new_tab_intersection_mm3": {
+    "4 360mm 2020": 0,
+    "8 No_Hardware_Plain v1": 0,
+    "10 gearbox_cover_x4": 0,
+    "11 trigger_x4": 0,
+    "12 SOLID": 0,
+    "13 frame_right_x4": 0,
+    "14 frame_left_x4": 0,
+    "15 Depressor": 0,
+    "17 M2x10 STS v1": 0,
+    "18 M3 Washer": 0,
+    "19 M2x10 STS v1": 0,
+    "20 D2F_Bottom^D2F-L_Straight": 0,
+    "21 D2F_Top^D2F-L_Straight": 0,
+    "22 D2F_Button^D2F-L_Straight": 0,
+    "23 D2F_Pin^D2F-L_Straight": 0,
+    "24 D2F_Hinge^D2F-L_Straight": 0,
+    "25 D2F_Pin^D2F-L_Straight": 0,
+    "26 D2F_Pin^D2F-L_Straight": 0,
+    "27 D2F_Pin^D2F-L_Straight": 0,
+    "28 Wire_Section_One": 0.0,
+    "29 SOLID": 0.0,
+    "30 Hex_Front v2": 0
+  },
+  "sample_clearance_mm": {
+    "-10": 4.4547,
+    "-8": 4.4637,
+    "-6": 4.5453,
+    "-4": 4.6992,
+    "-2": 4.9255,
+    "0": 5.2236,
+    "2": 5.5515,
+    "4": 5.9506,
+    "6": 5.4789,
+    "8": 3.4836,
+    "10": 1.5098
+  },
+  "parts": {
+    "BT-S01_R1_single_anchor_ABS": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "extents_mm": [
+        59.0,
+        64.69999694824219,
+        35.0
+      ]
+    },
+    "BT-S01_R1_access_plug_TPU": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "extents_mm": [
+        10.997538377530873,
+        10.998769440047909,
+        3.9000000953674316
+      ]
+    },
+    "BT-S01_R1_mount_tab_reference": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "extents_mm": [
+        13.0,
+        9.0,
+        2.0
+      ]
+    }
+  },
+  "replacement_screw_hood_overlap_mm3": 0.0022879640033171456
+}

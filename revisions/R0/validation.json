@@ -1,0 +1,136 @@
+{
+  "reference": "BoxTurtle.step V1, lane_3 assembly positions",
+  "scope": "CAD reference only, LDO molded tray not verified",
+  "hood_bbox_mm": [
+    59.0,
+    64.69999999999999,
+    35.0
+  ],
+  "parts": {
+    "BT-S01_hood_ABS": {
+      "valid": true,
+      "volume_mm3": 16948.97600000003,
+      "solids": 1
+    },
+    "BT-S01_gasket_lower_TPU": {
+      "valid": true,
+      "volume_mm3": 874.3800000000003,
+      "solids": 2
+    },
+    "BT-S01_gasket_front_TPU": {
+      "valid": true,
+      "volume_mm3": 159.894,
+      "solids": 1
+    },
+    "BT-S03_grommet_lower_TPU": {
+      "valid": true,
+      "volume_mm3": 527.1594080698756,
+      "solids": 1
+    },
+    "BT-S03_grommet_upper_TPU": {
+      "valid": true,
+      "volume_mm3": 489.5204080698753,
+      "solids": 1
+    }
+  },
+  "interference_mm3": {
+    "4 360mm 2020": 0.0,
+    "8 No_Hardware_Plain v1": 0.0,
+    "10 gearbox_cover_x4": 0.0,
+    "11 trigger_x4": 0.0,
+    "12 SOLID": 0.0,
+    "13 frame_right_x4": 0.0,
+    "14 frame_left_x4": 0.0,
+    "15 Depressor": 0.0,
+    "16 M3x8 SHCS": 0.0,
+    "17 M2x10 STS v1": 0.0,
+    "18 M3 Washer": 0.0,
+    "19 M2x10 STS v1": 0.0,
+    "20 D2F_Bottom^D2F-L_Straight": 0.0,
+    "21 D2F_Top^D2F-L_Straight": 0.0,
+    "22 D2F_Button^D2F-L_Straight": 0.0,
+    "23 D2F_Pin^D2F-L_Straight": 0.0,
+    "24 D2F_Hinge^D2F-L_Straight": 0.0,
+    "25 D2F_Pin^D2F-L_Straight": 0.0,
+    "26 D2F_Pin^D2F-L_Straight": 0.0,
+    "27 D2F_Pin^D2F-L_Straight": 0.0,
+    "28 Wire_Section_One": 0.0,
+    "29 SOLID": 0.0,
+    "30 Hex_Front v2": 0.0
+  },
+  "trigger_sample_clearance_mm": {
+    "-10": 4.4547,
+    "-8": 4.4637,
+    "-6": 4.5453,
+    "-4": 4.6992,
+    "-2": 4.9255,
+    "0": 5.2236,
+    "2": 5.5515,
+    "4": 5.9506,
+    "6": 5.4789,
+    "8": 3.4836,
+    "10": 1.5098
+  },
+  "seal_contact": {
+    "low_vs_tray": {
+      "intersection_mm3": 35.29098500425414,
+      "gasket_volume_mm3": 874.3800000000003
+    },
+    "high_vs_rail": {
+      "intersection_mm3": 39.99989481116111,
+      "gasket_volume_mm3": 159.894
+    }
+  },
+  "mesh_validation": {
+    "BT-S01_gasket_front_TPU.stl": {
+      "watertight": true,
+      "consistent_winding": true,
+      "extents_mm": [
+        55.0,
+        7.199999809265137,
+        1.350000023841858
+      ],
+      "volume_mm3": 159.89397613477658
+    },
+    "BT-S01_gasket_lower_TPU.stl": {
+      "watertight": true,
+      "consistent_winding": true,
+      "extents_mm": [
+        59.0,
+        57.5,
+        1.5
+      ],
+      "volume_mm3": 874.3799319577216
+    },
+    "BT-S03_grommet_lower_TPU.stl": {
+      "watertight": true,
+      "consistent_winding": true,
+      "extents_mm": [
+        15.199999809265137,
+        5.800000190734863,
+        7.5
+      ],
+      "volume_mm3": 527.1662460767933
+    },
+    "BT-S01_hood_ABS.stl": {
+      "watertight": true,
+      "consistent_winding": true,
+      "extents_mm": [
+        59.0,
+        64.69999694824219,
+        35.0
+      ],
+      "volume_mm3": 16948.96628306674
+    },
+    "BT-S03_grommet_upper_TPU.stl": {
+      "watertight": true,
+      "consistent_winding": true,
+      "extents_mm": [
+        15.199999809265137,
+        5.800000190734863,
+        6.800000190734863
+      ],
+      "volume_mm3": 489.5270109852757
+    }
+  }
+}
