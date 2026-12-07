@@ -1,6 +1,6 @@
 # Engineering handoff — 2026-12-06 (post-review)
 
-Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first. Earlier handoffs are kept in [docs/history/](docs/history/): the [R3 repo handoff](docs/history/HANDOFF_R3_2026-12-06.md) and the [consolidated R3 handoff](docs/history/Engineering_Handoff_R3_consolidated_2026-12-06.md). Their requirements, test data and safety constraints still apply. Their ordering of next steps is replaced below.
+Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6, its comparison with the original ChatGPT conversation. Earlier handoffs are kept in [docs/history/](docs/history/): the [R3 repo handoff](docs/history/HANDOFF_R3_2026-12-06.md) and the [consolidated R3 handoff](docs/history/Engineering_Handoff_R3_consolidated_2026-12-06.md). Their requirements, test data and safety constraints still apply. Their ordering of next steps is replaced below.
 
 ## Current state
 - **Prototypes:** nothing has been printed, fitted or physically tested.
@@ -20,9 +20,11 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first. Earlier hando
 
 ## Next work, ordered
 1. **Instrument (Phase 0).** Two logged digital RH/T sensors, one inside and one in the room, plus a 0.01 g scale for the sieves. Record the enclosure's panel material, thickness and inside dimensions.
-2. **Baselines.** No-desiccant exchange rate k with the enclosure closed, powered off, then repeated with the BoxTurtle powered and bay fans running. Then a steady state with desiccant, logged for at least 24 h. Weigh the sieves before and after (g/day).
-3. **Desiccant side (Phase 1).** Regenerate the sieves and confirm by mass loss. Spread them in thin, open containers. Re-measure the steady state. Stop here if the target is met.
-4. **Leak localisation (Phase 2).** Slight positive pressure through one dryer port (powered off) plus a smoke or incense test at all seams, door corners, extrusion ends and tray notches from the bay side. Then seal one suspect at a time with removable tape or putty and measure Δk or Δg/day.
+2. **Baselines.** No-desiccant exchange rate k with the enclosure closed, powered off, then repeated with the BoxTurtle powered and bay fans running (Tests A–C mixed both; log fan state). Record the PolyDryer configuration every time. Then a steady state with desiccant, logged for at least 24 h. Weigh the sieves before and after (g/day).
+   - **Sieve jar test** (in parallel): about 100 g of sieves sealed in a 500 mL jar with one sensor for 12–24 h, to check the sieves themselves.
+   - **Dryer A/B:** PolyDryer running, connected but off, and removed with ports sealed.
+3. **Desiccant side (Phase 1).** Regenerate the sieves and confirm by mass loss. Spread them in thin, open containers; consider the upstream LDO-tray desiccant cases (commit `de5b079`). Re-measure the steady state. Stop here if the target is met.
+4. **Leak localisation (Phase 2).** First a flashlight test (powered off, dark room, light in the bay, look into each tray and around the door). Then slight positive pressure through one dryer port (powered off) plus a smoke or incense test at all seams, door corners, extrusion ends and tray notches from the bay side. Then seal one suspect at a time with removable tape or putty and measure Δk or Δg/day.
 5. **Physical facts for any hood work.** Under one lane: photograph the PTFE route from the trigger collet to the extruder, every wire through the tray opening, and the moulded tray underside (calipers plus a clay or putty impression). Measure the real trigger stroke and the skirt clearance.
 6. **Design only for proven paths (Phase 3).**
    - **R4 hood:** only if the notch test shows a real benefit. It needs pass-throughs for the PTFE and every wire, a compliant gasket with ≥1 mm working range, a mount that loads the seal toward the tray, and relaxed front and rear clearances.
@@ -37,4 +39,4 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first. Earlier hando
 - **Regenerating CAD:** generators need CadQuery/OCP and trimesh. They were not installable in the review session, so re-run them in a copy of the revision folder where packages are available.
 
 ## Open questions for the owner
-See review §5: fans on or off during tests, panel material and volume, PTFE and wire routes under the tray, and sensors/scale availability.
+Answered: tests ran powered with fans intermittent; sensors, scale and pump/incense are available (review §6). Still open: panel material and inside dimensions (volume), and the PTFE and wire routes under one tray.
