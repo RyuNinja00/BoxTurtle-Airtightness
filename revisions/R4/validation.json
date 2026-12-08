@@ -96,22 +96,57 @@
    "0": 99,
    "4": 93,
    "8": 89
-  }
+  },
+  "note": "iteration 1 (no saddle, 0.6 mm): blade+putty 50/57/69/78/81; saddle variants listed under BT-S10.variants"
  },
  "BT-S10": {
-  "volume_mm3": 813.65,
-  "extents_mm": [
-   15.2,
-   11.4,
-   16.6
-  ],
-  "watertight": true,
-  "single_body": true,
-  "min_clearance_to_arm_swept_0_8deg_mm": 0.57,
-  "min_gap_to_fixed_parts_mm": 0.28,
-  "arm_clash_voxels": 0,
-  "install": "drop in from above in front of trigger arm; no disassembly",
-  "material": "ABS (rigid, keeps clearance)"
+  "design": "saddle blade: wedge in front of trigger near pivot + cap over lightbox/LED-retainer top ridge",
+  "install": "drop in from above in front of trigger, saddle over the ridge; no disassembly, no adhesive",
+  "material": "ABS",
+  "variants": {
+   "0.4 mm": {
+    "file": "BT-S10_arm_front_blade_c0.4mm_ABS_print.stl",
+    "min_clearance_to_arm_swept_0_8deg_mm": 0.4,
+    "min_gap_to_fixed_parts_mm": 0.28,
+    "blade_plus_putty_mm2": {
+     "0": 48,
+     "2": 54,
+     "4": 67,
+     "6": 76,
+     "8": 79
+    },
+    "arm_clash_voxels": 0,
+    "watertight": true
+   },
+   "0.6 mm": {
+    "file": "BT-S10_arm_front_blade_c0.6mm_ABS_print.stl",
+    "min_clearance_to_arm_swept_0_8deg_mm": 0.57,
+    "min_gap_to_fixed_parts_mm": 0.28,
+    "blade_plus_putty_mm2": {
+     "0": 50,
+     "2": 57,
+     "4": 69,
+     "6": 78,
+     "8": 81
+    },
+    "arm_clash_voxels": 0,
+    "watertight": true
+   },
+   "0.8 mm": {
+    "file": "BT-S10_arm_front_blade_c0.8mm_ABS_print.stl",
+    "min_clearance_to_arm_swept_0_8deg_mm": 0.72,
+    "min_gap_to_fixed_parts_mm": 0.28,
+    "blade_plus_putty_mm2": {
+     "0": 52,
+     "2": 60,
+     "4": 73,
+     "6": 82,
+     "8": 86
+    },
+    "arm_clash_voxels": 0,
+    "watertight": true
+   }
+  }
  },
  "reproduced": "Full pipeline re-run from scratch (fetch_inputs.sh + run_all.sh) on 2026-12-07 reproduced all numbers above.",
  "limitations": [

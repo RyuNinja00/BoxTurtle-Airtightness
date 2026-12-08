@@ -14,3 +14,4 @@ python3 -I profile.py             # side-plane profiles (yz.pkl)
 python3 -I blade_build.py         # BT-S10 voxel model + clearance check
 python3 -I export_blade.py        # STL export + mesh check
 python3 -I evalblade.py           # min-cut with blade / putty
+./build_variants.sh               # BT-S10 saddle variants 0.4/0.6/0.8 mm
