@@ -3,7 +3,7 @@ Current R4 parts first, then the historical R2+R3 list. **Nothing has been print
 
 | Part | Status | Per lane / system |
 |---|---|---|
-| **BT-S10 R4 saddle blade, ABS** (0.4 / 0.6 / 0.8 mm arm clearance) | **Modeled; first fit print recommended (0.6 mm)** ([R4](../revisions/R4/README.md)) | 1 / 4 |
+| **BT-S10 R4 saddle blade, ABS** (0.4 / 0.6 mm true arm clearance, chamfered) | **Modeled; first fit print recommended (0.6 mm)** ([R4](../revisions/R4/README.md)) | 1 / 4 |
 | **Wire-slot putty** (non-hardening, e.g. butyl/duct-seal) | R4: about 0.4 cm³ per lane, around the wires in the frame pocket | ~2 cm³ total |
 | BT-S01 R2 hood, ABS | Modeled; on hold (PTFE tube trapped, review §2.1) | 1 / 4 |
 | BT-S01 R2 contour left/right and front TPU | Modeled to printed tray; likely wrong for moulded tray | 1 each / 4 each |
