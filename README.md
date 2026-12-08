@@ -2,7 +2,7 @@
 
 **Engineering work in progress (R4, 2026-12-07). Nothing has been printed or fit-checked yet. Not a production-ready kit.**
 
-> **New in R4:** the [trigger-arm channel seal](revisions/R4/README.md). A drop-in saddle blade (BT-S10, no disassembly or adhesive, three clearance variants) plus putty in the wire slot cuts the modelled bay-to-chamber opening per lane from 139–170 mm² to about 48–86 mm².
+> **New in R4:** the [trigger-arm channel seal](revisions/R4/README.md). A drop-in saddle blade (BT-S10: chamfered, no disassembly or adhesive, 0.4 / 0.6 mm clearance variants) plus putty in the wire slot cuts the modelled bay-to-chamber opening per lane from 139–170 mm² to about 55–90 mm².
 
 > **Read the [2026-12-06 review](docs/REVIEW-2026-12-06.md) first.** The R2 hood as modelled has no pass-through for the lane PTFE tube and is on hold. The plan now starts with measurement and the desiccant side, then leak localisation, and designs seals only for proven paths.
 

@@ -7,7 +7,7 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 - **R4 (2026-12-07):** the trigger-arm channel is now mapped from the full V1 CAD.
   - **Trigger:** travel is 0–7°.
   - **Open area per lane:** 139–170 mm² narrowest bay-to-chamber opening. About 94 mm² is around the arm, 38 mm² is the frame wire/zip-tie pocket and 6 mm² is the filament path.
-  - **Proposed fix:** BT-S10 drop-in blade + putty in the wire slot, modelled at 50–81 mm². See [revisions/R4](revisions/R4/README.md).
+  - **Proposed fix:** BT-S10 drop-in saddle blade (refined lofted solid with chamfers, 0.4 / 0.6 mm true clearance) + putty in the wire slot, modelled at 55–90 mm². See [revisions/R4](revisions/R4/README.md).
 - **R2 hood:** on hold. As modelled it encloses the lane's tray ECAS collet with no pass-through for the PTFE tube to the extruder (review §2.1). Wire routes for the LED and respooler motor are also unverified.
 - **R2 gaskets:** the contour gaskets were cut from the printed tray, not the LDO moulded tray. Compression comes from a rigid printed stack with ±0.3–0.5 mm likely error against a 0.25 mm design interference.
 - **R3:** rail coupons are still useful as fit gauges. Unused-lane caps are low value (about 1% of the estimated leak).

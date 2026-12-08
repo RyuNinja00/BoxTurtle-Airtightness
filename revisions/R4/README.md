@@ -26,12 +26,13 @@ The best a stationary, non-contact filler can theoretically do is **74–80 mm²
 
 | Item | What | Install | Disassembly |
 |---|---|---|---|
-| **BT-S10** saddle blade | ABS, about 15.2 × 13.4 × 16.6 mm, ~0.95 cm³. A wedge fills the gap between the trigger's front face and the lightbox/LED retainer from Z 98 to 113, and a saddle caps the retainer's top ridge so the part can't slide or drop in. Three arm-clearance variants: **0.4 / 0.6 / 0.8 mm** (checked at 0.25° steps over 0–8°); 0.28 mm relief to fixed parts. | Remove the spool. Drop it in from above, in front of the trigger, saddle toward the front, until it seats on the ridge. Lift it straight out to remove. | None |
+| **BT-S10** saddle blade | ABS, about 15.2 × 12.8 × 15.4 mm, ~0.82 cm³ (0.6 mm version). A wedge fills the gap between the trigger's front face and the lightbox/LED retainer from Z 99 to 113, and a saddle caps the retainer's top ridge so the part can't slide or drop in. It's a smooth lofted solid: 0.4 mm chamfers on every outside corner of the profile, 0.5 mm × 45° chamfers on both side faces (a lead-in between the frames, and no elephant foot on the bed face), and no slivers under 0.4 mm. Two variants built to **true** edge-to-edge clearance: **0.4 mm and 0.6 mm** to the arm over its full 0–8° swing, 0.25 mm to fixed parts. | Remove the spool. Drop it in from above, in front of the trigger, saddle toward the front, until it seats on the ridge. Lift it straight out to remove. | None |
 | Wire-slot seal | Non-hardening putty (e.g. butyl or electrical duct-seal putty), about 0.4 cm³ per lane, pressed around the wires in the pocket. | From below the tray, or from above beside the left frame. Keep it off the zip-tie head and moving parts. | None |
 
-Files (print the **0.6 mm** one first; if the arm swings freely with margin, try **0.4 mm**; use **0.8 mm** if it touches):
-- `BT-S10_arm_front_blade_c0.6mm_ABS_print.stl` (also `c0.4mm`, `c0.8mm`): print orientation, side face on the bed, no supports, 0.2 mm layers, 3+ walls.
-- `..._assembly.stl`: the same parts in R2 assembly coordinates, for fit checks in Fusion.
+Files (print the **0.6 mm** one first; if the arm swings freely with margin, try **0.4 mm**):
+- `BT-S10_arm_front_blade_c0.6mm_ABS_print.stl` (also `c0.4mm`): print orientation, chamfered side face on the bed, no supports. Use 0.2 mm layers, a 0.4 mm nozzle and 3+ walls; the centre section is about 1 mm thick, so let the slicer print thin walls.
+- `..._assembly.stl`: the same parts in R2 assembly coordinates. Each is about 4.3–4.7k facets, small enough for Fusion's *Mesh → Convert Mesh* (faceted) if you want to edit it as a solid.
+- Figures: `figures/blade_3d_print_orientation.png`, `figures/blade_fit_side_sections.png`.
 
 ## Modelled effect (min-cut open area per lane, mm², at 0 / 2 / 4 / 6 / 8°)
 
@@ -39,20 +40,21 @@ Files (print the **0.6 mm** one first; if the arm swings freely with margin, try
 |---|---|---|---|---|---|
 | Baseline | 139 | 146 | 160 | 170 | 162 |
 | Putty only | 102 | 108 | 122 | 132 | 124 |
-| BT-S10 only | 88 | 94 | 107 | 116 | 119 |
-| BT-S10 (first version, no saddle) + putty | 50 | 57 | 69 | 78 | 81 |
-| **Saddle BT-S10, 0.4 mm + putty** | **48** | **54** | **67** | **76** | **79** |
-| Saddle BT-S10, 0.6 mm + putty | 50 | 57 | 69 | 78 | 81 |
-| Saddle BT-S10, 0.8 mm + putty | 52 | 60 | 73 | 82 | 86 |
+| BT-S10 0.6 mm only (0 / 4 / 8°) | 98 | – | 114 | – | 127 |
+| **BT-S10 0.6 mm + putty** | **60** | **64** | **77** | **86** | **90** |
+| BT-S10 0.4 mm + putty | 55 | 59 | 71 | 80 | 84 |
 
-That's about a 50–64% smaller opening, which by Fickian scaling means roughly 2× lower leak conductance through these paths. Figure: `figures/mincut_results.png`. Fit: `figures/blade_fit_side_sections.png`.
+That's about a 47–62% smaller opening than the baseline, which by Fickian scaling means roughly 2× lower leak conductance through these paths. Figure: `figures/mincut_results.png`.
+
+> **Correction (2026-12-08).** PR #8's voxel blades quoted clearances measured between pixel *centres*. Their true edge gaps were about 0.2 / 0.37 / 0.52 mm to the arm and about 0.1 mm to the lightbox, and their sealing figures (48–86 mm²) were correspondingly optimistic. The refined parts are built and checked to true clearances. The 0.8 mm variant is withdrawn: the refined 0.6 mm part is already looser than the old "0.8", and a true 0.8 mm version would leave a centre wedge too thin to print.
 
 ## Before relying on it (physical checks)
 
 1. Print one BT-S10 (0.6 mm), power off, remove the spool, and drop it in. With it fitted, cycle the trigger by hand through its whole travel: it must never touch the blade, and it must return freely.
 2. Check that no LED or motor wires pass through the gap in front of the trigger. If any do, notch the blade or route the wires away. Wires are not in the CAD.
 3. Check the depressor doesn't move into the blade's lip (0.5 mm nominal clearance).
-4. Run the flashlight test (light in the bay, room dark) before and after fitting, then the humidity A/B test (`research/TESTS.md`).
+4. With the blade seated, slide a strip of paper between it and the trigger's front face. It should pass at rest and with the trigger held fully forward.
+5. Run the flashlight test (light in the bay, room dark) before and after fitting, then the humidity A/B test (`research/TESTS.md`).
 
 ## What's left, and the next idea
 
@@ -67,9 +69,9 @@ A stationary part can't close that last gap. The next design step is a small **a
 
 - 0.5 mm voxels, so min-cut is a ranking metric, not a leak rate.
 - The lightbox, LED and depressor are sectioned from the STEP B-rep with chord-approximated curves.
-- No STEP export: there is no CAD kernel here. The STL is a 0.2 × 0.2 × 0.4 mm voxel surface, which is fine for FDM.
+- No STEP export: there is no CAD kernel here. The release STLs are lofted solids, stitched through 38 profile stations every 0.4 mm across the width.
 - Print tolerances, wires and the LDO moulded tray are not modelled. BT-S10 doesn't touch the tray.
 
 ## Reproduce
 
-`tools/fetch_inputs.sh` (upstream V1 STLs at `3ea3410` plus the archived V1 STEP), then `tools/run_all.sh` (this also runs `build_variants.sh` for the saddle variants). Outputs go to `build/r4/` (git-ignored). A full run takes about 6 minutes and reproduced every number above on 2026-12-07. See `validation.json`, `alignment_report.json` and `travel.json`.
+`tools/fetch_inputs.sh` (upstream V1 STLs at `3ea3410` plus the archived V1 STEP), then `tools/run_all.sh`. That also runs `build_variants.sh` (voxel saddle blades) and `build_refined.sh` (lofted, chamfered release parts, checked every 0.1 mm across the width). Outputs go to `build/r4/` (git-ignored). A full run takes about 6 minutes and reproduced every number above on 2026-12-07. See `validation.json`, `alignment_report.json` and `travel.json`.

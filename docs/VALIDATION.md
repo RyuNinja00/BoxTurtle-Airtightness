@@ -15,3 +15,8 @@ Release gates: actual molded-tray fit, full mechanism motion and return, skirt/P
 - **Method:** upstream V1 STLs (@3ea3410) aligned to R2 assembly coordinates by axis rotation plus bounding box, scored against STEP vertices (median error ≤ 0.0006 mm). Lightbox, LED parts, depressor and gears are taken from the full V1 STEP via its assembly transform chain and sectioned from the B-rep; this was checked against the trigger mesh (identical on planar sections). Open area is a voxel (0.5 mm) max-flow/min-cut between the bay and the chamber.
 - **Reproduced:** a full re-run from scratch reproduced every number in `revisions/R4/validation.json`.
 - **Not done:** no physical fit, no STEP export (no CAD kernel), wires and PTFE tubes not modelled, LDO moulded tray not digitised (BT-S10 does not touch the tray).
+- **Refined release parts (2026-12-08):** BT-S10 is now a lofted solid (38 stations, contour stitching) with chamfers, replacing the voxel STLs.
+  - **Clearances:** built from exact distance fields to **true** edge-to-edge clearances: 0.4 / 0.6 mm to the arm swept 0–8° (checked at 0.25°) and 0.25 mm to fixed parts.
+  - **Check method:** mesh sections every 0.1 mm across the width, with zero overlap found.
+  - **Reproducibility:** `build_refined.sh` regenerates byte-identical STLs.
+  - **Correction:** the earlier voxel-part clearances were pixel-centre distances, about 0.2 mm optimistic. See the R4 README.
