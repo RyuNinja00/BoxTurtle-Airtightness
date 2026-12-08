@@ -5,3 +5,4 @@ regenerated/
 .DS_Store
 Thumbs.db
 .env
+build/
