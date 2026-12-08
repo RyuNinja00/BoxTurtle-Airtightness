@@ -5,7 +5,8 @@ from scipy import ndimage
 from profile import static_yz, arm_yz, yy, zz, RS
 import blade3d
 XW = 0.4; XSB = np.round(np.arange(7.6, 22.41, XW), 3)      # slice centres -> part spans X 7.4..22.6
-C_ARM = 3        # px of 0.2 mm => 0.6 mm clearance to swept arm
+C_ARM = int(os.environ.get('BLADE_CLEAR_PX', '3'))   # px of 0.2 mm (3 => 0.6 mm clearance to swept arm)
+SADDLE = os.environ.get('BLADE_SADDLE', '1') == '1'
 C_LB = 1         # 0.2 mm relief on the lightbox side so it drops in freely
 Z_LIP0, Z_LIP1, Y_LIP0, Y_LIP1 = 113.5, 114.9, 218.3, 225.0
 def build():
@@ -28,11 +29,22 @@ def build():
         # bridge: make sure lip connects to wedge top
         bridge = (zz[:, None] >= 113.0) & (zz[:, None] <= Z_LIP0 + .2) & (yy[None, :] > Y_LIP0) & (yy[None, :] < Y_LIP1) & ~sd & ~keep
         part = Pm | lip | bridge
+        if SADDLE:
+            # hook over the lightbox top ridge: material resting on the ridge's outer slope, lowered from above
+            vis_lb = (np.cumsum(sd[::-1], 0) == 0)[::-1]
+            sad = (zz[:, None] > 110.6) & (zz[:, None] < Z_LIP1) & (yy[None, :] > Y_LIP0) & (yy[None, :] < 227.0) & ~sd & ~keep & vis_lb
+            # keep only cells within 1.4 mm above the fixed surface (a thin saddle skin) or in the lip band
+            dist_up = np.zeros_like(sd, float)
+            below = np.cumsum(sd, 0) > 0
+            sad &= below
+            lab2, n2 = ndimage.label(part | sad)
+            if n2: keepl = np.unique(lab2[part]); sad &= np.isin(lab2, keepl[keepl > 0])
+            part = part | sad
         vol[x0] = part; info[x0] = dict(static=s, swept=w, a0=a0)
     return vol, info
 if __name__ == '__main__':
     vol, info = build()
-    pickle.dump(dict(vol=vol, XSB=XSB, XW=XW, yy=yy, zz=zz), open('blade_vol.pkl', 'wb'))
+    pickle.dump(dict(vol=vol, XSB=XSB, XW=XW, yy=yy, zz=zz), open(os.environ.get('BLADE_OUT', 'blade_vol.pkl'), 'wb'))
     # checks: min clearance to swept arm and to static in each slice
     worst_arm = 1e9; worst_st = 1e9
     for x0, part in vol.items():

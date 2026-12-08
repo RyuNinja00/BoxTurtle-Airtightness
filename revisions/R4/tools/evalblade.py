@@ -1,7 +1,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from paths import *
 import sys, pickle;  from candidates import *
-def blade_mask():
-    D = pickle.load(open('blade_V.pkl', 'rb')); V = D['V']
+def blade_mask(tag=''):
+    D = pickle.load(open(f'blade_V{tag}.pkl', 'rb')); V = D['V']
     ix = np.floor((xs2 - D['x0']) / D['dx']).astype(int); iy = np.floor((ys2 - D['y0']) / D['dy']).astype(int); iz = np.floor((zs2 - D['z0']) / D['dz']).astype(int)
     okx = (ix >= 0) & (ix < V.shape[0]); oky = (iy >= 0) & (iy < V.shape[1]); okz = (iz >= 0) & (iz < V.shape[2])
     M = np.zeros(St.shape, bool)
