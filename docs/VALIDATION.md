@@ -10,3 +10,8 @@ Release gates: actual molded-tray fit, full mechanism motion and return, skirt/P
 - **Reproduced:** all 18 humidity-log rows (0 mismatches); all 25 R2/R3 STL meshes are watertight with the recorded extents, checked with a separate numpy edge-manifold check (`analysis/steppts.py`).
 - **Not re-run:** B-rep Booleans and clearance checks (CadQuery/OCP not installable in that session).
 - **New finding:** the R2 interference set (ids 2, 4, 8, 10–30) excludes the tray ECAS collet, the extruder and the PTFE tube between them. The hood encloses the collet with no pass-through (`analysis/filament_path_vs_r2_hood.py`, `docs/review/R2_hood_vs_filament_path.png`). Future checks must include every filament-path and wiring item crossing the tray, including unmodelled tubes and wires, as explicit keep-out volumes.
+
+## R4 (2026-12-07)
+- **Method:** upstream V1 STLs (@3ea3410) aligned to R2 assembly coordinates by axis rotation plus bounding box, scored against STEP vertices (median error ≤ 0.0006 mm). Lightbox, LED parts, depressor and gears are taken from the full V1 STEP via its assembly transform chain and sectioned from the B-rep; this was checked against the trigger mesh (identical on planar sections). Open area is a voxel (0.5 mm) max-flow/min-cut between the bay and the chamber.
+- **Reproduced:** a full re-run from scratch reproduced every number in `revisions/R4/validation.json`.
+- **Not done:** no physical fit, no STEP export (no CAD kernel), wires and PTFE tubes not modelled, LDO moulded tray not digitised (BT-S10 does not touch the tray).

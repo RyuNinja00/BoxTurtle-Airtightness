@@ -1,8 +1,10 @@
 # Current parts and tentative BOM
-Historical R2+R3 parts list. **Nothing has been printed.** Per the [2026-12-06 review](REVIEW-2026-12-06.md), the R2 hood/gasket set is on hold: it has no PTFE pass-through, its gaskets were cut from the printed tray rather than the moulded one, and it has no compliant compression. Do not buy four-lane hardware. Quantities are planning values only.
+Current R4 parts first, then the historical R2+R3 list. **Nothing has been printed.** Per the [2026-12-06 review](REVIEW-2026-12-06.md), the R2 hood/gasket set is on hold: it has no PTFE pass-through, its gaskets were cut from the printed tray rather than the moulded one, and it has no compliant compression. Do not buy four-lane hardware. Quantities are planning values only.
 
 | Part | Status | Per lane / system |
 |---|---|---|
+| **BT-S10 R4 arm front blade, ABS** | **Modeled; first fit print recommended** ([R4](../revisions/R4/README.md)) | 1 / 4 |
+| **Wire-slot putty** (non-hardening, e.g. butyl/duct-seal) | R4: about 0.4 cm³ per lane, around the wires in the frame pocket | ~2 cm³ total |
 | BT-S01 R2 hood, ABS | Modeled; on hold (PTFE tube trapped, review §2.1) | 1 / 4 |
 | BT-S01 R2 contour left/right and front TPU | Modeled to printed tray; likely wrong for moulded tray | 1 each / 4 each |
 | BT-S03 split TPU wire seals | 1.2, 1.6, 2.0, 2.4 mm nominal bores | 1 matched pair / 4 pairs |

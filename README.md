@@ -1,6 +1,8 @@
 # BoxTurtle Airtightness — V1 retrofit
 
-**Engineering work in progress (R3 + independent review, 2026-12-06). Nothing has been printed or fit-checked yet. Not a production-ready kit.**
+**Engineering work in progress (R4, 2026-12-07). Nothing has been printed or fit-checked yet. Not a production-ready kit.**
+
+> **New in R4:** the [trigger-arm channel seal](revisions/R4/README.md). A drop-in blade (BT-S10, no disassembly) plus putty in the wire slot cuts the modelled bay-to-chamber opening per lane from 139–170 mm² to 50–81 mm².
 
 > **Read the [2026-12-06 review](docs/REVIEW-2026-12-06.md) first.** The R2 hood as modelled has no pass-through for the lane PTFE tube and is on hold. The plan now starts with measurement and the desiccant side, then leak localisation, and designs seals only for proven paths.
 
@@ -18,7 +20,7 @@ Independent retrofit for a four-lane BoxTurtle V1 with LDO injection-molded tray
 - [Repository notes](docs/GITHUB.md)
 
 ## Current design
-Historical baseline is **R2 + R3**. R2 is on hold pending the review findings; no revision is approved for printing beyond fit gauges. R2 contains the hood, two rail brackets per lane, conformal gaskets and split wire seals; R3 adds T-slot plug and unused-lane cap fit coupons and penetration analysis. R0/R1 are superseded history, not recommended for operation.
+Current direction is **R4** (BT-S10 blade + wire-slot putty), ready for a one-lane, powered-off fit print. R2 is on hold pending the review findings; R3 coupons remain fit gauges. R2 contains the hood, two rail brackets per lane, conformal gaskets and split wire seals; R3 adds T-slot plug and unused-lane cap fit coupons and penetration analysis. R0/R1 are superseded history, not recommended for operation.
 
 | Revision | Folder | Role |
 |---|---|---|
@@ -26,6 +28,7 @@ Historical baseline is **R2 + R3**. R2 is on hold pending the review findings; n
 | R1 | [revisions/R1](revisions/R1/README.md) | Single-anchor mounting study, superseded |
 | R2 | [revisions/R2](revisions/R2/README.md) | Independently mounted hood and conformal seals |
 | R3 | [revisions/R3](revisions/R3/README.md) | Rail plugs, lane caps, penetration investigation |
+| R4 | [revisions/R4](revisions/R4/README.md) | Trigger-arm channel seal BT-S10 + wire-slot putty; voxel min-cut analysis pipeline |
 
 ![R2 actual CAD preview](revisions/R2/CAD_preview.png)
 

@@ -1,0 +1,123 @@
+{
+ "revision": "R4",
+ "date": "2026-12-07",
+ "status": "CAD/analysis only; not printed, not fitted, not tested",
+ "reference": {
+  "cad": "upstream/BoxTurtle_V1_Cad.zip (BoxTurtle.step, V1, Feb 5 2025)",
+  "meshes": "ArmoredTurtle/BoxTurtle @3ea3410 printed-part STLs",
+  "coordinates": "R2 assembly coordinates (lane 1); trigger pivot axis X through Y 212.861, Z 101.392",
+  "tray_note": "Printed No-Hardware tray used as proxy; LDO moulded tray not digitized. BT-S10 does not touch the tray."
+ },
+ "mesh_alignment": {
+  "trigger": {
+   "median_vertex_error_mm": 0.00043770509311058303,
+   "exact_fraction": 1.0
+  },
+  "tray": {
+   "median_vertex_error_mm": 0.00024760215032940775,
+   "exact_fraction": 1.0
+  },
+  "frame_right": {
+   "median_vertex_error_mm": 0.00038779794141829304,
+   "exact_fraction": 0.9931740614334471
+  },
+  "frame_left": {
+   "median_vertex_error_mm": 0.00038300815501852797,
+   "exact_fraction": 1.0
+  },
+  "motor_mount": {
+   "median_vertex_error_mm": 0.000380529235470687,
+   "exact_fraction": 0.9524752475247524
+  },
+  "retainer": {
+   "median_vertex_error_mm": 0.0005655398269872457,
+   "exact_fraction": 0.9393939393939394
+  },
+  "gearbox_cover": {
+   "median_vertex_error_mm": 0.0004906127215986353,
+   "exact_fraction": 1.0
+  }
+ },
+ "trigger_travel_deg": {
+  "free": [
+   0,
+   6
+  ],
+  "first_contact": "~7 deg, trigger top vs depressor (Z 113.75)",
+  "negative_stop": "0 deg: switch lever/body and motor mount",
+  "front_rail_contact": "12 deg",
+  "design_envelope": [
+   0,
+   8
+  ]
+ },
+ "open_area_method": "Voxel max-flow/min-cut (0.5 mm voxels, scipy dinic) between electronics bay (Z<40.5) and filament chamber (top layer + chamber sides above Z 67, excluding under-rail band), lane 1 window X -6..40, Y 170..240, Z 40..125",
+ "baseline_min_cut_mm2": {
+  "0": 139,
+  "2": 146,
+  "4": 160,
+  "6": 170,
+  "8": 162
+ },
+ "baseline_paths_at_0deg_mm2": {
+  "around trigger near pivot / front channel": 94,
+  "frame wire/zip-tie pocket (X 22.9-28.8, Y 205.8-214.5)": 38,
+  "filament path at tray collet": 6
+ },
+ "ideal_stationary_filler_bound_mm2": {
+  "0": 74,
+  "4": 80,
+  "8": 77,
+  "clearance_mm": 0.5
+ },
+ "results_min_cut_mm2": {
+  "wire_slot_putty": {
+   "0": 102,
+   "2": 108,
+   "4": 122,
+   "6": 132,
+   "8": 124
+  },
+  "BT-S10_blade": {
+   "0": 88,
+   "2": 94,
+   "4": 107,
+   "6": 116,
+   "8": 119
+  },
+  "BT-S10_blade_plus_putty": {
+   "0": 50,
+   "2": 57,
+   "4": 69,
+   "6": 78,
+   "8": 81
+  },
+  "rejected_lower_wedge_plus_putty": {
+   "0": 99,
+   "4": 93,
+   "8": 89
+  }
+ },
+ "BT-S10": {
+  "volume_mm3": 813.65,
+  "extents_mm": [
+   15.2,
+   11.4,
+   16.6
+  ],
+  "watertight": true,
+  "single_body": true,
+  "min_clearance_to_arm_swept_0_8deg_mm": 0.57,
+  "min_gap_to_fixed_parts_mm": 0.28,
+  "arm_clash_voxels": 0,
+  "install": "drop in from above in front of trigger arm; no disassembly",
+  "material": "ABS (rigid, keeps clearance)"
+ },
+ "reproduced": "Full pipeline re-run from scratch (fetch_inputs.sh + run_all.sh) on 2026-12-07 reproduced all numbers above.",
+ "limitations": [
+  "0.5 mm voxels: gaps under ~0.5 mm not resolved; min-cut is a ranking metric, not a leak rate",
+  "lightbox/LED/depressor sectioned from STEP B-rep with chord approximation of curved faces (holes may read solid)",
+  "unmodelled: LED/motor wires, PTFE tubes, real print tolerances, LDO moulded tray, depressor motion",
+  "STEP export of BT-S10 not produced (no CAD kernel in this environment); STL is a 0.2x0.2x0.4 mm voxel surface"
+ ]
+}

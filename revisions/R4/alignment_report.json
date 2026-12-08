@@ -1,0 +1,30 @@
+{
+ "trigger": {
+  "median_vertex_error_mm": 0.00043770509311058303,
+  "exact_fraction": 1.0
+ },
+ "tray": {
+  "median_vertex_error_mm": 0.00024760215032940775,
+  "exact_fraction": 1.0
+ },
+ "frame_right": {
+  "median_vertex_error_mm": 0.00038779794141829304,
+  "exact_fraction": 0.9931740614334471
+ },
+ "frame_left": {
+  "median_vertex_error_mm": 0.00038300815501852797,
+  "exact_fraction": 1.0
+ },
+ "motor_mount": {
+  "median_vertex_error_mm": 0.000380529235470687,
+  "exact_fraction": 0.9524752475247524
+ },
+ "retainer": {
+  "median_vertex_error_mm": 0.0005655398269872457,
+  "exact_fraction": 0.9393939393939394
+ },
+ "gearbox_cover": {
+  "median_vertex_error_mm": 0.0004906127215986353,
+  "exact_fraction": 1.0
+ }
+}
