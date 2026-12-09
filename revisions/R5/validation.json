@@ -1,0 +1,273 @@
+{
+ "revision": "R5",
+ "date": "2026-12-09",
+ "status": "CAD only; nothing printed or fitted",
+ "tray_source": "upstream V1 tray_plain STL aligned by R4 (not the LDO moulded tray)",
+ "check5": {
+  "info": {
+   "tube_floor_point": [
+    14.04,
+    203.26,
+    38.0
+   ],
+   "inner_x": [
+    -1.7000000000000002,
+    44.9
+   ],
+   "inner_y": [
+    183.2,
+    234.5
+   ]
+  },
+  "method": "0.25 mm voxels; hood = exported 0.5 mm heightfield upsampled",
+  "fit": {
+   "static_parts_excl_post_seat_mm": 0.43,
+   "retainer_flange_at_post_seat_mm (designed contact; old screw+washer removed)": 0.12,
+   "hex_front_panel_mm (designed 0.5 foam gap)": 0.62,
+   "tray_and_rail_above_Z56.9_mm (rim: designed 1.5 gasket gap, towers 0.5 lateral)": 0.62,
+   "parts_below_Z56.9_excl_panel_mm": 0.43,
+   "trigger_0deg_mm": 2.38,
+   "trigger_7deg_mm": 3.45,
+   "trigger_swept_0_10deg_mm (0.5 mm grid)": 0.62,
+   "ptfe_cad_route_mm": 1.02,
+   "trigger_angle_first_touching_hood_deg": 11.0
+  },
+  "sealing_aids_cm3": {
+   "ptfe_and_wire_ports": 0.28,
+   "wire_section_notch": 0.426,
+   "rib_notch_rear_right": 0.058,
+   "seam_end_left": 0.025,
+   "seam_end_right": 0.025
+  },
+  "leak": {
+   "hood + rim foam + port/notch putty + screws @ 0 deg": {
+    "sealed": false,
+    "path_highest_point": [
+     44.88,
+     230.12,
+     58.88
+    ],
+    "path_length_mm": 40.8
+   },
+   "+ rib-notch putty @ 0 deg": {
+    "sealed": false,
+    "path_highest_point": [
+     44.88,
+     230.12,
+     58.88
+    ],
+    "path_length_mm": 40.8
+   },
+   "+ rib-notch putty + seam tape @ 0 deg": {
+    "sealed": false,
+    "path_highest_point": [
+     -1.38,
+     231.12,
+     58.88
+    ],
+    "path_length_mm": 47.0
+   },
+   "full kit: + seam-end putty @ 0 deg": {
+    "sealed": true
+   },
+   "hood + rim foam + port/notch putty + screws @ 7 deg": {
+    "sealed": false,
+    "path_highest_point": [
+     44.88,
+     230.12,
+     58.88
+    ],
+    "path_length_mm": 40.8
+   },
+   "+ rib-notch putty @ 7 deg": {
+    "sealed": false,
+    "path_highest_point": [
+     44.88,
+     230.12,
+     58.88
+    ],
+    "path_length_mm": 40.8
+   },
+   "+ rib-notch putty + seam tape @ 7 deg": {
+    "sealed": false,
+    "path_highest_point": [
+     -1.38,
+     231.12,
+     58.88
+    ],
+    "path_length_mm": 47.0
+   },
+   "full kit: + seam-end putty @ 7 deg": {
+    "sealed": true
+   }
+  },
+  "leak_method": "6-connected shortest air path from inside the hood (Z 45-50) to the bay (Z 30) through the 0.25 mm stack; chamber above the tray floor lidded (Y<229.5, Z>65.2) so only paths past the hood count; trigger at 0 and 7 deg"
+ },
+ "mesh_reports": {
+  "BT-H20G_rim_gauge_PLA_mesh.json": {
+   "triangles": 10070,
+   "unpaired_or_dup_edges": 0,
+   "volume_mm3": 8791.5,
+   "tube_floor_point": [
+    14.04,
+    203.26,
+    38.0
+   ],
+   "inner_x": [
+    -1.7000000000000002,
+    44.9
+   ],
+   "inner_y": [
+    183.2,
+    234.5
+   ]
+  },
+  "BT-H20_lane_trigger_hood_ABS_mesh.json": {
+   "triangles": 47690,
+   "unpaired_or_dup_edges": 0,
+   "volume_mm3": 16603.2,
+   "tube_floor_point": [
+    14.04,
+    203.26,
+    38.0
+   ],
+   "inner_x": [
+    -1.7000000000000002,
+    44.9
+   ],
+   "inner_y": [
+    183.2,
+    234.5
+   ]
+  },
+  "BT-H20_lane_trigger_hood_ABS_nojacks_mesh.json": {
+   "triangles": 47634,
+   "unpaired_or_dup_edges": 0,
+   "volume_mm3": 16452.0,
+   "tube_floor_point": [
+    14.04,
+    203.26,
+    38.0
+   ],
+   "inner_x": [
+    -1.7000000000000002,
+    44.9
+   ],
+   "inner_y": [
+    183.2,
+    234.5
+   ]
+  }
+ },
+ "stl_reimport": {
+  "BT-H20G_rim_gauge_PLA_assembly.stl": {
+   "triangles": 10070,
+   "bad_edges": 0,
+   "genus": 1,
+   "volume_mm3": 8791.5,
+   "bbox_min": [
+    -4.0,
+    180.5,
+    42.0
+   ],
+   "bbox_max": [
+    47.5,
+    237.0,
+    68.5
+   ],
+   "sha256": "27291e96c32c2a47943011c1a389f7414f3a49b61afc089479bcc7fb98f443fe"
+  },
+  "BT-H20G_rim_gauge_PLA_print.stl": {
+   "triangles": 10070,
+   "bad_edges": 0,
+   "genus": 1,
+   "volume_mm3": 8791.5,
+   "bbox_min": [
+    -4.0,
+    180.5,
+    0.0
+   ],
+   "bbox_max": [
+    47.5,
+    237.0,
+    26.5
+   ],
+   "sha256": "28a40e3cad37d87c79ca5423e5e379cfec317245455b1c3203cd8bafa5cc1821"
+  },
+  "BT-H20_lane_trigger_hood_ABS_assembly.stl": {
+   "triangles": 47690,
+   "bad_edges": 0,
+   "genus": 5,
+   "volume_mm3": 16603.2,
+   "bbox_min": [
+    -4.0,
+    180.5,
+    37.0
+   ],
+   "bbox_max": [
+    47.5,
+    237.0,
+    68.5
+   ],
+   "sha256": "2b1ad14e80fb6d0542507adb0a6112acb24b14d24969cbdeae2fd3dc67e2ab0d"
+  },
+  "BT-H20_lane_trigger_hood_ABS_nojacks_print.stl": {
+   "triangles": 47634,
+   "bad_edges": 0,
+   "genus": 3,
+   "volume_mm3": 16452.0,
+   "bbox_min": [
+    -4.0,
+    180.5,
+    0.0
+   ],
+   "bbox_max": [
+    47.5,
+    237.0,
+    31.5
+   ],
+   "sha256": "b257689a6e80fc6eb32b4a1b05c03145c770c329b60197a7f25dca19b6ff708f"
+  },
+  "BT-H20_lane_trigger_hood_ABS_print.stl": {
+   "triangles": 47690,
+   "bad_edges": 0,
+   "genus": 5,
+   "volume_mm3": 16603.2,
+   "bbox_min": [
+    -4.0,
+    180.5,
+    0.0
+   ],
+   "bbox_max": [
+    47.5,
+    237.0,
+    31.5
+   ],
+   "sha256": "6a3b6a1df4dee123cfa5a13fa2303b65cd2f79b8e47f805b58bf234bc0fb1498"
+  }
+ },
+ "reproducibility": "clean rerun of run_r5.sh reproduced check5.json exactly and identical STL triangle data",
+ "enclosure_comparison_mm2_0deg_8deg": {
+  "today_no_seal": [
+   139,
+   162
+  ],
+  "R4_BT-S10_0.6_plus_putty": [
+   60,
+   90
+  ],
+  "ideal_bellows_near_pivot": [
+   38,
+   38
+  ],
+  "ideal_top_cap_or_full_top_cover": [
+   38,
+   63
+  ],
+  "ideal_bottom_enclosure": [
+   0,
+   0
+  ],
+  "note": "ad-hoc R4 min-cut runs during the 2026-12-08 discussion, wire slot puttied; not regenerated by a committed script"
+ }
+}

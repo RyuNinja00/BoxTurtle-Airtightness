@@ -1,10 +1,16 @@
 # Current parts and tentative BOM
-Current R4 parts first, then the historical R2+R3 list. **Nothing has been printed.** Per the [2026-12-06 review](REVIEW-2026-12-06.md), the R2 hood/gasket set is on hold: it has no PTFE pass-through, its gaskets were cut from the printed tray rather than the moulded one, and it has no compliant compression. Do not buy four-lane hardware. Quantities are planning values only.
+Current R5 and R4 parts first, then the historical R2+R3 list. **Nothing has been printed.** Per the [2026-12-06 review](REVIEW-2026-12-06.md), the R2 hood/gasket set is on hold: it has no PTFE pass-through, its gaskets were cut from the printed tray rather than the moulded one, and it has no compliant compression. Do not buy four-lane hardware. Quantities are planning values only.
 
 | Part | Status | Per lane / system |
 |---|---|---|
-| **BT-S10 R4 saddle blade, ABS** (0.4 / 0.6 mm true arm clearance, chamfered) | **Modeled; first fit print recommended (0.6 mm)** ([R4](../revisions/R4/README.md)) | 1 / 4 |
-| **Wire-slot putty** (non-hardening, e.g. butyl/duct-seal) | R4: about 0.4 cm³ per lane, around the wires in the frame pocket | ~2 cm³ total |
+| **BT-H20G R5 rim gauge, PLA** (wall band only, 8.8 cm³) | **Print first**: check the rim against the real LDO tray ([R5](../revisions/R5/README.md)) | 1 (one lane) |
+| **BT-H20 R5 lane trigger hood, ABS/ASA** (51.5 × 56.5 × 31.5 mm, 16.6 cm³; `_nojacks` variant for lane 4) | Modeled and CAD-checked; print after the gauge fits | 1 / 4 |
+| M3x20 ISO 4762 + M3 bonded sealing washer | R5: replaces the retainer's M3x8 + washer, through the hood post | 1 / 4 |
+| M3 heat-set insert (M3 × 5.7, Ø4.0 hole) + M3x30 ISO 4762 | R5 front jacks onto the lower 2020 rail (not on lane 4) | 2 each / 6 each |
+| 3 mm closed-cell adhesive foam (EPDM/neoprene), plus 1 mm foam tape | R5 rim gasket about 0.35 m per lane; front face 52 × 31 mm | ~1.4 m / 4 patches |
+| Aluminium foil tape | R5: 52 × 20 mm under the tray front edge per hood | 4 strips |
+| Non-hardening putty (butyl/duct-seal) | R5: about 0.85 cm³ per lane (ports, notch, rib notch, seam ends). R4: about 0.4 cm³ per lane | ~3.5 cm³ |
+| **BT-S10 R4 saddle blade, ABS** (0.4 / 0.6 mm true arm clearance, chamfered) | **Modeled; fallback if the R5 hood can't be used** ([R4](../revisions/R4/README.md)); not needed with BT-H20 | 1 / 4 |
 | BT-S01 R2 hood, ABS | Modeled; on hold (PTFE tube trapped, review §2.1) | 1 / 4 |
 | BT-S01 R2 contour left/right and front TPU | Modeled to printed tray; likely wrong for moulded tray | 1 each / 4 each |
 | BT-S03 split TPU wire seals | 1.2, 1.6, 2.0, 2.4 mm nominal bores | 1 matched pair / 4 pairs |
