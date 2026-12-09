@@ -2,6 +2,8 @@
 
 **Status (2026-12-09): CAD and analysis only. Nothing printed, fitted or tested.** The rim is cut to the upstream V1 tray CAD, not to a scan of the LDO moulded tray. Print the rim gauge (BT-H20G) first and check it against the real tray before printing a hood.
 
+**Update (2026-12-09, same day):** reworked for the owner's EPDM stock (3 mm wide strips, 1 mm and 3 mm thick) and printable TPU seals. The 3×3 strip goes on the rim tops (now 1.8 mm under the tray, 40 % compression), the 3×1 strip on the tower step faces, and optionally the front face. Split TPU grommets replace the port putty, and a TPU washer goes under the post screw. The rear-wall notch is gone. Putty is left only where no printed part can reach: the rib notch and the two seam ends.
+
 R5 picks up the earlier idea of enclosing the bottom of the trigger area, corrected for the problems that put the R2 hood on hold (review §2.1): the PTFE tube and the switch/LED leads now pass through sealed ports, the gasket is compliant, a screw loads the hood toward the tray, and the front is closed against the panel.
 
 ## Why a bottom hood
@@ -30,7 +32,7 @@ Coordinates are R2 assembly mm, lane 1 (tray underside Z 57, Y toward the front)
   - It runs almost level at Z 26–27 back to the extruder inlet collet (Y 156, Z 26.3). In the photos, the white tube from the front collet block to the extruder matches this.
 - **Parts below the tray in the hood area:**
   - Feed-Trigger_Retainer v2 (X 29.4–43.8, Y 188.5–219.4, Z 44–57). It is held by one M3x8 + washer through a slot, so it is adjustable along Y.
-  - Its wire channel Wire_Section_One (X 25.9–34.8, Y 180.2–210.7, Z 44.9–56.3).
+  - `Wire_Section_One` (X 25.9–34.8, Y 180.2–210.7, Z 44.9–56.3). **Correction:** it is the CAD model of the switch lead itself, not a channel in the retainer; its curved B-rep doesn't even section into the voxel stack. The first R5 hood had a rear-wall notch built around it; that notch is now removed, and the leads are dressed down to the lead grommet instead.
   - D2F switch (X 23.6–29.4, Y 212.9–222.7, down to Z 43.4).
   - Tray collet, and the arm hanging down to Z 41.2 at rest (42.7 at 7°).
   - The extruder housing ends at Y 171.4, behind the hood.
@@ -49,69 +51,81 @@ Coordinates are R2 assembly mm, lane 1 (tray underside Z 57, Y toward the front)
 - **AFC board:** it sits on the lower front rail under lane 4, where the hood's jack screws would bear. Lane 4 uses the jackless variant.
 
 ## The part: BT-H20 (one per lane)
-An open-top ABS box, 51.5 × 56.5 × 31.5 mm, 16.6 cm³ (about 20 g). It prints floor-down with no supports.
+An open-top ABS box, 51.5 × 56.5 × 31.2 mm, 16.7 cm³ (about 20 g). It prints floor-down with no supports.
 
 - **Walls (2.5 mm):**
-  - **Rear wall:** on the transverse rib behind Wire_Section_One (Y 180.7–183.2).
+  - **Rear wall:** on the transverse rib (Y 180.7–183.2), now continuous (no notch).
   - **Left wall:** on the rib at X −4.2…−1.7.
   - **Right wall:** at X 44.9–47.4, 1.1 mm outside the retainer.
-  - **Front wall:** 0.5 mm off the panel (Y 234.5–237.0). In the trigger window it rises to just under the rail (Z 68.5), so it closes the front of the window and the gap in front of the U-channel.
-- **Rim that follows the tray:** each wall's top is the CAD tray underside (rib feet, pocket ceilings, the rail) minus 1.5 mm for the compressed gasket. The walls rise as towers into the lattice pockets instead of bridging them. The towers stay 0.5 mm off the pocket walls, and no step or fin narrower than 1 mm is formed. The 3 mm foam gasket runs over the tops and down the step faces.
+  - **Front wall:** 0.5 mm off the panel (Y 234.5–237.0). In the trigger window it rises to just under the rail (Z 68.2), so it closes the front of the window and the gap in front of the U-channel.
+- **Rim that follows the tray:** each wall's top is the CAD tray underside (rib feet, pocket ceilings, the rail) minus 1.8 mm, so the 3×3 EPDM strip compresses about 40 %. The walls rise as towers into the lattice pockets instead of bridging them. The towers stay 0.5 mm off the pocket walls, and no step or fin narrower than 1 mm is formed. The 3 mm foam gasket runs over the tops and down the step faces.
 - **Floor:** at Z 37–39 (1.7 mm under the arm at rest). It has two ports:
   - **PTFE port:** a 6.4 × 10 mm ellipse at the CAD tube crossing, with slack for lane-to-lane variation.
-  - **Lead port:** a 13 × 7.6 mm ellipse under the end of Wire_Section_One, big enough to pass a JST-SM 3-pin housing.
-  Both are sealed with putty after assembly.
-- **Retainer post:** an Ø8 post rises to the retainer flange (Z 53.9). An M3x20 from below, through the post into the retainer's existing tray insert, replaces the retainer's M3x8 + washer. The post now clamps the retainer and also sets the hood's height, so gasket compression is fixed by geometry. Use a sealing washer (bonded M3) under the head.
+  - **Lead port:** a 13 × 7.6 mm ellipse at the rear-right (centre X 30.5, Y 188.2), big enough to pass a JST-SM 3-pin housing.
+  Both are sealed with split TPU grommets (below), which snap in from underneath after the PTFE and leads are threaded through.
+- **Retainer post:** an Ø8 post rises to the retainer flange (Z 53.9). An M3x20 from below, through the post into the retainer's existing tray insert, replaces the retainer's M3x8 + washer. The post now clamps the retainer and also sets the hood's height, so gasket compression is fixed by geometry. The counterbore is now 3.6 mm deep, for the head plus the 1.2 mm TPU washer BT-H24, so the M3x20 still ends at Z 59.4 in the insert, like the stock M3x8.
 - **Two jack bosses at the front:** each takes an M3 heat-set insert (Ø4.0 × 5.7 mm). An M3x30 from below bears with its head on the lower 2020 rail top (Z 10). Back it out until it touches, then a quarter turn more, to load the front of the gasket. `_nojacks` variant for lane 4.
-- **Rear-wall notch:** a notch around Wire_Section_One, so the retainer's wires stay where they are. Pack it with putty.
 
 | File | Use |
 |---|---|
-| `BT-H20G_rim_gauge_PLA_print.stl` | **Print first.** Only the wall band (bottom at Z 42, no floor), 8.8 cm³, about 40 min. Offer it up under one lane with the trigger area clear. Every tower must enter its pocket, and the band must sit evenly about 1.5 mm below the tray all round. |
+| `BT-H20G_rim_gauge_PLA_print.stl` | **Print first.** Only the wall band (bottom at Z 42, no floor), 8.9 cm³, about 40 min. Offer it up under one lane with the trigger area clear. Every tower must enter its pocket, and the band must sit evenly about 1.8 mm below the tray all round (a 3×1 strip folded double should just slide in). |
 | `BT-H20_lane_trigger_hood_ABS_print.stl` / `_assembly.stl` | Lanes 1–3. `_print` is floor-on-bed; `_assembly` is in R2 coordinates for overlay with the R2 reference STEP. |
 | `BT-H20_lane_trigger_hood_ABS_nojacks_print.stl` | Lane 4 (AFC board on the rail). |
+| `BT-H21_lead_grommet_half_w1.2/1.4/1.6_TPU_print.stl` | Lead grommet: **print two of one size.** Each half has five vertical channels (switch 2 + LED 3) bored 0.1 mm under the wire OD; pick the size from a caliper reading of the insulation. It has a flange under the floor, a 0.1 mm interference plug and a chamfered retaining lip on top. |
+| `BT-H22_ptfe_grommet_A_TPU_print.stl` + `_B_` | PTFE grommet: two mirror halves with a 3.9 mm bore for the 4 mm tube, inclined 56° like the CAD tube at the floor. |
+| `BT-H24_post_washer_TPU_print.stl` | TPU washer, 6.0 / 3.2 × 1.2 mm, under the M3x20 head. |
 
-Print in ABS or ASA (the PETG/PLA limits from R2 still apply near the bay electronics), 0.2 mm layers, 4 walls, no supports. The gauge can be PLA.
+Print the hood in ABS or ASA (the PETG/PLA limits from R2 still apply near the bay electronics), 0.2 mm layers, 4 walls, no supports. The gauge can be PLA. Print the TPU parts split-face down (no supports) in TPU 95A or softer, 0.1–0.12 mm layers, 100 % infill, so the channels and bore come out round.
+
+### Seals: which strip goes where
+| Seal | Material | Where | Compression |
+|---|---|---|---|
+| Rim top | 3 mm wide × 3 mm EPDM | Along every wall top: rib-level runs, tower tops, the tall front wall top against the rail. About 0.21 m per lane. | 1.8 mm gap → 40 % |
+| Step faces | 3 mm wide × 1 mm EPDM | On each vertical step where the rim rises into a pocket or up the front wall (about 8 steps, about 80 mm in total per lane). Run each piece from the low top to 2 mm above the step, so it meets the 3×3 strip on the tower top. | ~0.6 mm side gap → 40 % |
+| Front face (optional) | 3×1 EPDM | Two or three horizontal runs on the front wall face, against the panel. The leak trace seals without it; it stops rattle and covers panel tolerance. | 0.5 mm gap → 50 % |
+| Ports | TPU BT-H21, BT-H22 | Floor ports | 0.1 mm interference |
+| Post screw | TPU BT-H24 | Under the M3x20 head | Screw clamp |
+
+The step-face strips are needed. With the 3×3 strip only on the flat tops, the trace finds a path up the rear-right corner tower.
 
 ### Kit per lane
 - **Hardware:**
-  - 1 × M3x20 ISO 4762 + 1 × M3 bonded sealing washer.
+  - 1 × M3x20 ISO 4762 + TPU washer BT-H24.
   - 2 × M3 heat-set insert (M3 × 5.7) + 2 × M3x30 (not needed for lane 4).
-- **Gasket:** about 0.35 m of 3 mm closed-cell adhesive foam (EPDM or neoprene), trimmed to the 2.5 mm rim, plus a 52 × 31 mm patch of 1 mm foam tape on the front face.
+- **EPDM:** about 0.21 m of 3×3 and 0.1–0.2 m of 3×1.
+- **TPU:** 2 × BT-H21 halves (one size), BT-H22 A + B, BT-H24.
 - **Foil tape:** a 52 × 20 mm strip under the tray front edge, across the hood span. It covers the CAD seam at Y 230.1–230.4.
-- **Putty (non-hardening, about 0.85 cm³):**
+- **Putty (non-hardening), about 0.11 cm³, only where nothing printed can reach:**
 
-| Location | Volume |
-|---|---|
-| Lead port + PTFE port | 0.28 cm³ |
-| Rear-wall notch around Wire_Section_One | 0.43 cm³ |
-| Rib notch at the rear-right (X 40–44.5, Y 180.5–183.5) | 0.06 cm³ |
-| Seam ends where the seam opens into the trigger window (X −3…−1 and 31…33.5, Y 229.6–230.9) | 0.025 cm³ each |
+| Location | Volume | Why not TPU |
+|---|---|---|
+| Rib notch at the rear-right (X 40–44.5, Y 180.5–183.5) | 0.06 cm³ | It's in the rib web above a 1.5 mm foot, reachable only sideways through the inner pocket, and it may not exist on the LDO tray. |
+| Seam ends where the seam opens into the trigger window (X −3…−1 and 31…33.5, Y 229.6–230.9) | 0.025 cm³ each | It's a 0.3 mm CAD seam that needs confirming on the real tray first. |
 
 ### Install (power off, spool out, filament unloaded)
 1. Mark the retainer's position on the tray, because its slot sets the switch. Note how the lane harness and the LED lead run.
 2. Release the lane's PTFE at the **extruder inlet** collet (press the collar, pull). Unplug the switch and LED connectors.
-3. Re-dress the lane harness out of the hood footprint: below the future floor or behind the rear wall.
-4. Apply the foil strip under the tray front edge. Put putty in the rib notch at the rear-right and at the two seam ends; both are reachable from below through the open trigger window.
-5. Fit the gasket foam on the rim and the 1 mm foam on the front face. Press the inserts into the jack bosses.
-6. Thread the PTFE end down through the PTFE port and the connectors through the lead port. Remove the retainer's M3x8 and washer, holding the retainer on its mark. Raise the hood straight up; the towers enter the pockets and the notch passes over Wire_Section_One. Fit the M3x20 + sealing washer through the post and snug it.
-7. Set the jacks. Reconnect the PTFE at the extruder inlet and plug in the connectors. Putty the two ports and the notch.
+3. Re-dress the lane harness out of the hood footprint: below the future floor or behind the rear wall. Dress the switch and LED leads so they hang straight down to the lead port.
+4. Apply the foil strip under the tray front edge. Put putty in the rib notch at the rear-right and at the two seam ends; both are reachable from below through the open trigger window and the inner pocket.
+5. Fit the EPDM: the 3×1 pieces on the step faces first, then the 3×3 strip along the tops, butting each tower-top piece against the step pieces. Optionally add 3×1 on the front face. Press the inserts into the jack bosses.
+6. Thread the PTFE end down through the PTFE port and the connectors through the lead port. Remove the retainer's M3x8 and washer, holding the retainer on its mark. Raise the hood straight up so the towers enter the pockets, then fit the M3x20 + TPU washer through the post and snug it.
+7. Set the jacks. Close the BT-H22 halves round the PTFE and push them up into the port until the lip clicks over the floor. Lay the five leads in one BT-H21 half, add the other half and push them in the same way. Reconnect the PTFE at the extruder inlet and plug in the connectors.
 8. **Checks:**
    - Cycle the trigger by hand: switch click at rest, free return, LED.
    - Load and unload filament.
    - Flashlight test, then the humidity A/B against the HANDOFF baseline.
 
-**To remove:** reverse the steps. Nothing is glued to the printer except the foil strip and the putty.
+**To remove:** reverse the steps. The grommets pop out downward. Nothing is glued to the printer except the foil strip and the three putty dabs.
 
 ## Checks (CAD)
 `check5.py` checks the exported geometry (the 0.5 mm heightfield behind the STL, on a 0.25 mm voxel stack of the full V1 CAD: aligned STLs plus STEP parts, PTFE, rails and panel).
 
 | Check | Result |
 |---|---|
-| Mesh (independent reimport) | Closed 2-manifold, 0 bad edges, positive volume. Genus 5 for the hood (2 ports, the post bore, 2 insert holes), 3 without jacks, 1 for the gauge ring, as intended. |
+| Mesh (independent reimport) | Every STL is a closed 2-manifold with 0 bad edges and positive volume. Genus 5 for the hood (2 ports, the post bore, 2 insert holes), 3 without jacks, 1 for the gauge ring and the washer, 0 for the grommet halves. |
 | Retained parts below the tray | ≥ 0.43 mm; the closest is the retainer flange next to the post seat. The retainer's old screw and washer are removed. |
-| Tray and rail | ≥ 0.62 mm; the rim gap is 1.5 mm by design and the towers are 0.5 mm off the pocket walls. |
-| Hex_Front panel | 0.62 mm in voxels; the design gap is 0.5 mm with 1 mm foam. |
+| Tray and rail | ≥ 0.62 mm; the rim gap is 1.8 mm by design and the towers are about 0.6 mm off the pocket walls. |
+| Hex_Front panel | 0.62 mm in voxels; the design gap is 0.5 mm (optional 3×1 EPDM). |
 | Trigger | 2.38 mm at rest, 3.45 mm at 7°, ≥ 0.62 mm swept 0–10° (0.5 mm grid). It first touches the hood at **11°**; it is designed for 0–8° and stops on the rail at 12°. |
 | PTFE (CAD route) | 1.02 mm |
 
@@ -119,18 +133,21 @@ Print in ABS or ASA (the PETG/PLA limits from R2 still apply near the bay electr
 
 | Sealing set | Result |
 |---|---|
-| Hood + rim foam + port, notch and screw seals | **open**: over the right wall along the 0.3 mm seam (Y 230.1) |
+| Hood + EPDM (3×3 tops, 3×1 steps and front) + grommets + screws | **open**: along the 0.3 mm front seam (Y 230.1) |
 | + rib-notch putty | open, same path |
 | + foil strip on the seam | open: through the seam end into the window |
 | **+ seam-end putty (full kit)** | **sealed** |
+| Full kit without the front-face 3×1 | sealed |
+| Full kit without the step-face 3×1 | open: up the rear-right corner tower (Y 183.6) |
 
-The foam model is a 3 mm strip that conforms to the rim tops and step faces, clipped by the tray. The putty is modelled as filling the listed boxes completely.
+The 3×3 strip is modelled as filling the column above each wall top up to 3 mm, clipped by the tray. The 3×1 strips fill 1 mm sideways from each step face and from the top strip. The grommets (with the wires and tube in their channels) and the screws are modelled as filling their holes, and the putty as filling the listed boxes.
 
-Figures: `figures/hood_plan.png` (rim height map on the tray underside, ports, post, jacks, putty and tape), `figures/hood_side.png` (sections at X 15 and 38), `figures/hood_render.png`.
+Figures: `figures/hood_plan.png` (rim height map on the tray underside, ports, post, jacks, putty and tape), `figures/hood_side.png` (sections at X 15 and 38), `figures/hood_render.png`, `figures/grommets_render.png`.
 
 ## Limitations
 - **Tray model:** the rim is cut to the **upstream V1 tray STL**, which the R4 alignment matched to the V1 STEP; the LDO moulded tray has not been digitised. The rib pattern in the photos looks like the CAD's around the trigger, but the tower positions, the rib notch and the front seam must be confirmed with the gauge.
-- **PTFE and wires:** the PTFE route is the CAD route, and the real tube bends differ slightly by lane. Wires other than the CAD's are not modelled; the harness is taken from the photos.
+- **TPU fits:** the 0.1 mm interference and the 0.6 mm lip are design values. TPU prints vary, so print one pair first and check that it snaps in and grips the leads; adjust `PLUG_GROW`, `LIP` and `WIRE_SIZES` in `grommets5.py` if needed.
+- **PTFE and wires:** the PTFE route is the CAD route, and the real tube bends differ slightly by lane (the BT-H22 bore is fixed at the CAD crossing; the PTFE flexes enough for a couple of mm). Wires other than the CAD's are not modelled; the harness is taken from the photos.
 - **"Sealed" is a CAD statement:** it means no air path at 0.25 mm voxel resolution, given that the foam and putty perform as modelled. Real leakage depends on foam compression, putty work and print accuracy. Measure it (HANDOFF steps 2–5).
 - **Lanes 2–4:** assumed identical to lane 1 (shifted 90 mm). Only lane 1 was traced.
 - **No STEP export:** there is no CAD kernel in this environment. The STLs are exact for the heightfield model (0.5 mm pixels in XY, exact heights).
@@ -139,6 +156,6 @@ Figures: `figures/hood_plan.png` (rim height map on the tray underside, ports, p
 ```
 revisions/R4/tools/fetch_inputs.sh            # upstream V1 STLs + full V1 STEP
 R4_BUILD=... python3 -I revisions/R4/tools/run_align.py && python3 -I revisions/R4/tools/extra.py   # or R4 run_all.sh
-R4_BUILD=... R5_BUILD=... revisions/R5/tools/run_r5.sh   # about 5 min
+R4_BUILD=... R5_BUILD=... revisions/R5/tools/run_r5.sh   # about 6 min
 ```
 The tools use stock Python with numpy, scipy, matplotlib and contourpy, and reuse the R4 STEP parser and slicer. `validation.json` holds `check5.json`, the mesh reports and the STL reimport results.

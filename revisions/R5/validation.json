@@ -1,8 +1,16 @@
 {
- "revision": "R5",
+ "revision": "R5 (EPDM + TPU update)",
  "date": "2026-12-09",
  "status": "CAD only; nothing printed or fitted",
  "tray_source": "upstream V1 tray_plain STL aligned by R4 (not the LDO moulded tray)",
+ "seals": {
+  "rim": "3 mm wide x 3 mm EPDM on wall tops, rim 1.8 mm under the tray (40 %)",
+  "steps": "3 mm wide x 1 mm EPDM on tower step faces (towers ~0.6 mm off pocket walls)",
+  "front": "3x1 EPDM on the front face (optional: the trace seals without it)",
+  "ports": "TPU split grommets BT-H21 (leads) and BT-H22 (PTFE)",
+  "post": "TPU washer BT-H24 under the M3x20 head",
+  "putty": "rib notch rear-right and the two seam ends; foil tape under the front-edge seam"
+ },
  "check5": {
   "info": {
    "tube_floor_point": [
@@ -23,8 +31,8 @@
   "fit": {
    "static_parts_excl_post_seat_mm": 0.43,
    "retainer_flange_at_post_seat_mm (designed contact; old screw+washer removed)": 0.12,
-   "hex_front_panel_mm (designed 0.5 foam gap)": 0.62,
-   "tray_and_rail_above_Z56.9_mm (rim: designed 1.5 gasket gap, towers 0.5 lateral)": 0.62,
+   "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 0.62,
+   "tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, towers 0.5 lateral)": 0.62,
    "parts_below_Z56.9_excl_panel_mm": 0.43,
    "trigger_0deg_mm": 2.38,
    "trigger_7deg_mm": 3.45,
@@ -33,81 +41,104 @@
    "trigger_angle_first_touching_hood_deg": 11.0
   },
   "sealing_aids_cm3": {
-   "ptfe_and_wire_ports": 0.28,
-   "wire_section_notch": 0.426,
    "rib_notch_rear_right": 0.058,
    "seam_end_left": 0.025,
    "seam_end_right": 0.025
   },
+  "grommet_filled_port_volume_cm3": 0.282,
   "leak": {
-   "hood + rim foam + port/notch putty + screws @ 0 deg": {
+   "full kit without the front-face foam @ 0 deg": {
+    "sealed": true
+   },
+   "hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws @ 0 deg": {
     "sealed": false,
     "path_highest_point": [
      44.88,
      230.12,
-     58.88
+     58.38
     ],
-    "path_length_mm": 40.8
+    "path_length_mm": 39.8
    },
    "+ rib-notch putty @ 0 deg": {
     "sealed": false,
     "path_highest_point": [
      44.88,
      230.12,
-     58.88
+     58.38
     ],
-    "path_length_mm": 40.8
+    "path_length_mm": 39.8
    },
    "+ rib-notch putty + seam tape @ 0 deg": {
     "sealed": false,
     "path_highest_point": [
-     -1.38,
+     -0.88,
      231.12,
-     58.88
+     58.38
     ],
-    "path_length_mm": 47.0
+    "path_length_mm": 44.0
    },
    "full kit: + seam-end putty @ 0 deg": {
     "sealed": true
    },
-   "hood + rim foam + port/notch putty + screws @ 7 deg": {
+   "full kit without the 3x1 step-face strips @ 0 deg": {
+    "sealed": false,
+    "path_highest_point": [
+     44.88,
+     183.62,
+     58.38
+    ],
+    "path_length_mm": 39.8
+   },
+   "full kit without the front-face foam @ 7 deg": {
+    "sealed": true
+   },
+   "hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws @ 7 deg": {
     "sealed": false,
     "path_highest_point": [
      44.88,
      230.12,
-     58.88
+     58.38
     ],
-    "path_length_mm": 40.8
+    "path_length_mm": 39.8
    },
    "+ rib-notch putty @ 7 deg": {
     "sealed": false,
     "path_highest_point": [
      44.88,
      230.12,
-     58.88
+     58.38
     ],
-    "path_length_mm": 40.8
+    "path_length_mm": 39.8
    },
    "+ rib-notch putty + seam tape @ 7 deg": {
     "sealed": false,
     "path_highest_point": [
-     -1.38,
+     -0.88,
      231.12,
-     58.88
+     58.38
     ],
-    "path_length_mm": 47.0
+    "path_length_mm": 44.0
    },
    "full kit: + seam-end putty @ 7 deg": {
     "sealed": true
+   },
+   "full kit without the 3x1 step-face strips @ 7 deg": {
+    "sealed": false,
+    "path_highest_point": [
+     44.88,
+     183.62,
+     58.38
+    ],
+    "path_length_mm": 39.8
    }
   },
   "leak_method": "6-connected shortest air path from inside the hood (Z 45-50) to the bay (Z 30) through the 0.25 mm stack; chamber above the tray floor lidded (Y<229.5, Z>65.2) so only paths past the hood count; trigger at 0 and 7 deg"
  },
  "mesh_reports": {
   "BT-H20G_rim_gauge_PLA_mesh.json": {
-   "triangles": 10070,
+   "triangles": 10046,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 8791.5,
+   "volume_mm3": 8899.4,
    "tube_floor_point": [
     14.04,
     203.26,
@@ -123,9 +154,9 @@
    ]
   },
   "BT-H20_lane_trigger_hood_ABS_mesh.json": {
-   "triangles": 47690,
+   "triangles": 47658,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 16603.2,
+   "volume_mm3": 16684.0,
    "tube_floor_point": [
     14.04,
     203.26,
@@ -141,9 +172,9 @@
    ]
   },
   "BT-H20_lane_trigger_hood_ABS_nojacks_mesh.json": {
-   "triangles": 47634,
+   "triangles": 47602,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 16452.0,
+   "volume_mm3": 16532.8,
    "tube_floor_point": [
     14.04,
     203.26,
@@ -157,14 +188,73 @@
     183.2,
     234.5
    ]
+  },
+  "grommets_mesh.json": {
+   "BT-H21_lead_grommet_half_w1.2_TPU_print.stl": {
+    "triangles": 19622,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 191.3
+   },
+   "BT-H21_lead_grommet_half_w1.4_TPU_print.stl": {
+    "triangles": 19958,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 187.5
+   },
+   "BT-H21_lead_grommet_half_w1.4_TPU_assembly_plusY.stl": {
+    "triangles": 19958,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 187.5
+   },
+   "BT-H21_lead_grommet_half_w1.6_TPU_print.stl": {
+    "triangles": 20350,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 183.0
+   },
+   "BT-H22_ptfe_grommet_A_TPU_print.stl": {
+    "triangles": 18140,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 108.2
+   },
+   "BT-H22_ptfe_grommet_B_TPU_print.stl": {
+    "triangles": 18140,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 108.2
+   },
+   "BT-H22_ptfe_grommet_A_TPU_assembly.stl": {
+    "triangles": 18140,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 108.2
+   },
+   "BT-H22_ptfe_grommet_B_TPU_assembly.stl": {
+    "triangles": 18140,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 108.2
+   },
+   "BT-H24_post_washer_TPU_print.stl": {
+    "triangles": 4108,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 24.4
+   },
+   "ptfe_grommet": {
+    "port_centre": [
+     14.04,
+     203.26,
+     38.0
+    ],
+    "bore_dir_yz": [
+     0.565,
+     0.825
+    ],
+    "bore_angle_from_horizontal_deg": 55.6
+   }
   }
  },
  "stl_reimport": {
   "BT-H20G_rim_gauge_PLA_assembly.stl": {
-   "triangles": 10070,
+   "triangles": 10046,
    "bad_edges": 0,
    "genus": 1,
-   "volume_mm3": 8791.5,
+   "volume_mm3": 8899.4,
    "bbox_min": [
     -4.0,
     180.5,
@@ -173,15 +263,16 @@
    "bbox_max": [
     47.5,
     237.0,
-    68.5
+    68.2
    ],
-   "sha256": "27291e96c32c2a47943011c1a389f7414f3a49b61afc089479bcc7fb98f443fe"
+   "size_bytes": 502384,
+   "sha256": "fde52b14a91416332a274132ca077cd638cd2b09d6e0d48271be8f97b9948659"
   },
   "BT-H20G_rim_gauge_PLA_print.stl": {
-   "triangles": 10070,
+   "triangles": 10046,
    "bad_edges": 0,
    "genus": 1,
-   "volume_mm3": 8791.5,
+   "volume_mm3": 8899.4,
    "bbox_min": [
     -4.0,
     180.5,
@@ -190,15 +281,16 @@
    "bbox_max": [
     47.5,
     237.0,
-    26.5
+    26.2
    ],
-   "sha256": "28a40e3cad37d87c79ca5423e5e379cfec317245455b1c3203cd8bafa5cc1821"
+   "size_bytes": 502384,
+   "sha256": "a229e70881a56564520291b53f6bbdd05270075537d99b7e56c391cd707aba80"
   },
   "BT-H20_lane_trigger_hood_ABS_assembly.stl": {
-   "triangles": 47690,
+   "triangles": 47658,
    "bad_edges": 0,
    "genus": 5,
-   "volume_mm3": 16603.2,
+   "volume_mm3": 16684.0,
    "bbox_min": [
     -4.0,
     180.5,
@@ -207,15 +299,34 @@
    "bbox_max": [
     47.5,
     237.0,
-    68.5
+    68.2
    ],
-   "sha256": "2b1ad14e80fb6d0542507adb0a6112acb24b14d24969cbdeae2fd3dc67e2ab0d"
+   "size_bytes": 2382984,
+   "sha256": "ad3dc7b069f1a13fce0f03b33c7dae480f86e611ac28814ed944430b651d7210"
   },
-  "BT-H20_lane_trigger_hood_ABS_nojacks_print.stl": {
-   "triangles": 47634,
+  "BT-H20_lane_trigger_hood_ABS_nojacks_assembly.stl": {
+   "triangles": 47602,
    "bad_edges": 0,
    "genus": 3,
-   "volume_mm3": 16452.0,
+   "volume_mm3": 16532.8,
+   "bbox_min": [
+    -4.0,
+    180.5,
+    37.0
+   ],
+   "bbox_max": [
+    47.5,
+    237.0,
+    68.2
+   ],
+   "size_bytes": 2380184,
+   "sha256": "4511afafe8b0b37f4b97c4175ca59722e46f474eda16176b596abbde19c3a897"
+  },
+  "BT-H20_lane_trigger_hood_ABS_nojacks_print.stl": {
+   "triangles": 47602,
+   "bad_edges": 0,
+   "genus": 3,
+   "volume_mm3": 16532.9,
    "bbox_min": [
     -4.0,
     180.5,
@@ -224,15 +335,16 @@
    "bbox_max": [
     47.5,
     237.0,
-    31.5
+    31.2
    ],
-   "sha256": "b257689a6e80fc6eb32b4a1b05c03145c770c329b60197a7f25dca19b6ff708f"
+   "size_bytes": 2380184,
+   "sha256": "e45f9ff24d3f4eecfab33ab413d7c033d6a599b12d45ec601f2e42b664772622"
   },
   "BT-H20_lane_trigger_hood_ABS_print.stl": {
-   "triangles": 47690,
+   "triangles": 47658,
    "bad_edges": 0,
    "genus": 5,
-   "volume_mm3": 16603.2,
+   "volume_mm3": 16684.0,
    "bbox_min": [
     -4.0,
     180.5,
@@ -241,12 +353,174 @@
    "bbox_max": [
     47.5,
     237.0,
-    31.5
+    31.2
    ],
-   "sha256": "6a3b6a1df4dee123cfa5a13fa2303b65cd2f79b8e47f805b58bf234bc0fb1498"
+   "size_bytes": 2382984,
+   "sha256": "df76959d4de2c447b86a162c678fcc1ff8b407729a240c836ab327429370379e"
+  },
+  "BT-H21_lead_grommet_half_w1.2_TPU_print.stl": {
+   "triangles": 19622,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 191.3,
+   "bbox_min": [
+    0.38,
+    -0.08,
+    0.0
+   ],
+   "bbox_max": [
+    16.42,
+    3.97,
+    5.3
+   ],
+   "size_bytes": 981184,
+   "sha256": "3b358df355ae1e0740a27c284ab82484206b42def28945576cd0c22491348438"
+  },
+  "BT-H21_lead_grommet_half_w1.4_TPU_assembly_plusY.stl": {
+   "triangles": 19958,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 187.5,
+   "bbox_min": [
+    22.45,
+    188.2,
+    35.8
+   ],
+   "bbox_max": [
+    38.5,
+    193.5,
+    39.85
+   ],
+   "size_bytes": 997984,
+   "sha256": "652ddea7d37e03ff5a1d15f1294cc9387e910b915fedd1f71f46f9bc32650263"
+  },
+  "BT-H21_lead_grommet_half_w1.4_TPU_print.stl": {
+   "triangles": 19958,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 187.5,
+   "bbox_min": [
+    0.38,
+    -0.08,
+    0.0
+   ],
+   "bbox_max": [
+    16.42,
+    3.97,
+    5.3
+   ],
+   "size_bytes": 997984,
+   "sha256": "c489ca615f57c1defe400b748abb00d476c52b887f2602e6cc154505fc82a1ba"
+  },
+  "BT-H21_lead_grommet_half_w1.6_TPU_print.stl": {
+   "triangles": 20350,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 183.0,
+   "bbox_min": [
+    0.38,
+    -0.08,
+    0.0
+   ],
+   "bbox_max": [
+    16.42,
+    3.97,
+    5.3
+   ],
+   "size_bytes": 1017584,
+   "sha256": "47d427a25ff581bfc396d0088eba7be38d50b7589c96c6a6f154cff804832835"
+  },
+  "BT-H22_ptfe_grommet_A_TPU_assembly.stl": {
+   "triangles": 18140,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 108.2,
+   "bbox_min": [
+    14.04,
+    196.71,
+    35.8
+   ],
+   "bbox_max": [
+    18.74,
+    209.76,
+    39.85
+   ],
+   "size_bytes": 907084,
+   "sha256": "9bbc51f3711190fd7109c5b5438afaef4089353b0fd0c47f8c0b77fc9f2e2b1e"
+  },
+  "BT-H22_ptfe_grommet_A_TPU_print.stl": {
+   "triangles": 18140,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 108.2,
+   "bbox_min": [
+    0.38,
+    -0.08,
+    0.0
+   ],
+   "bbox_max": [
+    13.43,
+    3.97,
+    4.7
+   ],
+   "size_bytes": 907084,
+   "sha256": "85421a8abaa35da46d54aa0f872f435d87929d91aaa786038cb1e8d5fdcca0a1"
+  },
+  "BT-H22_ptfe_grommet_B_TPU_assembly.stl": {
+   "triangles": 18140,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 108.2,
+   "bbox_min": [
+    9.34,
+    196.71,
+    35.8
+   ],
+   "bbox_max": [
+    14.04,
+    209.76,
+    39.85
+   ],
+   "size_bytes": 907084,
+   "sha256": "0153b5b9d2fe9543c70051a3907c89aeaf62e4518d07f5c65d8fce70c568d208"
+  },
+  "BT-H22_ptfe_grommet_B_TPU_print.stl": {
+   "triangles": 18140,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 108.2,
+   "bbox_min": [
+    0.45,
+    -0.08,
+    0.0
+   ],
+   "bbox_max": [
+    13.5,
+    3.97,
+    4.7
+   ],
+   "size_bytes": 907084,
+   "sha256": "707d879387b0fd071809a591c8d3cc9775a21a8270e86fd01574b4ac339ef173"
+  },
+  "BT-H24_post_washer_TPU_print.stl": {
+   "triangles": 4108,
+   "bad_edges": 0,
+   "genus": 1,
+   "volume_mm3": 24.4,
+   "bbox_min": [
+    -2.97,
+    -2.97,
+    0.0
+   ],
+   "bbox_max": [
+    3.03,
+    3.03,
+    1.2
+   ],
+   "size_bytes": 205484,
+   "sha256": "1fd4193a6d2c9fbc1d1333e6e9f4ff6ec062993aa086c5e43f91ed523124b6b1"
   }
  },
- "reproducibility": "clean rerun of run_r5.sh reproduced check5.json exactly and identical STL triangle data",
  "enclosure_comparison_mm2_0deg_8deg": {
   "today_no_seal": [
    139,

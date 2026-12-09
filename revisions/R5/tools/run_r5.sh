@@ -9,5 +9,6 @@ python3 -I stack5.py                            # 0.25 mm stack for the leak tra
 python3 -I hood5.py                             # BT-H20 heightfield -> STL (assembly + print), mesh check; hood_hf_0.5.npz
 HOOD_JACKS=none HOOD_TAG=_nojacks python3 -I hood5.py
 HOOD_GAUGE=1 python3 -I hood5.py                # BT-H20G rim gauge (rim band only)
+python3 -I grommets5.py                         # TPU grommets BT-H21/H22 and washer BT-H24
 python3 -I check5.py                            # fit clearances + leak trace -> check5.json
 python3 -I figs5.py                             # figures
