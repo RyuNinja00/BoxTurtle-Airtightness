@@ -20,3 +20,15 @@ Release gates: actual molded-tray fit, full mechanism motion and return, skirt/P
   - **Check method:** mesh sections every 0.1 mm across the width, with zero overlap found.
   - **Reproducibility:** `build_refined.sh` regenerates byte-identical STLs.
   - **Correction:** the earlier voxel-part clearances were pixel-centre distances, about 0.2 mm optimistic. See the R4 README.
+
+## R5 (2026-12-09)
+- **Geometry source:** the full V1 STEP (parts below the tray, the lane PTFE solid from `Spooler Bowden Tubes`, Hex_Front) plus the R4-aligned upstream STLs. The tray is the upstream `tray_plain` STL, **not** a scan of the LDO moulded tray.
+- **Part model:** BT-H20 is a single-interval heightfield solid (0.5 mm pixels, exact heights). Its rim tops follow the tray underside minus the gasket. The mesher splits side faces at every neighbouring height, so the mesh has no T-junctions.
+- **Mesh checks:** all exported STLs were reimported with an independent edge check. All are closed 2-manifolds with positive volume; the genus matches the intended holes.
+- **Fit:** 0.25 mm voxel distance fields against the full stack, arm at 0°, 7° and swept 0–10°.
+  - Retained parts ≥ 0.43 mm; tray and rail ≥ 0.62 mm.
+  - The arm first touches the hood at 11°.
+- **Leak trace:** a 6-connected shortest air path from inside the hood to the bay, with the chamber lidded.
+  - Open without the seam aids; sealed with the full kit at 0° and 7°.
+  - The paths and the putty volumes are in `revisions/R5/validation.json`.
+- **Not done:** no physical fit, no LDO tray digitisation, and no STEP export (no CAD kernel). The harness position comes from photos. Lanes 2–4 are assumed identical.

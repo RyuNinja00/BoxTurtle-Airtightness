@@ -1,0 +1,203 @@
+"""BT-H20 lane trigger hood (R5): parametric 2.5D model, STL export, fit and leak checks.
+
+The hood is an open-top box under the tray around the prep trigger, retainer and switch. Every
+pixel of the part is one solid Z interval [b, t] (a heightfield solid), which keeps the rim exact:
+each wall's top edge follows the measured underside of the tray (ribs, pocket ceilings, the front
+rail) minus the compressed gasket thickness, so the rim seals into the LDO underside lattice
+instead of bridging it.
+
+Coordinates: R2 assembly frame, lane 1 (tray underside Z 57). Env HOOD_RES (mesh pixel, default
+0.5), HOOD_TAG (output name suffix).
+"""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import r5paths  # noqa: E401,F401
+import os, json, numpy as np
+from scipy import ndimage
+import geom5 as g
+
+# ---------------------------------------------------------------- parameters (mm, R2 frame)
+WALL = 2.5
+XO = (-4.2, 47.4)            # outer X: left wall on the tray rib X -4.25..-1.7, right wall clears retainer (X 43.8)
+YO = (180.7, 237.0)          # outer Y: rear wall on the transverse rib behind Wire_Section_One; front 0.5 mm off Hex_Front (237.5)
+Z_BOT = 37.0                 # floor underside (print bed face)
+Z_FLOOR = 39.0               # floor top: trigger lowest 41.2 (0 deg), switch hinge 43.4, retainer 44.0
+GAP = 1.5                    # rim top sits this far below the tray: 3 mm closed-cell foam at 50 %
+FOAM = 3.0                   # uncompressed gasket thickness (for the leak model)
+FRONT_FOAM = 1.0             # foam on the front face, compressed into the 0.5 mm gap to the panel
+RAIL_UNDERSIDE = 70.0
+LATERAL = 0.5                # lateral clearance of rim towers to the tray pocket walls
+OPEN_MIN = 1.0               # narrowest tower/fin the rim top may form (narrower ceiling features -> putty)
+NOTCH = dict(x=(25.6, 35.1), ztop=44.6)   # rear-wall notch around Wire_Section_One (X 25.9-34.8, Z 44.9-56.3)
+POST = dict(c=(37.95, 196.95), r=4.0, bore=1.7, cbore=3.1, z_cb=39.4, z_top=53.9)  # retainer screw post
+JACKS = [(0.75, 232.25), (41.5, 232.25)]  # M3 heat-set insert bosses; M3x30 SHCS heads bear on the lower 2020 rail
+if os.environ.get('HOOD_JACKS', 'both') == 'none': JACKS = []   # e.g. lane 4, where the AFC board sits on that rail
+JACK = dict(r=3.5, ins=2.0, clr=1.7, z_ledge=38.3, z_top=44.0)
+TUBE_PORT = dict(ax=3.2, ay=5.0)          # floor port for the PTFE (ellipse semi-axes), centred on the CAD tube at the floor
+WIRE_PORT = dict(c=(30.5, 187.6), ax=6.5, ay=3.8)  # floor port for the switch + LED leads (passes a JST-SM 3-pin housing)
+CHAMFER = 0.6                # bed-edge chamfer
+GAUGE_Z = 42.0               # BT-H20G rim gauge: bottom of the rim band (below the wire-section notch, 44.6)
+# Sealing aids found necessary by the leak trace (check5.py). Boxes are (x0, x1, y0, y1, z0, z1).
+SEAM_TAPE = (XO[0], XO[1], 229.0, 231.0, 56.4, 57.0)   # foil tape under the tray front edge, hood span only:
+                                                      # CAD shows a 0.3 mm seam (Y 230.1-230.4) between the tray front wall and the front U-channel
+PUTTY = {
+    'rib_notch_rear_right': (39.5, 45.0, 180.5, 183.5, 57.0, 63.5),   # notch through the transverse rib the rear wall sits on
+    'seam_end_left': (-3.5, -1.0, 229.6, 230.9, 56.0, 71.0),          # the same seam where it opens into the trigger window
+    'seam_end_right': (31.0, 33.5, 229.6, 230.9, 56.0, 71.0),
+}
+
+
+def tube_floor_point():
+    c = g.tube_centreline(); zf = 0.5 * (Z_BOT + Z_FLOOR)
+    for a, b in zip(c[:-1], c[1:]):
+        if (a[2] - zf) * (b[2] - zf) <= 0:
+            t = (zf - a[2]) / (b[2] - a[2]); return a + t * (b - a)
+    raise RuntimeError('tube does not cross the floor')
+
+
+def ceiling_at(r):
+    C = g.ceiling()
+    f = int(round(r / g.RC))
+    if f == 1: return C
+    ny, nx = C.shape
+    return C[:ny // f * f, :nx // f * f].reshape(ny // f, f, nx // f, f).min(axis=(1, 3))
+
+
+def build(r):
+    """Return xs, ys, b, t (NaN where empty) and labelled regions for reporting."""
+    xs, ys = g.grid(r); X, Y = np.meshgrid(xs, ys)
+    C = ceiling_at(r)
+    inside_o = (X > XO[0]) & (X < XO[1]) & (Y > YO[0]) & (Y < YO[1])
+    xi = (XO[0] + WALL, XO[1] - WALL); yi = (YO[0] + WALL, YO[1] - WALL)
+    inner = (X > xi[0]) & (X < xi[1]) & (Y > yi[0]) & (Y < yi[1])
+    wall = inside_o & ~inner
+    b = np.full(X.shape, np.nan); t = np.full(X.shape, np.nan)
+    # wall tops: per pixel, the tray ceiling (capped at the front rail underside) after a grey opening
+    # restricted to the wall footprint, so no tower or fin narrower than OPEN_MIN is formed
+    k = 2 * int(round(OPEN_MIN / 2 / r)) + 1
+    kl = 2 * int(round(LATERAL / r)) + 1                 # keep towers LATERAL mm off pocket walls (print tolerance)
+    Cl = ndimage.grey_erosion(np.minimum(C, RAIL_UNDERSIDE), size=(kl, kl))
+    Cw = np.where(wall, Cl, -1e3)
+    top = ndimage.grey_opening(Cw, size=(k, k))
+    t[wall] = top[wall] - GAP; b[wall] = Z_BOT
+    # floor
+    b[inner] = Z_BOT; t[inner] = Z_FLOOR
+    # rear-wall notch around Wire_Section_One
+    nm = wall & (Y < yi[0]) & (X > NOTCH['x'][0]) & (X < NOTCH['x'][1])
+    t[nm] = np.minimum(t[nm], NOTCH['ztop'])
+    # tube port and wire port
+    tp = tube_floor_point()
+    port = ((X - tp[0]) / TUBE_PORT['ax']) ** 2 + ((Y - tp[1]) / TUBE_PORT['ay']) ** 2 <= 1
+    wp = ((X - WIRE_PORT['c'][0]) / WIRE_PORT['ax']) ** 2 + ((Y - WIRE_PORT['c'][1]) / WIRE_PORT['ay']) ** 2 <= 1
+    for m in (port, wp):
+        m &= inner; b[m] = np.nan; t[m] = np.nan
+    # retainer screw post (replaces the retainer's M3x8 + washer with M3x20 from below)
+    R = np.hypot(X - POST['c'][0], Y - POST['c'][1])
+    m = R <= POST['r']; b[m] = Z_BOT; t[m] = POST['z_top']
+    m = R <= POST['cbore']; b[m] = POST['z_cb']
+    m = R <= POST['bore']; b[m] = np.nan; t[m] = np.nan
+    # jack bosses
+    for (cx, cy) in JACKS:
+        R = np.hypot(X - cx, Y - cy)
+        m = (R <= JACK['r']) & inside_o; b[m] = Z_BOT; t[m] = np.maximum(np.nan_to_num(t[m], nan=0), JACK['z_top'])
+        m = R <= JACK['ins']; t[m] = JACK['z_ledge']
+        m = R <= JACK['clr']; b[m] = np.nan; t[m] = np.nan
+    # bed-edge chamfer
+    solid = ~np.isnan(t)
+    d = ndimage.distance_transform_edt(ndimage.binary_fill_holes(solid)) * r - r / 2   # outer edge only
+    m = solid & (d < CHAMFER); b[m] = Z_BOT + (CHAMFER - d[m]) * 0.5
+    info = dict(tube_floor_point=[round(float(v), 2) for v in tp], inner_x=xi, inner_y=yi)
+    return xs, ys, b, t, C, info
+
+
+# ---------------------------------------------------------------- heightfield -> conforming mesh
+def mesh(xs, ys, b, t):
+    """Watertight triangle mesh of a single-interval heightfield solid. Side faces are split at every
+    interval end met at each vertical grid edge, so there are no T-junctions."""
+    r = xs[1] - xs[0]; ny, nx = t.shape
+    x0, y0 = xs[0] - r / 2, ys[0] - r / 2
+    S = ~np.isnan(t)
+    tris = []
+    def V(i, j, z): return (x0 + i * r, y0 + j * r, z)
+    # heights present at each corner (i, j) = grid vertex between pixels
+    corner = {}
+    for j in range(ny):
+        for i in range(nx):
+            if not S[j, i]: continue
+            for (ci, cj) in ((i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1)):
+                corner.setdefault((ci, cj), set()).update((float(b[j, i]), float(t[j, i])))
+    def split(ci, cj, z0, z1):
+        hs = sorted(h for h in corner[(ci, cj)] if z0 < h < z1)
+        return [z0] + hs + [z1]
+    for j in range(ny):
+        for i in range(nx):
+            if not S[j, i]: continue
+            z0, z1 = float(b[j, i]), float(t[j, i])
+            a, bb, c, d = V(i, j, z1), V(i + 1, j, z1), V(i + 1, j + 1, z1), V(i, j + 1, z1)
+            tris += [(a, bb, c), (a, c, d)]
+            a, bb, c, d = V(i, j, z0), V(i + 1, j, z0), V(i + 1, j + 1, z0), V(i, j + 1, z0)
+            tris += [(a, c, bb), (a, d, c)]
+            # four sides: (neighbour offset, edge corners in CCW order seen from outside)
+            for (di, dj), (p, q) in (((0, -1), ((i, j), (i + 1, j))), ((1, 0), ((i + 1, j), (i + 1, j + 1))),
+                                     ((0, 1), ((i + 1, j + 1), (i, j + 1))), ((-1, 0), ((i, j + 1), (i, j)))):
+                ni, nj = i + di, j + dj
+                segs = [(z0, z1)]
+                if 0 <= ni < nx and 0 <= nj < ny and S[nj, ni]:
+                    n0, n1 = float(b[nj, ni]), float(t[nj, ni]); segs = []
+                    if n0 > z0: segs.append((z0, min(z1, n0)))
+                    if n1 < z1: segs.append((max(z0, n1), z1))
+                for s0, s1 in segs:
+                    if s1 - s0 <= 1e-9: continue
+                    hp = split(*p, s0, s1); hq = split(*q, s0, s1)
+                    # fan the side quad as a polygon: p-bottom..p-top, q-top..q-bottom
+                    poly = [V(*p, h) for h in hp] + [V(*q, h) for h in hq[::-1]]
+                    # polygon is convex (rectangle with extra collinear vertices): fan from its centroid-free
+                    # split: triangulate by walking both columns
+                    P = [V(*p, h) for h in hp]; Q = [V(*q, h) for h in hq]
+                    ip = iq = 0
+                    while ip < len(P) - 1 or iq < len(Q) - 1:
+                        if iq < len(Q) - 1 and (ip == len(P) - 1 or Q[iq + 1][2] <= P[ip + 1][2]):
+                            tris.append((P[ip], Q[iq], Q[iq + 1])); iq += 1
+                        else:
+                            tris.append((P[ip], Q[iq], P[ip + 1])); ip += 1
+                    del poly
+    return np.array(tris, float)
+
+
+def check_mesh(T):
+    from collections import Counter
+    key = lambda p: tuple(np.round(p, 5))
+    E = Counter()
+    for tri in T:
+        k = [key(p) for p in tri]
+        for a, b2 in ((0, 1), (1, 2), (2, 0)): E[(k[a], k[b2])] += 1
+    bad = sum(1 for (a, b2), n in E.items() if n != 1 or E.get((b2, a), 0) != 1)
+    v = np.einsum('ij,ij->i', T[:, 0], np.cross(T[:, 1], T[:, 2])).sum() / 6
+    return dict(triangles=len(T), unpaired_or_dup_edges=bad, volume_mm3=round(float(v), 1))
+
+
+def write_stl(path, T, name):
+    import struct
+    with open(path, 'wb') as f:
+        f.write(name.encode()[:80].ljust(80, b' ')); f.write(struct.pack('<I', len(T)))
+        for tri in T:
+            n = np.cross(tri[1] - tri[0], tri[2] - tri[0]); n = n / (np.linalg.norm(n) or 1)
+            f.write(struct.pack('<12fH', *n, *tri[0], *tri[1], *tri[2], 0))
+
+
+if __name__ == '__main__':
+    r = float(os.environ.get('HOOD_RES', 0.5)); tag = os.environ.get('HOOD_TAG', '')
+    xs, ys, b, t, C, info = build(r)
+    gauge = os.environ.get('HOOD_GAUGE') == '1'
+    if gauge:   # BT-H20G rim gauge: only the rim band above GAUGE_Z, to check the rim against the real tray before the full print
+        X, Y = np.meshgrid(xs, ys)
+        keep = ~np.isnan(t) & (t > GAUGE_Z + 2.0)            # walls only: floor (39) and jack bosses (44) drop out
+        keep &= np.hypot(X - POST['c'][0], Y - POST['c'][1]) > POST['r'] + 0.1
+        b = np.where(keep, GAUGE_Z, np.nan); t = np.where(keep, t, np.nan)
+    T = mesh(xs, ys, b, t)
+    rep = check_mesh(T); rep.update(info); print(json.dumps(rep, indent=1))
+    name = 'BT-H20G_rim_gauge_PLA' if gauge else f'BT-H20_lane_trigger_hood_ABS{tag}'
+    write_stl(f'{name}_assembly.stl', T, f'{name} R5, R2 assembly coords')
+    Tp = T.copy(); Tp[..., 2] -= GAUGE_Z if gauge else Z_BOT   # print orientation: flat face on the bed (Z 0)
+    write_stl(f'{name}_print.stl', Tp, f'{name} R5, print orientation')
+    if not gauge:
+        np.savez_compressed(f'hood_hf_{r}{tag}.npz', xs=xs, ys=ys, b=b, t=t)
+    json.dump(rep, open(f'{name}_mesh.json', 'w'), indent=1)
