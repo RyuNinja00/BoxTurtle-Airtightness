@@ -32,3 +32,9 @@ Release gates: actual molded-tray fit, full mechanism motion and return, skirt/P
   - Open without the seam aids; sealed with the full kit at 0° and 7°.
   - The paths and the putty volumes are in `revisions/R5/validation.json`.
 - **Not done:** no physical fit, no LDO tray digitisation, and no STEP export (no CAD kernel). The harness position comes from photos. Lanes 2–4 are assumed identical.
+- **EPDM/TPU update (same day):**
+  - **Rim gap:** now 1.8 mm, for the owner's 3×3 EPDM.
+  - **Foam model:** the step faces are modelled with 3×1 EPDM. The trace needs them; the front-face strip is optional.
+  - **TPU parts:** BT-H21, BT-H22 and BT-H24 are separate heightfields normal to their split faces. Saddle points are removed before meshing, and every STL reimports watertight.
+  - **Ports:** in the leak trace the grommets fill the ports. Their interference fits are design values only.
+  - **Reproducibility:** a clean `run_r5.sh` rerun reproduced every result.

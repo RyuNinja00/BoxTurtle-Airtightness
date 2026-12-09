@@ -2,7 +2,7 @@
 
 **Engineering work in progress (R5, 2026-12-09). Nothing has been printed or fit-checked yet. Not a production-ready kit.**
 
-> **New in R5:** the [lane trigger hood](revisions/R5/README.md) (BT-H20). One printed box per lane closes the whole trigger area from below. Its rim follows the tray underside into the lattice pockets. Sealed ports pass the PTFE tube and the switch/LED leads, and one screw replaces the retainer screw. In the CAD leak trace, with the full kit (hood, foam, small putty spots and one foil strip), no air path remains past the hood at 0° or 7°. The rim is cut to the upstream tray CAD, so print the rim gauge (BT-H20G) first.
+> **New in R5:** the [lane trigger hood](revisions/R5/README.md) (BT-H20). One printed box per lane closes the whole trigger area from below. Its rim follows the tray underside into the lattice pockets. Split TPU grommets seal the PTFE tube and the switch/LED leads where they leave, and one screw (with a TPU washer) replaces the retainer screw. Gaskets use 3×3 and 3×1 mm EPDM strip. In the CAD leak trace, with the full kit (hood, EPDM, grommets, three small putty dabs and one foil strip), no air path remains past the hood at 0° or 7°. The rim is cut to the upstream tray CAD, so print the rim gauge (BT-H20G) first.
 
 > **R4:** the [trigger-arm channel seal](revisions/R4/README.md). A drop-in saddle blade (BT-S10: chamfered, no disassembly or adhesive, 0.4 / 0.6 mm clearance variants) plus putty in the wire slot cuts the modelled bay-to-chamber opening per lane from 139–170 mm² to about 55–90 mm².
 

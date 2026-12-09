@@ -39,7 +39,7 @@ def plan():
     ax.imshow(np.clip(C, 56.9, 70.5), origin='lower', extent=g.W, cmap='Greys_r', alpha=.55)
     tm = np.ma.masked_invalid(t)
     im = ax.imshow(tm, origin='lower', extent=g.W, cmap='viridis', alpha=.75, vmin=37, vmax=69)
-    plt.colorbar(im, shrink=.55, label='hood top Z (rim follows the tray underside minus 1.5 mm foam)')
+    plt.colorbar(im, shrink=.55, label='hood top Z (rim follows the tray underside minus 1.8 mm: 3x3 EPDM at 40 %)')
     for m, c, lab in [(O['fixed'][k0:k1].any(0), 'orange', 'parts under the tray (Z 37-57)'), (O['arm'][k0:k1].any(0), 'magenta', 'trigger swept 0-10 deg'),
                       (O['tube'][:k1].any(0), 'white', 'PTFE (CAD route)')]:
         ax.contour(xs, ys, m.astype(float), [.5], colors=c, linewidths=1.3)
@@ -49,11 +49,10 @@ def plan():
         ax.add_patch(Rectangle((b[0], b[2]), b[1] - b[0], b[3] - b[2], fc='red', ec='darkred', alpha=.8))
         ax.annotate(k.replace('_', ' '), ((b[0] + b[1]) / 2, b[2]), xytext=(0, -14), textcoords='offset points', fontsize=8, color='darkred', ha='center')
     ax.plot([], [], 's', color='red', label='putty')
-    ax.add_patch(Rectangle((h.NOTCH['x'][0], h.YO[0]), h.NOTCH['x'][1] - h.NOTCH['x'][0], h.WALL, fc='none', ec='red', lw=2, ls='--', label='rear-wall notch (Wire_Section_One) + putty'))
     tp = info['tube_floor_point']
-    ax.add_patch(Ellipse(tp[:2], 2 * h.TUBE_PORT['ax'], 2 * h.TUBE_PORT['ay'], fc='none', ec='cyan', lw=2, label='PTFE port (putty)'))
-    ax.add_patch(Ellipse(h.WIRE_PORT['c'], 2 * h.WIRE_PORT['ax'], 2 * h.WIRE_PORT['ay'], fc='none', ec='yellow', lw=2, label='switch/LED lead port (putty)'))
-    ax.add_patch(Circle(h.POST['c'], h.POST['r'], fc='none', ec='k', lw=2, label='retainer post: M3x20 + sealing washer'))
+    ax.add_patch(Ellipse(tp[:2], 2 * h.TUBE_PORT['ax'], 2 * h.TUBE_PORT['ay'], fc='none', ec='cyan', lw=2, label='PTFE port: TPU grommet BT-H22'))
+    ax.add_patch(Ellipse(h.WIRE_PORT['c'], 2 * h.WIRE_PORT['ax'], 2 * h.WIRE_PORT['ay'], fc='none', ec='yellow', lw=2, label='lead port: TPU grommet BT-H21'))
+    ax.add_patch(Circle(h.POST['c'], h.POST['r'], fc='none', ec='k', lw=2, label='retainer post: M3x20 + TPU washer BT-H24'))
     for c in h.JACKS: ax.add_patch(Circle(c, h.JACK['r'], fc='none', ec='b', lw=2))
     ax.plot([], [], 'o', mfc='none', mec='b', label='jack bosses: M3 insert + M3x30 onto the lower rail')
     ax.axhspan(183.5, 188, xmin=0, xmax=1, color='k', alpha=.08)
@@ -85,5 +84,21 @@ def side():
     plt.tight_layout(); plt.savefig('hood_side.png', dpi=70); plt.close()
 
 
+def grommets():
+    items = [('BT-H21_lead_grommet_half_w1.4_TPU_print.stl', 'BT-H21 lead grommet half (print 2), 1.4 mm channels'),
+             ('BT-H22_ptfe_grommet_A_TPU_print.stl', 'BT-H22 PTFE grommet half A (B is its mirror)'),
+             ('BT-H24_post_washer_TPU_print.stl', 'BT-H24 TPU washer under the M3x20 head')]
+    fig = plt.figure(figsize=(18, 6))
+    for k, (f, title) in enumerate(items):
+        T = rd(f); n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
+        L = np.array([0.3, -0.5, 0.8]); L /= np.linalg.norm(L); sh = 0.3 + 0.7 * np.clip(n @ L, 0, 1)
+        ax = fig.add_subplot(1, 3, k + 1, projection='3d')
+        ax.add_collection3d(Poly3DCollection(T, facecolors=plt.cm.Oranges(0.3 + 0.6 * sh), edgecolor='none'))
+        lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0); span = (hi - lo).max()
+        ax.set_xlim(lo[0], lo[0] + span); ax.set_ylim(lo[1], lo[1] + span); ax.set_zlim(lo[2], lo[2] + span)
+        ax.set_box_aspect((1, 1, 1)); ax.view_init(35, -60); ax.set_title(title + '\n(split face on the bed)', fontsize=9)
+    plt.tight_layout(rect=(0, 0, 1, 0.93)); plt.savefig('grommets_render.png', dpi=75); plt.close()
+
+
 if __name__ == '__main__':
-    render(); plan(); side()
+    render(); plan(); side(); grommets()

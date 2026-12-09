@@ -9,10 +9,12 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
   - **Open area per lane:** 139–170 mm² narrowest bay-to-chamber opening. About 94 mm² is around the arm, 38 mm² is the frame wire/zip-tie pocket and 6 mm² is the filament path.
   - **Proposed fix:** BT-S10 drop-in saddle blade (refined lofted solid with chamfers, 0.4 / 0.6 mm true clearance) + putty in the wire slot, modelled at 55–90 mm². See [revisions/R4](revisions/R4/README.md).
 - **R5 (2026-12-09):** BT-H20 lane trigger hood: a printed box under each lane's trigger area. See [revisions/R5](revisions/R5/README.md).
-  - **Rim:** follows the CAD tray underside into the lattice pockets, with a 3 mm foam gasket.
+  - **Rim:** follows the CAD tray underside into the lattice pockets, 1.8 mm below it. The owner's EPDM is used throughout: 3×3 on the rim tops, 3×1 on the tower step faces (required) and optionally on the front face.
+  - **TPU:** split grommets for the PTFE (BT-H22) and the leads (BT-H21, 1.2/1.4/1.6 mm), and a washer under the post screw (BT-H24). They replace the port putty.
   - **Ports:** sealed ports for the PTFE and the switch/LED leads.
   - **Mounting:** a post through which an M3x20 replaces the retainer's M3x8, plus two jack screws onto the lower rail.
-  - **CAD leak trace:** sealed at 0° and 7° with the full kit (foam, about 0.85 cm³ putty, one foil strip). Without the seam aids it is open: the CAD tray has a 0.3 mm seam at the front edge and a notch in the rear rib.
+  - **CAD leak trace:** sealed at 0° and 7° with the full kit (EPDM, grommets, about 0.11 cm³ putty in three dabs, one foil strip). Without the seam aids it is open: the CAD tray has a 0.3 mm seam at the front edge and a notch in the rear rib.
+  - **Correction:** `Wire_Section_One` in the V1 STEP is the switch lead itself, not a retainer channel. The rear-wall notch built around it was removed.
   - **Caveat:** cut to the upstream tray STL, so print the BT-H20G rim gauge first.
   - It supersedes the R2 hood and makes BT-S10 unnecessary. BT-S10 stays as the no-disassembly fallback.
 - **Corrections (owner):** the arm returns by magnets (arm pocket Y 211.7–212.2, motor-mount pocket Y ≈ 205.4, both Z ≈ 90.2). The lightbox snaps in, and the Ø6 frame pockets don't hold magnets.
@@ -39,7 +41,8 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 3. **Desiccant side (Phase 1).** Regenerate the sieves and confirm by mass loss. Spread them in thin, open containers; consider the upstream LDO-tray desiccant cases (commit `de5b079`). Re-measure the steady state. Stop here if the target is met.
 4. **Leak localisation (Phase 2).** First a flashlight test (powered off, dark room, light in the bay, look into each tray and around the door). Then slight positive pressure through one dryer port (powered off) plus a smoke or incense test at all seams, door corners, extrusion ends and tray notches from the bay side. Then seal one suspect at a time with removable tape or putty and measure Δk or Δg/day.
 5. **R5 gauge and fit (can run in parallel with 1–4).**
-   - **Gauge:** print BT-H20G (PLA, about 40 min) and offer it up under lane 1. Every tower must enter its pocket, and the band must sit about 1.5 mm below the tray all round.
+   - **Gauge:** print BT-H20G (PLA, about 40 min) and offer it up under lane 1. Every tower must enter its pocket, and the band must sit about 1.8 mm below the tray all round.
+   - **TPU:** print one BT-H21 pair (in the size matching the measured lead OD) and one BT-H22 pair, and check they snap into a test port and grip.
    - **Tray checks:** look for the rib notch at the rear-right and for the front-edge seam (Y ≈ 230; flashlight from the chamber side). Report any mismatch with a photo or a putty impression so the rim can be re-cut.
    - **Hood:** then print one BT-H20 and fit it powered off per the R5 install steps (unplug the PTFE at the extruder inlet and the lead connectors, re-dress the harness, and swap the retainer screw).
    - **After fitting:** cycle the trigger by hand, check the switch and the LED, load and unload filament, then flashlight test and humidity A/B against the step 2 baseline.

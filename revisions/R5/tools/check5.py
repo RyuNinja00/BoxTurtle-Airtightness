@@ -66,8 +66,8 @@ def main():
     fixed = S & ~Tb
     fit = {'static_parts_excl_post_seat_mm': clearance(H, fixed & ~post),
            'retainer_flange_at_post_seat_mm (designed contact; old screw+washer removed)': clearance(H, fixed & post),
-           'hex_front_panel_mm (designed 0.5 foam gap)': clearance(H, fixed & (Y > 237.3)[None]),
-           'tray_and_rail_above_Z56.9_mm (rim: designed 1.5 gasket gap, towers 0.5 lateral)': clearance(H, fixed & ~post & (Y <= 237.3)[None] & (Z > 56.9)),
+           'hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)': clearance(H, fixed & (Y > 237.3)[None]),
+           'tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, towers 0.5 lateral)': clearance(H, fixed & ~post & (Y <= 237.3)[None] & (Z > 56.9)),
            'parts_below_Z56.9_excl_panel_mm': clearance(H, fixed & ~post & (Y <= 237.3)[None] & (Z <= 56.9)),
            'trigger_0deg_mm': clearance(H, d['A0']), 'trigger_7deg_mm': clearance(H, d['A7']),
            'trigger_swept_0_10deg_mm (0.5 mm grid)': clearance(H, Aw),
@@ -85,8 +85,15 @@ def main():
         return ((X > b[0]) & (X < b[1]) & (Y > b[2]) & (Y < b[3]))[None] & (Z > b[4]) & (Z < b[5])
     tt = np.nan_to_num(t, nan=99)
     wallfp = (~np.isnan(t)) & (t > h.Z_FLOOR + 0.5)
-    dH = ndimage.distance_transform_edt(~H, sampling=R)
-    foam = wallfp[None] & (Z > tt[None]) & (dH <= h.FOAM) & ~S          # 3 mm strip conforming to rim tops and step faces
+    Cvox = np.full(X.shape, 99.0)                                       # first solid above Z 56.9 per column
+    for k in range(len(zs) - 1, -1, -1):
+        if zs[k] > 56.9: Cvox[S[k]] = zs[k]
+    top_foam = wallfp[None] & (Z > tt[None]) & (Z <= (tt + h.FOAM)[None]) & (Z < Cvox[None]) & ~S    # strip on the wall tops only
+    # 3x1 EPDM on the vertical step faces: within 1 mm sideways of the hood or of the top strip, above the local wall top,
+    # inside the wall footprint (the strip runs up the step face to the pocket ceiling)
+    d2 = np.array([ndimage.distance_transform_edt(~(H[k] | top_foam[k]), sampling=R) for k in range(len(zs))])
+    step_foam = wallfp[None] & (Z > tt[None]) & (d2 <= h.STEP_FOAM + R / 2) & (Z < Cvox[None]) & ~S
+    foam = top_foam | step_foam
     fx = (X > h.XO[0]) & (X < h.XO[1])
     ffoam = (fx & (Y > h.YO[1]) & (Y < 237.5))[None] & (Z >= h.Z_BOT) & (Z <= h.RAIL_UNDERSIDE)
     holes = ndimage.binary_fill_holes(~np.isnan(t)) & np.isnan(t)
@@ -95,22 +102,25 @@ def main():
     for cx, cy in h.JACKS: scr |= np.hypot(X - cx, Y - cy) <= h.JACK['r']
     screws = (scr & (holes | ~np.isnan(t)))[None] & (Z >= h.Z_BOT - 0.25) & (Z <= 54.0) & ~H
     ports = holes[None] & fl & ~scr[None] & ~S
-    notch = box((h.NOTCH['x'][0] - 0.25, h.NOTCH['x'][1] + 0.25, h.YO[0] - 0.5, h.YO[0] + h.WALL + 0.5, h.NOTCH['ztop'] - 0.25, 57.5)) & ~S & ~H
+    notch = np.zeros_like(H)   # (the rear-wall notch was removed: the leads now leave through the BT-H21 grommet)
     tape = box(h.SEAM_TAPE) & ~S
     putty = {k: box(v) & ~S for k, v in h.PUTTY.items()}
     vol = lambda m: round(float(m.sum()) * R ** 3 / 1000, 3)
-    out['sealing_aids_cm3'] = dict(ptfe_and_wire_ports=vol(ports), wire_section_notch=vol(notch), **{k: vol(v) for k, v in putty.items()})
+    out['sealing_aids_cm3'] = dict(**{k: vol(v) for k, v in putty.items()})
+    out['grommet_filled_port_volume_cm3'] = vol(ports)
     lid = (Y < 229.5)[None] & (Z > 65.2)
     inner = (X > info['inner_x'][0]) & (X < info['inner_x'][1]) & (Y > info['inner_y'][0]) & (Y < info['inner_y'][1])
     src = inner[None] & (Z > 45) & (Z < 50)
     dst = np.zeros(H.shape, bool); dst[0] = True
-    base = H | foam | ffoam | screws | ports | notch
     allputty = np.zeros_like(H)
     for v in putty.values(): allputty |= v
-    cases = [('hood + rim foam + port/notch putty + screws', base),
+    base = H | foam | ffoam | screws | ports | notch
+    cases = [('full kit without the front-face foam', H | foam | screws | ports | allputty | tape),
+             ('hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws', base),
              ('+ rib-notch putty', base | putty['rib_notch_rear_right']),
              ('+ rib-notch putty + seam tape', base | putty['rib_notch_rear_right'] | tape),
-             ('full kit: + seam-end putty', base | allputty | tape)]
+             ('full kit: + seam-end putty', base | allputty | tape),
+             ('full kit without the 3x1 step-face strips', H | top_foam | ffoam | screws | ports | allputty | tape)]
     leak = {}
     for a in (0, 7):
         for name, add in cases:

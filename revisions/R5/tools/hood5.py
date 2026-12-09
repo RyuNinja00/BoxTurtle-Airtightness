@@ -17,22 +17,25 @@ import geom5 as g
 # ---------------------------------------------------------------- parameters (mm, R2 frame)
 WALL = 2.5
 XO = (-4.2, 47.4)            # outer X: left wall on the tray rib X -4.25..-1.7, right wall clears retainer (X 43.8)
-YO = (180.7, 237.0)          # outer Y: rear wall on the transverse rib behind Wire_Section_One; front 0.5 mm off Hex_Front (237.5)
+YO = (180.7, 237.0)          # outer Y: rear wall on the transverse rib (Y 180.75-183.25); front 0.5 mm off Hex_Front (237.5)
 Z_BOT = 37.0                 # floor underside (print bed face)
 Z_FLOOR = 39.0               # floor top: trigger lowest 41.2 (0 deg), switch hinge 43.4, retainer 44.0
-GAP = 1.5                    # rim top sits this far below the tray: 3 mm closed-cell foam at 50 %
-FOAM = 3.0                   # uncompressed gasket thickness (for the leak model)
-FRONT_FOAM = 1.0             # foam on the front face, compressed into the 0.5 mm gap to the panel
+GAP = 1.8                    # rim top sits this far below the tray: 3x3 mm EPDM sponge strip at 40 % compression
+FOAM = 3.0                   # rim strip thickness (3 mm wide x 3 mm EPDM), on wall tops
+FRONT_FOAM = 1.0             # 3x1 mm EPDM strips on the front face, into the 0.5 mm gap to the panel
 RAIL_UNDERSIDE = 70.0
-LATERAL = 0.5                # lateral clearance of rim towers to the tray pocket walls
+LATERAL = 0.5                # towers stay ~0.6 mm (voxel-measured) off the pocket walls: room for a 3x1 EPDM strip on each step face
+STEP_FOAM = 1.0              # 3 mm wide x 1 mm EPDM on the vertical step faces (about 40 % compression)
 OPEN_MIN = 1.0               # narrowest tower/fin the rim top may form (narrower ceiling features -> putty)
-NOTCH = dict(x=(25.6, 35.1), ztop=44.6)   # rear-wall notch around Wire_Section_One (X 25.9-34.8, Z 44.9-56.3)
-POST = dict(c=(37.95, 196.95), r=4.0, bore=1.7, cbore=3.1, z_cb=39.4, z_top=53.9)  # retainer screw post
+POST = dict(c=(37.95, 196.95), r=4.0, bore=1.7, cbore=3.1, z_cb=40.6, z_top=53.9)  # retainer screw post; the counterbore
+# holds the M3 head + the 1.2 mm TPU washer BT-H24, so an M3x20 ends at Z 59.4 like the stock M3x8
 JACKS = [(0.75, 232.25), (41.5, 232.25)]  # M3 heat-set insert bosses; M3x30 SHCS heads bear on the lower 2020 rail
 if os.environ.get('HOOD_JACKS', 'both') == 'none': JACKS = []   # e.g. lane 4, where the AFC board sits on that rail
 JACK = dict(r=3.5, ins=2.0, clr=1.7, z_ledge=38.3, z_top=44.0)
-TUBE_PORT = dict(ax=3.2, ay=5.0)          # floor port for the PTFE (ellipse semi-axes), centred on the CAD tube at the floor
-WIRE_PORT = dict(c=(30.5, 187.6), ax=6.5, ay=3.8)  # floor port for the switch + LED leads (passes a JST-SM 3-pin housing)
+TUBE_PORT = dict(ax=3.2, ay=5.0)          # floor port for the PTFE (ellipse semi-axes), centred on the CAD tube at the floor;
+# sealed by the TPU split grommet BT-H22 (grommets5.py)
+WIRE_PORT = dict(c=(30.5, 188.2), ax=6.5, ay=3.8)  # floor port for the switch + LED leads (passes a JST-SM 3-pin housing);
+# sealed by the TPU split grommet BT-H21 (grommets5.py)
 CHAMFER = 0.6                # bed-edge chamfer
 GAUGE_Z = 42.0               # BT-H20G rim gauge: bottom of the rim band (below the wire-section notch, 44.6)
 # Sealing aids found necessary by the leak trace (check5.py). Boxes are (x0, x1, y0, y1, z0, z1).
@@ -80,9 +83,6 @@ def build(r):
     t[wall] = top[wall] - GAP; b[wall] = Z_BOT
     # floor
     b[inner] = Z_BOT; t[inner] = Z_FLOOR
-    # rear-wall notch around Wire_Section_One
-    nm = wall & (Y < yi[0]) & (X > NOTCH['x'][0]) & (X < NOTCH['x'][1])
-    t[nm] = np.minimum(t[nm], NOTCH['ztop'])
     # tube port and wire port
     tp = tube_floor_point()
     port = ((X - tp[0]) / TUBE_PORT['ax']) ** 2 + ((Y - tp[1]) / TUBE_PORT['ay']) ** 2 <= 1
