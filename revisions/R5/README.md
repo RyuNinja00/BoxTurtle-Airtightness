@@ -117,6 +117,13 @@ The step-face strips are needed. With the 3×3 strip only on the flat tops, the 
 
 **To remove:** reverse the steps. The grommets pop out downward. Nothing is glued to the printer except the foil strip and the three putty dabs.
 
+## Fusion 360 kit (2026-12-10)
+`tools/fusion_kit.py` writes `R5_Fusion_Kit/`: every R5 part for all four lanes placed in the assembly frame, plus seal and putty markers and a Fusion 360 script (`tools/fusion/BuildR5Assembly.py`). The script imports both upstream STEP files and the parts as named, coloured components; File > Save then gives an .f3d. The kit README lists every component and a manual fallback. The STEP files are too large for this repo, so add them to `BuildR5Assembly/cad/`: `BoxTurtle.step` from `upstream/BoxTurtle_V1_Cad.zip`, and `BTE V1.0.step` from `CAD.zip` in ArmoredTurtle/BoxTurtle-Enclosure (GPL-3.0, commit b01329d). The script has not been run in Fusion.
+
+- **Two STEP files:** the V1 STEP has the base unit (chassis, lanes, electronics, front skirt) but **no enclosure**. The official enclosure is its own STEP, `BTE V1.0.step`.
+- **Same frame:** all eight 2020 extrusions and the four trays' bounding boxes coincide in the two files, so no transform is needed. The BTE file carries a simplified BoxTurtle of its own, whose tray detail differs.
+- **Fan conflict in the BTE file:** the BTE file mounts a 3010 fan behind the front skirt at X −20…10, Y 232–242, Z 19.6–65. That reaches into the lane-1 hood volume (front-left corner: X −3.9…9.9, Y 232–234.9, Z 37.5–64.9). The V1 STEP puts this fan at the rear. If a build has the fan at the front, the lane-1 hood needs a cut-out there.
+
 ## Checks (CAD)
 `check5.py` checks the exported geometry (the 0.5 mm heightfield behind the STL, on a 0.25 mm voxel stack of the full V1 CAD: aligned STLs plus STEP parts, PTFE, rails and panel).
 

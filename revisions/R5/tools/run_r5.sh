@@ -12,3 +12,4 @@ HOOD_GAUGE=1 python3 -I hood5.py                # BT-H20G rim gauge (rim band on
 python3 -I grommets5.py                         # TPU grommets BT-H21/H22 and washer BT-H24
 python3 -I check5.py                            # fit clearances + leak trace -> check5.json
 python3 -I figs5.py                             # figures
+python3 -I fusion_kit.py                        # Fusion 360 kit (parts in the assembly frame + build script)
