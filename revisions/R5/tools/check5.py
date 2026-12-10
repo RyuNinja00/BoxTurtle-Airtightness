@@ -8,8 +8,9 @@ distance field; first trigger angle that touches the hood.
 
 Leak: air inside the hood (below the tray) vs the bay, with the chamber above the tray floor made
 solid (a lid at Z > 65.2 for Y < 229.5) so paths through other tray openings do not count. Cases:
-hood only; + rim foam (3 mm, clipped by the ceiling) and front-face foam; + putty (wire-section
-notch, PTFE port, wire-port plug); + aluminium tape under the tray front seam. Each open case lists
+hood only; + EPDM rim and step-face strips; + grommets and screws; + EPDM rib-notch plug; + 3x1
+EPDM seam strips under the tray front edge (outside the trigger window); + EPDM seam-end patches
+(full kit; L1 also gets two 3x3 retainer plugs). Each open case lists
 where the path crosses the hood footprint.
 """
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import r5paths  # noqa: E401,F401
@@ -109,7 +110,9 @@ def main():
     screws = (scr & (holes | ~np.isnan(t)))[None] & (Z >= h.Z_BOT - 0.25) & (Z <= 54.0) & ~H
     ports = holes[None] & fl & ~scr[None] & ~S
     notch = np.zeros_like(H)   # (the rear-wall notch was removed: the leads now leave through the BT-H21 grommet)
-    tape = box(h.SEAM_TAPE) & ~S
+    tape = np.zeros_like(H)
+    for bb in h.SEAM_STRIPS: tape |= box(bb)
+    tape &= ~S
     putty = {k: box(v) & ~S for k, v in h.PUTTY.items()}
     vol = lambda m: round(float(m.sum()) * R ** 3 / 1000, 3)
     out['sealing_aids_cm3'] = dict(**{k: vol(v) for k, v in putty.items()})
@@ -121,11 +124,11 @@ def main():
     allputty = np.zeros_like(H)
     for v in putty.values(): allputty |= v
     base = H | foam | ffoam | screws | ports | notch
-    cases = [('full kit without the front-face foam', H | foam | screws | ports | allputty | tape),
+    cases = [('full kit without the front-face 3x1', H | foam | screws | ports | allputty | tape),
              ('hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws', base),
-             ('+ rib-notch putty', base | putty['rib_notch_rear_right']),
-             ('+ rib-notch putty + seam tape', base | putty['rib_notch_rear_right'] | tape),
-             ('full kit: + seam-end putty', base | allputty | tape),
+             ('+ rib-notch EPDM plug', base | putty['rib_notch_rear_right']),
+             ('+ rib-notch plug + EPDM seam strips', base | putty['rib_notch_rear_right'] | tape),
+             ('full kit (EPDM seam strips, plugs and patches)', base | allputty | tape),
              ('full kit without the 3x1 step-face strips', H | top_foam | ffoam | screws | ports | allputty | tape)]
     leak = {}
     for a in (0, 7):

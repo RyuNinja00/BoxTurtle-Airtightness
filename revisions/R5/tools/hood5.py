@@ -42,16 +42,22 @@ WIRE_PORT = dict(c=(30.5, 188.2) if g.LANE != 4 else (17.6, 190.8), ax=6.5, ay=3
 # sealed by the TPU split grommet BT-H21 (grommets5.py)
 CHAMFER = 0.6                # bed-edge chamfer
 GAUGE_Z = 42.0               # BT-H20G rim gauge: bottom of the rim band (below the wire-section notch, 44.6)
-# Sealing aids found necessary by the leak trace (check5.py). Boxes are (x0, x1, y0, y1, z0, z1).
-SEAM_TAPE = (XO[0], XO[1], 229.0, 231.0, 56.4, 57.0)   # foil tape under the tray front edge, hood span only:
-                                                      # CAD shows a 0.3 mm seam (Y 230.1-230.4) between the tray front wall and the front U-channel
-PUTTY = {
-    'rib_notch_rear_right': (39.5, 45.0, 180.5, 183.5, 57.0, 63.5),   # notch through the transverse rib the rear wall sits on
-    'seam_end_left': (-3.5, -1.0, 229.6, 230.9, 56.0, 71.0),          # the same seam where it opens into the trigger window
-    'seam_end_right': (31.0, 33.5, 229.6, 230.9, 56.0, 71.0),
+# Sealing aids found necessary by the leak trace (check5.py), all in the owner's EPDM sponge strip (3 mm wide; 1 mm
+# or 3 mm thick, adhesive back) so nothing below the tray needs putty or tape. Boxes are (x0, x1, y0, y1, z0, z1).
+# 1) 3x1 strip stuck under the tray front edge across the hood span: the CAD shows a 0.3 mm seam (Y 230.1-230.4)
+#    between the tray front wall and the front U-channel, open at the bottom. The side-wall rim foam lands on it.
+# Only where the tray front exists: the trigger window (X -2..32) is open and the arm swings through it.
+SEAM_STRIPS = [(XO[0], -2.0, 229.0, 232.0, 56.0, 57.0), (32.0, XO[1], 229.0, 232.0, 56.0, 57.0)]
+PUTTY = {   # (name kept for the code; every entry is an EPDM piece)
+    'rib_notch_rear_right': (39.5, 45.0, 180.5, 183.5, 57.0, 63.5),   # 3x3 piece pushed into the notch through the rear rib web
+    'seam_end_left': (-2.3, -1.0, 229.0, 232.0, 57.0, 70.0),          # 3x1 patch stuck upright on the trigger-window side
+    'seam_end_right': (31.0, 32.3, 229.0, 232.0, 57.0, 70.0),         # faces, over the ends of the same seam
 }
+EPDM_KIND = {'rib_notch_rear_right': '3x3 plug, about 5 mm long', 'seam_end_left': '3x1 patch, 13 mm long, upright',
+             'seam_end_right': '3x1 patch, 13 mm long, upright', 'retainer_crossing_left': '3x3 plug, about 3 mm long',
+             'retainer_crossing_right': '3x3 plug, about 4 mm long'}
 # AFC-end hood (V1 lane 4): its rear wall passes under the retainer flange. Seal where the wall meets the flange edges,
-# and the tray pocket above the flange edge that bridges the wall line (pack it while the retainer screw is out).
+# and the tray pocket above the flange edge that bridges the wall line (pack 3x3 pieces in while the retainer screw is out).
 PUTTY_LANE4 = {'retainer_crossing_left': (28.6, 31.0, 190.2, 193.1, 51.5, 63.5),
                'retainer_crossing_right': (41.5, 45.2, 190.2, 193.1, 51.5, 63.5)}
 LEAD_PORT_LANE4 = (17.6, 190.8)

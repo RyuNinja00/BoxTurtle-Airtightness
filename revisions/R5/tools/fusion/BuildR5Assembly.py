@@ -11,7 +11,7 @@ The STEP imports are large and can take several minutes. Save the design when it
 import adsk.core, adsk.fusion, os, json, traceback
 
 COLORS = {'BT-H20': (40, 110, 220), 'BT-H21': (240, 130, 20), 'BT-H22': (240, 130, 20), 'BT-H24': (240, 130, 20),
-          'EPDM': (30, 30, 30), 'MARK_putty': (220, 30, 30), 'MARK_foil': (190, 190, 190), 'BT-H20G': (120, 200, 90)}
+          'EPDM': (30, 30, 30), 'BT-H20G': (120, 200, 90)}
 
 
 def color_for(fn):
@@ -85,7 +85,7 @@ def run(context):
         for o in root.allOccurrences:   # hide the enclosure file's own simplified BoxTurtle and the bottom panels
             if (o.name.startswith('BT_Simple v2') and o.fullPathName.startswith('BoxTurtle Enclosure')) or o.name.startswith('Bottom_Panel'):
                 o.isLightBulbOn = False
-        msg = 'R5 assembly built.\n\nComponents: BoxTurtle V1, Enclosure, R5 Lane 1-4 (hood, grommets, washer, EPDM rim, putty/tape markers), rim gauge (hidden).'
+        msg = 'R5 assembly built.\n\nComponents: BoxTurtle V1, Enclosure, R5 Lane L1-L4 (hood, grommets, washer, EPDM rim strip, EPDM seam strips, plugs and patches), rim gauge (hidden).'
         if missing: msg += '\n\nMissing STEP files in cad/: ' + ', '.join(missing)
         msg += '\n\nSave the design now (File > Save).'
         ui.messageBox(msg)

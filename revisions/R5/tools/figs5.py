@@ -44,11 +44,11 @@ def plan():
                       (O['tube'][:k1].any(0), 'white', 'PTFE (CAD route)')]:
         ax.contour(xs, ys, m.astype(float), [.5], colors=c, linewidths=1.3)
         ax.plot([], [], color=c, label=lab)
-    tape = h.SEAM_TAPE; ax.add_patch(Rectangle((tape[0], tape[2]), tape[1] - tape[0], tape[3] - tape[2], fc='silver', ec='k', alpha=.8, label='foil tape: front-edge seam'))
+    for k, tape in enumerate(h.SEAM_STRIPS): ax.add_patch(Rectangle((tape[0], tape[2]), tape[1] - tape[0], tape[3] - tape[2], fc='k', ec='k', alpha=.8, label='3x1 EPDM strip under the front-edge seam' if k == 0 else None))
     for k, b in h.PUTTY.items():
-        ax.add_patch(Rectangle((b[0], b[2]), b[1] - b[0], b[3] - b[2], fc='red', ec='darkred', alpha=.8))
-        ax.annotate(k.replace('_', ' '), ((b[0] + b[1]) / 2, b[2]), xytext=(0, -14), textcoords='offset points', fontsize=8, color='darkred', ha='center')
-    ax.plot([], [], 's', color='red', label='putty')
+        ax.add_patch(Rectangle((b[0], b[2]), b[1] - b[0], b[3] - b[2], fc='dimgray', ec='k', alpha=.9))
+        ax.annotate(k.replace('_', ' '), ((b[0] + b[1]) / 2, b[2]), xytext=(0, -14), textcoords='offset points', fontsize=8, color='k', ha='center')
+    ax.plot([], [], 's', color='dimgray', label='EPDM plugs / patches')
     tp = info['tube_floor_point']
     ax.add_patch(Ellipse(tp[:2], 2 * h.TUBE_PORT['ax'], 2 * h.TUBE_PORT['ay'], fc='none', ec='cyan', lw=2, label='PTFE port: TPU grommet BT-H22'))
     ax.add_patch(Ellipse(h.WIRE_PORT['c'], 2 * h.WIRE_PORT['ax'], 2 * h.WIRE_PORT['ay'], fc='none', ec='yellow', lw=2, label='lead port: TPU grommet BT-H21'))

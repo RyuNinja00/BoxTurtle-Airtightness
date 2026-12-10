@@ -13,7 +13,7 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
   - **TPU:** split grommets for the PTFE (BT-H22) and the leads (BT-H21, 1.2/1.4/1.6 mm), and a washer under the post screw (BT-H24). They replace the port putty.
   - **Ports:** sealed ports for the PTFE and the switch/LED leads.
   - **Mounting:** a post through which an M3x20 replaces the retainer's M3x8, plus two jack screws onto the lower rail.
-  - **CAD leak trace:** sealed at 0° and 7° with the full kit (EPDM, grommets, about 0.11 cm³ putty in three dabs, one foil strip). Without the seam aids it is open: the CAD tray has a 0.3 mm seam at the front edge and a notch in the rear rib.
+  - **CAD leak trace:** sealed at 0° and 7° on all four lanes with the full kit: EPDM rim, step and seam strips, EPDM plugs and patches, and the grommets. Since 2026-12-10 there is no putty or tape under the tray. Without the seam aids it is open: the CAD tray has a 0.3 mm seam at the front edge and a notch in the rear rib.
   - **Correction:** `Wire_Section_One` in the V1 STEP is the switch lead itself, not a retainer channel. The rear-wall notch built around it was removed.
   - **Caveat:** cut to the upstream tray STL, so print the BT-H20G rim gauge first.
   - It supersedes the R2 hood and makes BT-S10 unnecessary. BT-S10 stays as the no-disassembly fallback.
@@ -21,7 +21,7 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 - **Photos received (2026-12-08):** they confirm the CAD layout and the PTFE route, and show a lane harness bundle crossing each hood footprint at Y ≈ 185, LED leads leaving the collet block toward the front, existing tape on the inter-lane seams and foil on the mid-tray openings, and the AFC board on the lower rail under lane 4.
 - **Fusion 360 kit (2026-12-10):** `revisions/R5/tools/fusion_kit.py` + `tools/fusion/BuildR5Assembly.py`. It was built and checked in the owner's Fusion. The enclosure STEP holds the BoxTurtle turned 180° about Z, and the script turns the V1 unit and the R5 parts to match. There is no fan conflict; an earlier note said otherwise and was wrong.
 - **Per-lane hoods (2026-12-10):** lanes are named L1–L4 left to right from the enclosure door (= V1 STEP lanes 4–1).
-  - **L1:** steps round the AFC-Lite drivers of the V1 CAD and needs two extra putty dabs at the retainer.
+  - **L1:** steps round the AFC-Lite drivers of the V1 CAD and needs two extra 3×3 EPDM plugs at the retainer.
   - **L2/L3:** front walls lowered under the enclosure's `skirt_mount_center`.
   - **L4:** standard.
   - All four lanes trace sealed at 0° and 7°. The jackless variant is dropped.

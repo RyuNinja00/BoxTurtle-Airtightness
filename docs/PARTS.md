@@ -10,10 +10,9 @@ Current R5 and R4 parts first, then the historical R2+R3 list. **Nothing has bee
 | **BT-H24 R5 post washer, TPU** (6.0 / 3.2 × 1.2 mm) | Modeled | 1 / 4 |
 | M3x20 ISO 4762 | R5: replaces the retainer's M3x8 + washer, through the hood post | 1 / 4 |
 | M3 heat-set insert (M3 × 5.7, Ø4.0 hole) + M3x30 ISO 4762 | R5 front jacks onto the lower 2020 rail (not on lane 4) | 2 each / 6 each |
-| EPDM sponge strip, 3 mm wide × 3 mm (owner has it) | R5 rim tops, about 0.21 m per lane | ~0.85 m |
-| EPDM sponge strip, 3 mm wide × 1 mm (owner has it) | R5 step faces (about 80 mm per lane) + optional front face | ~0.6 m |
-| Aluminium foil tape | R5: 52 × 20 mm under the tray front edge per hood | 4 strips |
-| Non-hardening putty (butyl/duct-seal) | R5: about 0.11 cm³ per lane (rib notch and seam ends only). R4: about 0.4 cm³ per lane | ~0.5 cm³ (R5) |
+| EPDM sponge strip, 3 mm wide × 3 mm (owner has it) | R5 rim tops, about 0.21 m per lane, plus a rib-notch plug (and two retainer plugs on L1) | ~0.9 m |
+| EPDM sponge strip, 3 mm wide × 1 mm (owner has it) | R5 step faces (about 80 mm per lane), seam strips and seam-end patches (about 45 mm per lane), optional front face | ~0.8 m |
+| Non-hardening putty (butyl/duct-seal) | R4 wire slot, about 0.4 cm³ per lane. R5 uses EPDM pieces instead (fallback only) | ~2 cm³ (R4) |
 | **BT-S10 R4 saddle blade, ABS** (0.4 / 0.6 mm true arm clearance, chamfered) | **Modeled; fallback if the R5 hood can't be used** ([R4](../revisions/R4/README.md)); not needed with BT-H20 | 1 / 4 |
 | BT-S01 R2 hood, ABS | Modeled; on hold (PTFE tube trapped, review §2.1) | 1 / 4 |
 | BT-S01 R2 contour left/right and front TPU | Modeled to printed tray; likely wrong for moulded tray | 1 each / 4 each |
