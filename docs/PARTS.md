@@ -4,7 +4,7 @@ Current R5 and R4 parts first, then the historical R2+R3 list. **Nothing has bee
 | Part | Status | Per lane / system |
 |---|---|---|
 | **BT-H20G R5 rim gauge, PLA** (wall band only, 8.9 cm³) | **Print first**: check the rim against the real LDO tray ([R5](../revisions/R5/README.md)) | 1 (one lane) |
-| **BT-H20 R5 lane trigger hood, ABS/ASA** (51.5 × 56.5 × 31.2 mm, 16.7 cm³; `_nojacks` variant for lane 4) | Modeled and CAD-checked; print after the gauge fits | 1 / 4 |
+| **BT-H20 R5 lane trigger hoods L1–L4, ABS/ASA** (one per lane, door view left to right; 51.5 × 56.5 × 31.2 mm, 16–16.6 cm³) | Modeled and CAD-checked per lane; print after the gauge fits | 1 of each |
 | **BT-H21 R5 lead grommet half, TPU** (5 channels; 1.2 / 1.4 / 1.6 mm wire sizes) | Modeled; pick the size from the wire OD | 2 / 8 |
 | **BT-H22 R5 PTFE grommet halves A + B, TPU** (3.9 mm bore) | Modeled | 1 pair / 4 pairs |
 | **BT-H24 R5 post washer, TPU** (6.0 / 3.2 × 1.2 mm) | Modeled | 1 / 4 |

@@ -23,9 +23,14 @@ R = stack5.R
 
 
 def hood_hf():
-    d = np.load(f'hood_hf_{0.5}.npz')
+    d = np.load(f'hood_hf_0.5{g.SFX}.npz')
     up = lambda a: np.repeat(np.repeat(a, 2, axis=0), 2, axis=1)
     return up(d['b']), up(d['t'])
+
+
+def hood_inner():
+    d = np.load(f'hood_hf_0.5{g.SFX}.npz')
+    return np.repeat(np.repeat(d['inner'], 2, axis=0), 2, axis=1)
 
 
 def hood_voxels(b, t, zs):
@@ -54,9 +59,10 @@ def main():
     b, t = hood_hf(); H = hood_voxels(b, t, zs)
     X, Y = np.meshgrid(xs, ys); Z = zs[:, None, None]
     _, _, _, _, _, info = h.build(0.5)
+    info = {k: v for k, v in info.items() if k != 'inner_mask'}
     out = dict(info=info, method='0.25 mm voxels; hood = exported 0.5 mm heightfield upsampled')
     # ---------------- fit
-    O = np.load('obst.npz'); Aw = O['arm']
+    O = np.load(f'obst{g.SFX}.npz'); Aw = O['arm']
     zi = np.clip(np.searchsorted(g.ZO, zs), 0, len(g.ZO) - 1)
     Aw = Aw[zi][:, np.repeat(np.arange(Aw.shape[1]), 2)][:, :, np.repeat(np.arange(Aw.shape[2]), 2)]
     c = g.tube_centreline()
@@ -109,7 +115,7 @@ def main():
     out['sealing_aids_cm3'] = dict(**{k: vol(v) for k, v in putty.items()})
     out['grommet_filled_port_volume_cm3'] = vol(ports)
     lid = (Y < 229.5)[None] & (Z > 65.2)
-    inner = (X > info['inner_x'][0]) & (X < info['inner_x'][1]) & (Y > info['inner_y'][0]) & (Y < info['inner_y'][1])
+    inner = hood_inner()
     src = inner[None] & (Z > 45) & (Z < 50)
     dst = np.zeros(H.shape, bool); dst[0] = True
     allputty = np.zeros_like(H)
@@ -136,7 +142,7 @@ def main():
     out['leak'] = leak
     out['leak_method'] = ('6-connected shortest air path from inside the hood (Z 45-50) to the bay (Z 30) through the 0.25 mm stack; '
                           'chamber above the tray floor lidded (Y<229.5, Z>65.2) so only paths past the hood count; trigger at 0 and 7 deg')
-    json.dump(out, open('check5.json', 'w'), indent=1)
+    json.dump(out, open(f'check5{g.SFX}.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':

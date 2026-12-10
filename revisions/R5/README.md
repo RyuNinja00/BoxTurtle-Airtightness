@@ -25,7 +25,7 @@ Top-side covers can't close the paths that go under the frames and through the t
 - **Lightbox:** it snaps in, with no magnets. The Ø6 pockets in the frames (Y 224.6, Z 91.4) don't hold magnets.
 
 ## What the full V1 CAD shows under one lane
-Coordinates are R2 assembly mm, lane 1 (tray underside Z 57, Y toward the front). Lanes 2–4 are the same shifted +90 mm in X.
+Coordinates are R2 assembly mm in V1 lane 1's frame (tray underside Z 57, Y toward the front). The other lanes are the same shifted +90 mm in X, except for the lane-specific parts listed under *Lane naming and per-lane hoods*.
 
 - **PTFE route.** The CAD tube is one of four solids in the product `Spooler Bowden Tubes`. A per-product bounding-box filter misses it, so `underparts.py` takes each solid separately.
   - From the tray collet (X 14.7, Y 209.2, Z 62.5) it drops nearly vertically, then bends rearward. It crosses Z 38 at X 14.0, Y 203.3.
@@ -48,7 +48,19 @@ Coordinates are R2 assembly mm, lane 1 (tray underside Z 57, Y toward the front)
 - **Lane harness:** a bundle of stepper and switch leads runs across all four lanes just behind the retainers (Y ≈ 184–188). It is zip-tied to the tray there and crosses each hood's footprint, so it has to be re-dressed below the hood floors (there are about 27 mm between the floor at Z 37 and the lower rail at Z 10) or behind them.
 - **LED leads:** the 3-wire LED lead leaves the collet block through a notch toward the front and loops to SM-style connectors near the front rail. With a hood fitted, the LED and switch leads go out through the hood's lead port, so the connector is unplugged once.
 - **Existing seals:** the owner has already foil-taped the large mid-tray openings and taped the seams between lanes.
-- **AFC board:** it sits on the lower front rail under lane 4, where the hood's jack screws would bear. Lane 4 uses the jackless variant.
+- **AFC board:** the photo shows it at one end of the unit. In the V1 CAD it stands on the side mount of the end lane (L1), not on the front rail, so all four hoods keep their front jacks. Check your board's position against L1 (see below).
+
+## Lane naming and per-lane hoods (2026-12-10)
+Lanes are named **L1–L4 from left to right standing at the enclosure door**. That is the V1 STEP order reversed: L1 = V1 lane 4 (X 240–330), L4 = V1 lane 1 (X −30…60). Each lane now has its own hood, checked with that lane's own parts:
+
+| Lane | V1 lane | What is different | Hood |
+|---|---|---|---|
+| L1 (left end, AFC side) | 4 | In the V1 CAD the AFC-Lite board's TMC2209 drivers reach into this lane: lane-local X 28.5–56.6, Y 169–189.6, Z 34–56. The old hood hit them at its rear-right corner. | `BT-H20_L1`: the rear wall steps forward to Y 190.4 for X > 27.6 and passes under the retainer flange (its underside is the ceiling there; 3×3 EPDM on top). The lead port moves to X 17.6, Y 190.8. Two extra putty dabs where the wall meets the flange edges, packed while the retainer screw is out (0.05 + 0.10 cm³). |
+| L2 | 3 | The enclosure's front skirt mount (`skirt_mount_center`, X 110–190 in the V1 frame) runs under the rail with its underside at about Z 68, inside the front gap. The old front wall top (68.2) hit it. | `BT-H20_L2`: the front wall top drops to 66.2 under the mount (3×3 EPDM against it). |
+| L3 | 2 | Same mount, other end. | `BT-H20_L3`: same, mirrored. |
+| L4 (right end) | 1 | Nothing extra. The enclosure's side skirt mount stops at X 330, clear. | `BT-H20_L4`: the original design; the rim gauge fits this lane. |
+
+The jackless variant is dropped: in the CAD nothing sits on the front rail under any lane. All four lanes trace **sealed at 0° and 7°** with the full kit (`validation.json`).
 
 ## The part: BT-H20 (one per lane)
 An open-top ABS box, 51.5 × 56.5 × 31.2 mm, 16.7 cm³ (about 20 g). It prints floor-down with no supports.
@@ -61,16 +73,15 @@ An open-top ABS box, 51.5 × 56.5 × 31.2 mm, 16.7 cm³ (about 20 g). It prints 
 - **Rim that follows the tray:** each wall's top is the CAD tray underside (rib feet, pocket ceilings, the rail) minus 1.8 mm, so the 3×3 EPDM strip compresses about 40 %. The walls rise as towers into the lattice pockets instead of bridging them. The towers stay 0.5 mm off the pocket walls, and no step or fin narrower than 1 mm is formed. The 3 mm foam gasket runs over the tops and down the step faces.
 - **Floor:** at Z 37–39 (1.7 mm under the arm at rest). It has two ports:
   - **PTFE port:** a 6.4 × 10 mm ellipse at the CAD tube crossing, with slack for lane-to-lane variation.
-  - **Lead port:** a 13 × 7.6 mm ellipse at the rear-right (centre X 30.5, Y 188.2), big enough to pass a JST-SM 3-pin housing.
+  - **Lead port:** a 13 × 7.6 mm ellipse at the rear-right (centre X 30.5, Y 188.2; on L1 at X 17.6, Y 190.8), big enough to pass a JST-SM 3-pin housing.
   Both are sealed with split TPU grommets (below), which snap in from underneath after the PTFE and leads are threaded through.
 - **Retainer post:** an Ø8 post rises to the retainer flange (Z 53.9). An M3x20 from below, through the post into the retainer's existing tray insert, replaces the retainer's M3x8 + washer. The post now clamps the retainer and also sets the hood's height, so gasket compression is fixed by geometry. The counterbore is now 3.6 mm deep, for the head plus the 1.2 mm TPU washer BT-H24, so the M3x20 still ends at Z 59.4 in the insert, like the stock M3x8.
-- **Two jack bosses at the front:** each takes an M3 heat-set insert (Ø4.0 × 5.7 mm). An M3x30 from below bears with its head on the lower 2020 rail top (Z 10). Back it out until it touches, then a quarter turn more, to load the front of the gasket. `_nojacks` variant for lane 4.
+- **Two jack bosses at the front:** each takes an M3 heat-set insert (Ø4.0 × 5.7 mm). An M3x30 from below bears with its head on the lower 2020 rail top (Z 10). Back it out until it touches, then a quarter turn more, to load the front of the gasket. 
 
 | File | Use |
 |---|---|
 | `BT-H20G_rim_gauge_PLA_print.stl` | **Print first.** Only the wall band (bottom at Z 42, no floor), 8.9 cm³, about 40 min. Offer it up under one lane with the trigger area clear. Every tower must enter its pocket, and the band must sit evenly about 1.8 mm below the tray all round (a 3×1 strip folded double should just slide in). |
-| `BT-H20_lane_trigger_hood_ABS_print.stl` / `_assembly.stl` | Lanes 1–3. `_print` is floor-on-bed; `_assembly` is in R2 coordinates for overlay with the R2 reference STEP. |
-| `BT-H20_lane_trigger_hood_ABS_nojacks_print.stl` | Lane 4 (AFC board on the rail). |
+| `BT-H20_L1…L4_trigger_hood_ABS_print.stl` / `_assembly.stl` | One per lane, named by the door-view lane (below). `_print` is floor-on-bed; `_assembly` is in lane-local V1 coordinates. |
 | `BT-H21_lead_grommet_half_w1.2/1.4/1.6_TPU_print.stl` | Lead grommet: **print two of one size.** Each half has five vertical channels (switch 2 + LED 3) bored 0.1 mm under the wire OD; pick the size from a caliper reading of the insulation. It has a flange under the floor, a 0.1 mm interference plug and a chamfered retaining lip on top. |
 | `BT-H22_ptfe_grommet_A_TPU_print.stl` + `_B_` | PTFE grommet: two mirror halves with a 3.9 mm bore for the 4 mm tube, inclined 56° like the CAD tube at the floor. |
 | `BT-H24_post_washer_TPU_print.stl` | TPU washer, 6.0 / 3.2 × 1.2 mm, under the M3x20 head. |
@@ -91,7 +102,7 @@ The step-face strips are needed. With the 3×3 strip only on the flat tops, the 
 ### Kit per lane
 - **Hardware:**
   - 1 × M3x20 ISO 4762 + TPU washer BT-H24.
-  - 2 × M3 heat-set insert (M3 × 5.7) + 2 × M3x30 (not needed for lane 4).
+  - 2 × M3 heat-set insert (M3 × 5.7) + 2 × M3x30.
 - **EPDM:** about 0.21 m of 3×3 and 0.1–0.2 m of 3×1.
 - **TPU:** 2 × BT-H21 halves (one size), BT-H22 A + B, BT-H24.
 - **Foil tape:** a 52 × 20 mm strip under the tray front edge, across the hood span. It covers the CAD seam at Y 230.1–230.4.
@@ -150,14 +161,14 @@ The step-face strips are needed. With the 3×3 strip only on the flat tops, the 
 
 The 3×3 strip is modelled as filling the column above each wall top up to 3 mm, clipped by the tray. The 3×1 strips fill 1 mm sideways from each step face and from the top strip. The grommets (with the wires and tube in their channels) and the screws are modelled as filling their holes, and the putty as filling the listed boxes.
 
-Figures: `figures/hood_plan.png` (rim height map on the tray underside, ports, post, jacks, putty and tape), `figures/hood_side.png` (sections at X 15 and 38), `figures/hood_render.png`, `figures/grommets_render.png`.
+Figures: `figures/hood_plan_L1…L4.png` (rim height map on each lane's tray underside, ports, post, jacks, putty and tape), `figures/hood_side_L1.png` / `_L2.png` (sections at X 15 and 38), `figures/hood_render_L1.png` / `_L4.png`, `figures/grommets_render.png`.
 
 ## Limitations
 - **Tray model:** the rim is cut to the **upstream V1 tray STL**, which the R4 alignment matched to the V1 STEP; the LDO moulded tray has not been digitised. The rib pattern in the photos looks like the CAD's around the trigger, but the tower positions, the rib notch and the front seam must be confirmed with the gauge.
 - **TPU fits:** the 0.1 mm interference and the 0.6 mm lip are design values. TPU prints vary, so print one pair first and check that it snaps in and grips the leads; adjust `PLUG_GROW`, `LIP` and `WIRE_SIZES` in `grommets5.py` if needed.
 - **PTFE and wires:** the PTFE route is the CAD route, and the real tube bends differ slightly by lane (the BT-H22 bore is fixed at the CAD crossing; the PTFE flexes enough for a couple of mm). Wires other than the CAD's are not modelled; the harness is taken from the photos.
 - **"Sealed" is a CAD statement:** it means no air path at 0.25 mm voxel resolution, given that the foam and putty perform as modelled. Real leakage depends on foam compression, putty work and print accuracy. Measure it (HANDOFF steps 2–5).
-- **Lanes 2–4:** assumed identical to lane 1 (shifted 90 mm). Only lane 1 was traced.
+- **Per-lane checks:** each lane is checked with its own parts: the AFC board and drivers on L1, and the enclosure skirt mount on L2 and L3. The drivers and mounts are as modelled in the V1 and BTE STEPs; your AFC board may sit differently (photo).
 - **No STEP export:** there is no CAD kernel in this environment. The STLs are exact for the heightfield model (0.5 mm pixels in XY, exact heights).
 
 ## Reproduce

@@ -23,15 +23,16 @@ COMPONENTS AND BODIES (mm)
   BoxTurtle V1 (ArmoredTurtle)                     full V1 unit: chassis, lanes, electronics, front skirt
   BoxTurtle Enclosure BTE V1.0                     official enclosure (carries its own simplified BoxTurtle copy:
                                                    hide its "Lanes"/"Extrusions" if they double up)
-  R5 Lane 1..4                                     per lane:
-     BT-H20 hood (ABS)                             blue; lane 4 is the no-jack version
+  R5 Lane L1..L4                                   per lane, L1 = left end standing at the door (AFC side):
+     BT-H20 hood L<n> (ABS)                        each lane has its own hood: L1 steps round the AFC drivers,
+                                                   L2/L3 are notched under the enclosure skirt mount, L4 is standard
      BT-H21 lead grommet half +Y / -Y (TPU)        orange, in the lead port (1.4 mm channels shown)
      BT-H22 PTFE grommet A / B (TPU)               orange, in the PTFE port
      BT-H24 post washer (TPU)                      orange, under the M3x20 head in the post
      EPDM 3x3 rim strip, compressed (marker)       black, shows where the 3x3 strip sits (3x1 step strips not drawn)
-     marker: putty rib notch / seam end L / R      red boxes = where the three putty dabs go
+     marker: putty ...                             red boxes = where the putty dabs go (L1 has two more, at the retainer)
      marker: foil tape front seam                  grey = foil strip under the tray front edge
-  R5 Rim gauge BT-H20G (lane 1, hidden)            turn on to compare with the hood
+  R5 Rim gauge BT-H20G (fits lane L4; hidden)     turn on to compare with the hood
 
 MANUAL ALTERNATIVE (if the script won't run)
   File > Open BoxTurtle.step. Insert > Insert into Current Design: BTE V1.0.step at the origin.
@@ -40,7 +41,7 @@ MANUAL ALTERNATIVE (if the script won't run)
 NOTES
   * The STL bodies are meshes. To edit one as a solid: select it > Mesh > Modify > Convert Mesh
     (Prismatic works well; these parts are mostly flat faces).
-  * Lane numbering follows the V1 CAD (Lane 1 = X -30..60 before the turn). After the turn, Lane 1 sits at X 240..330.
+  * Lane names L1..L4 are left to right standing at the enclosure door. In the V1 STEP's own numbering that is lane 4..1.
   * Manual alternative: also apply the 180 deg turn (Move/Copy, rotate about Z through X 150, Y 120) to BoxTurtle.step
     and to every inserted mesh.
   * Built by revisions/R5/tools/fusion_kit.py; the script was written without access to Fusion and is untested.

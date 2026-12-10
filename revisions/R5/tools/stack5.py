@@ -15,7 +15,7 @@ ZS = np.arange(30.125, 75.0, R)
 
 def build():
     try:
-        d = np.load('stack5.npz'); return {k: d[k] for k in d.files}
+        d = np.load(f'stack5{g.SFX}.npz'); return {k: d[k] for k in d.files}
     except Exception:
         pass
     xs, ys = g.grid(R); X, Y = np.meshgrid(xs, ys)
@@ -32,7 +32,7 @@ def build():
         S[k] = s
         A0[k] = raster(section(arms[0], z), *g.W, R)[0]; A7[k] = raster(section(arms[7], z), *g.W, R)[0]
         if k % 30 == 0: print('stack layer', k, round(z, 2), flush=True)
-    np.savez_compressed('stack5.npz', S=S, A0=A0, A7=A7, xs=xs, ys=ys, zs=ZS)
+    np.savez_compressed(f'stack5{g.SFX}.npz', S=S, A0=A0, A7=A7, xs=xs, ys=ys, zs=ZS)
     return dict(S=S, A0=A0, A7=A7, xs=xs, ys=ys, zs=ZS)
 
 
