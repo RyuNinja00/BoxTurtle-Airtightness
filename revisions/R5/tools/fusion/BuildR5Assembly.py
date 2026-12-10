@@ -64,9 +64,10 @@ def run(context):
             if f == 'BoxTurtle.step': occ.transform2 = turn
             adsk.doEvents()
         comps = json.load(open(os.path.join(here, 'parts.json')))
+        r5occ = []
         for cname, files in comps:
             occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create()); c = occ.component; c.name = cname
-            occ.transform2 = turn
+            r5occ.append(occ)
             for label, fn in files:
                 mbl = c.meshBodies.add(os.path.join(here, 'parts', fn), adsk.fusion.MeshUnits.MillimeterMeshUnit)
                 for i in range(mbl.count):
@@ -78,6 +79,9 @@ def run(context):
                         pass
             if 'gauge' in cname: occ.isLightBulbOn = False
             adsk.doEvents()
+        for occ in r5occ:   # set the turn after the meshes are in (a transform set before the mesh import does not stick)
+            occ.transform2 = turn
+        if design.snapshots.hasPendingSnapshot: design.snapshots.add()
         for o in root.allOccurrences:   # hide the enclosure file's own simplified BoxTurtle and the bottom panels
             if (o.name.startswith('BT_Simple v2') and o.fullPathName.startswith('BoxTurtle Enclosure')) or o.name.startswith('Bottom_Panel'):
                 o.isLightBulbOn = False
