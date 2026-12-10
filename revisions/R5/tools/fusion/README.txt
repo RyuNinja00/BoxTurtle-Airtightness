@@ -13,7 +13,13 @@ RUN IT (about 5-15 min, mostly the STEP imports)
      > choose the BuildR5Assembly folder > select it > Run.
   3. A new design opens with named components. File > Save gives you the .f3d.
 
-COMPONENTS AND BODIES (all in mm, one shared frame; X across lanes, Y toward the front skirt, Z up)
+FRAME: the parts files and BoxTurtle.step use the V1 frame (lane fronts toward +Y). The enclosure STEP holds the
+BoxTurtle turned 180 deg about Z (lane fronts toward -Y, the door side). The script turns the V1 unit and every R5
+component by 180 deg about the vertical axis through X 150, Y 120 mm so all three line up (V1 triggers then sit
+exactly on the enclosure file's own triggers). It also hides the enclosure file's simplified BoxTurtle copy and the
+bottom panels, so you can see the hoods from below.
+
+COMPONENTS AND BODIES (mm)
   BoxTurtle V1 (ArmoredTurtle)                     full V1 unit: chassis, lanes, electronics, front skirt
   BoxTurtle Enclosure BTE V1.0                     official enclosure (carries its own simplified BoxTurtle copy:
                                                    hide its "Lanes"/"Extrusions" if they double up)
@@ -29,12 +35,12 @@ COMPONENTS AND BODIES (all in mm, one shared frame; X across lanes, Y toward the
 
 MANUAL ALTERNATIVE (if the script won't run)
   File > Open BoxTurtle.step. Insert > Insert into Current Design: BTE V1.0.step at the origin.
-  Insert > Insert Mesh for each STL in parts/: units mm, do NOT centre or move it (the coordinates are already right).
+  Insert > Insert Mesh for each STL in parts/: units mm, do NOT centre it; then apply the 180 deg turn below.
 
 NOTES
   * The STL bodies are meshes. To edit one as a solid: select it > Mesh > Modify > Convert Mesh
     (Prismatic works well; these parts are mostly flat faces).
-  * Lane numbering: Lane 1 = X -30..60 ... Lane 4 = X 240..330, as in the V1 CAD.
-  * The enclosure STEP's front skirt has a 3010 fan behind it at X -20..10 (lane 1 front-left); the V1 STEP puts
-    that fan at the rear. If your build has a fan there, the lane-1 hood's front-left corner collides with it.
+  * Lane numbering follows the V1 CAD (Lane 1 = X -30..60 before the turn). After the turn, Lane 1 sits at X 240..330.
+  * Manual alternative: also apply the 180 deg turn (Move/Copy, rotate about Z through X 150, Y 120) to BoxTurtle.step
+    and to every inserted mesh.
   * Built by revisions/R5/tools/fusion_kit.py; the script was written without access to Fusion and is untested.
