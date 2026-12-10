@@ -2,6 +2,15 @@
 
 Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6, its comparison with the original ChatGPT conversation. Earlier handoffs are kept in [docs/history/](docs/history/): the [R3 repo handoff](docs/history/HANDOFF_R3_2026-12-06.md) and the [consolidated R3 handoff](docs/history/Engineering_Handoff_R3_consolidated_2026-12-06.md). Their requirements, test data and safety constraints still apply. Their ordering of next steps is replaced below.
 
+## Read this first: R5 hoods don't match the LDO tray (2026-12-10)
+**Don't print the R5 rim gauge or hoods until the rim is re-cut.** R5 was cut to the printed-tray STL (`tray_plain_x4.stl`). The owner confirmed the tab/front wall by eye, and supplied an LDO product photo of the underside:
+- **No U-channel or front lip, and no 0.3 mm seam (owner confirmed).** In the STL they are separate hollow breakaway print supports (local Y 225.4-229.4 front and 0.6-4.6 rear, Z 0-20.46). The wall at Y 230 runs straight up to the rail tab. Wherever R5 uses the U-channel, the space is open (Y 230 to the panel), so the hood's front corners are open. The seam strips and seam-end patches aren't needed.
+- **Front legs (photo):** either side of the trigger window the moulded tray has deep, open, rib-free pockets, from about Y 198 (estimated from the photo) to the front wall. The printed tray has shallow lattice there.
+- **Extra screw bosses (photo):** several ring bosses stand in the lattice, including near the hood's rear half. Check the towers against them.
+- **Desiccant opening (photo):** the moulded tray has the large mid-floor opening and a deep rear trough. Both are outside the hood.
+- **Leak result:** "sealed on all four lanes" is not valid for the LDO tray. Statements below about the U-channel, lip, seam or tower fit are superseded.
+- **Next:** measure the front third of the LDO underside (leg pocket length, depth and wall thickness, boss positions and diameters), delete the support bodies from the tray model, model the LDO legs, re-cut the rim and rerun the leak and fit checks. The rim may be able to seal on the flat bottom edges of the leg walls instead of rising into pockets.
+
 ## Current state
 - **Prototypes:** nothing has been printed, fitted or physically tested.
 - **R4 (2026-12-07):** the trigger-arm channel is now mapped from the full V1 CAD.
