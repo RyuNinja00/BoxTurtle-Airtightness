@@ -30,11 +30,15 @@ OPEN_MIN = 1.0               # narrowest tower/fin the rim top may form (narrowe
 POST = dict(c=(37.95, 196.95), r=4.0, bore=1.7, cbore=3.1, z_cb=40.6, z_top=53.9)  # retainer screw post; the counterbore
 # holds the M3 head + the 1.2 mm TPU washer BT-H24, so an M3x20 ends at Z 59.4 like the stock M3x8
 JACKS = [(0.75, 232.25), (41.5, 232.25)]  # M3 heat-set insert bosses; M3x30 SHCS heads bear on the lower 2020 rail
-if os.environ.get('HOOD_JACKS', 'both') == 'none': JACKS = []   # e.g. lane 4, where the AFC board sits on that rail
+if os.environ.get('HOOD_JACKS', 'both') == 'none': JACKS = []   # optional variant without the front jacks
+# Outline per V1 lane (lane-local X). The V1 STEP puts the AFC-Lite board on the lane-4 side with its TMC2209 drivers
+# reaching into lane 4 at X 28.5-56.6, Y 169-189.6, Z 34-56 (lane-local), so that hood steps forward behind them and
+# its rear wall crosses under the retainer (whose underside becomes the wall's ceiling there).
+OUTLINES = {4: [(XO[0], YO[0]), (27.6, YO[0]), (27.6, 190.4), (XO[1], 190.4), (XO[1], YO[1]), (XO[0], YO[1])]}
 JACK = dict(r=3.5, ins=2.0, clr=1.7, z_ledge=38.3, z_top=44.0)
 TUBE_PORT = dict(ax=3.2, ay=5.0)          # floor port for the PTFE (ellipse semi-axes), centred on the CAD tube at the floor;
 # sealed by the TPU split grommet BT-H22 (grommets5.py)
-WIRE_PORT = dict(c=(30.5, 188.2), ax=6.5, ay=3.8)  # floor port for the switch + LED leads (passes a JST-SM 3-pin housing);
+WIRE_PORT = dict(c=(30.5, 188.2) if g.LANE != 4 else (17.6, 190.8), ax=6.5, ay=3.8)  # lane 4 = LEAD_PORT_LANE4  # floor port for the switch + LED leads (passes a JST-SM 3-pin housing);
 # sealed by the TPU split grommet BT-H21 (grommets5.py)
 CHAMFER = 0.6                # bed-edge chamfer
 GAUGE_Z = 42.0               # BT-H20G rim gauge: bottom of the rim band (below the wire-section notch, 44.6)
@@ -46,6 +50,13 @@ PUTTY = {
     'seam_end_left': (-3.5, -1.0, 229.6, 230.9, 56.0, 71.0),          # the same seam where it opens into the trigger window
     'seam_end_right': (31.0, 33.5, 229.6, 230.9, 56.0, 71.0),
 }
+# AFC-end hood (V1 lane 4): its rear wall passes under the retainer flange. Seal where the wall meets the flange edges,
+# and the tray pocket above the flange edge that bridges the wall line (pack it while the retainer screw is out).
+PUTTY_LANE4 = {'retainer_crossing_left': (28.6, 31.0, 190.2, 193.1, 51.5, 63.5),
+               'retainer_crossing_right': (41.5, 45.2, 190.2, 193.1, 51.5, 63.5)}
+LEAD_PORT_LANE4 = (17.6, 190.8)
+if g.LANE == 4:
+    PUTTY.update(PUTTY_LANE4)
 
 
 def tube_floor_point():
@@ -68,9 +79,17 @@ def build(r):
     """Return xs, ys, b, t (NaN where empty) and labelled regions for reporting."""
     xs, ys = g.grid(r); X, Y = np.meshgrid(xs, ys)
     C = ceiling_at(r)
-    inside_o = (X > XO[0]) & (X < XO[1]) & (Y > YO[0]) & (Y < YO[1])
+    # anything below the tray that a wall passes under (e.g. the retainer on lane 4) is its ceiling too
+    O = g.obstacles(); F = O['fixed']; zc = g.ZO
+    low = np.full(X.shape, 99.0)
+    for k in range(len(zc) - 1, -1, -1):
+        if zc[k] - g.RO / 2 > Z_FLOOR + 0.5: low[F[k]] = zc[k] - g.RO / 2
+    C = np.minimum(C, low)
+    from matplotlib.path import Path
+    poly = OUTLINES.get(g.LANE, [(XO[0], YO[0]), (XO[1], YO[0]), (XO[1], YO[1]), (XO[0], YO[1])])
+    inside_o = Path(poly).contains_points(np.c_[X.ravel(), Y.ravel()]).reshape(X.shape)
+    inner = inside_o & (ndimage.distance_transform_edt(inside_o) * r > WALL)
     xi = (XO[0] + WALL, XO[1] - WALL); yi = (YO[0] + WALL, YO[1] - WALL)
-    inner = (X > xi[0]) & (X < xi[1]) & (Y > yi[0]) & (Y < yi[1])
     wall = inside_o & ~inner
     b = np.full(X.shape, np.nan); t = np.full(X.shape, np.nan)
     # wall tops: per pixel, the tray ceiling (capped at the front rail underside) after a grey opening
@@ -104,7 +123,8 @@ def build(r):
     solid = ~np.isnan(t)
     d = ndimage.distance_transform_edt(ndimage.binary_fill_holes(solid)) * r - r / 2   # outer edge only
     m = solid & (d < CHAMFER); b[m] = Z_BOT + (CHAMFER - d[m]) * 0.5
-    info = dict(tube_floor_point=[round(float(v), 2) for v in tp], inner_x=xi, inner_y=yi)
+    info = dict(tube_floor_point=[round(float(v), 2) for v in tp], inner_x=xi, inner_y=yi, inner_mask=inner,
+                v1_lane=g.LANE, door_lane=g.DOOR, outline=poly, lead_port=list(WIRE_PORT['c']))
     return xs, ys, b, t, C, info
 
 
@@ -193,11 +213,12 @@ if __name__ == '__main__':
         keep &= np.hypot(X - POST['c'][0], Y - POST['c'][1]) > POST['r'] + 0.1
         b = np.where(keep, GAUGE_Z, np.nan); t = np.where(keep, t, np.nan)
     T = mesh(xs, ys, b, t)
-    rep = check_mesh(T); rep.update(info); print(json.dumps(rep, indent=1))
-    name = 'BT-H20G_rim_gauge_PLA' if gauge else f'BT-H20_lane_trigger_hood_ABS{tag}'
+    rep = check_mesh(T); rep.update({k: v for k, v in info.items() if k != 'inner_mask'})
+    name = 'BT-H20G_rim_gauge_PLA' if gauge else f'BT-H20_L{g.DOOR}_trigger_hood_ABS{tag}'
     write_stl(f'{name}_assembly.stl', T, f'{name} R5, R2 assembly coords')
     Tp = T.copy(); Tp[..., 2] -= GAUGE_Z if gauge else Z_BOT   # print orientation: flat face on the bed (Z 0)
     write_stl(f'{name}_print.stl', Tp, f'{name} R5, print orientation')
     if not gauge:
-        np.savez_compressed(f'hood_hf_{r}{tag}.npz', xs=xs, ys=ys, b=b, t=t)
+        np.savez_compressed(f'hood_hf_{r}{g.SFX}{tag}.npz', xs=xs, ys=ys, b=b, t=t, inner=info['inner_mask'])
     json.dump(rep, open(f'{name}_mesh.json', 'w'), indent=1)
+    print(json.dumps({k: rep[k] for k in ('triangles', 'unpaired_or_dup_edges', 'volume_mm3', 'door_lane', 'v1_lane')}))

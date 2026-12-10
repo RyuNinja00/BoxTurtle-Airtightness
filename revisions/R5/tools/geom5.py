@@ -1,14 +1,21 @@
 """Shared R5 geometry: grids, tray-underside ceiling map, below-tray obstacle stack, PTFE centreline.
 
 Coordinates are the R2 assembly frame used since R2/R4 (lane 1; tray underside Z 57).
-Caches (in R5 build dir): ceiling.npz, obst.npz.
+Caches (in R5 build dir): ceiling{SFX}.npz, obst{SFX}.npz.
+
+R5_LANE=k (V1 lane index, 1 = X -30..60 in the V1 STEP) selects the lane: the geometry is lane-local (shifted by
+-90*(k-1) in X) and adds that lane's own parts from lane_extras_*.pkl (extras5.py). Door view: the enclosure door is on
+the V1 -Y side after the turn, so standing at the door, lanes read left to right as V1 lane 4, 3, 2, 1; DOOR = 5 - LANE.
 """
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import r5paths  # noqa: E401,F401
-import json, pickle, numpy as np
+import os, json, pickle, numpy as np
 from slicer import section, raster, rotx
 from brepsec import Brep
 from paths import BUILD as R4BUILD, REPO
 
+LANE = int(os.environ.get('R5_LANE', '1'))
+DOOR = 5 - LANE                           # lane number seen from the enclosure door, left to right
+SFX = '' if LANE == 1 else f'_L{LANE}'      # cache / output suffix (V1 lane index)
 W = (-12.0, 62.0, 166.0, 241.0)          # X0, X1, Y0, Y1
 RC = 0.25                                 # ceiling map pixel
 ZC = np.arange(56.95, 75.0, 0.2)          # ceiling sampling
@@ -40,9 +47,14 @@ def boxmask(b, z, r):
 def under_parts():
     UF = pickle.load(open('under_faces.pkl', 'rb'))
     EX = pickle.load(open(str(R4BUILD / 'extra_faces.pkl'), 'rb'))
-    return [(n, FB(f)) for n, f in UF + EX]
+    extra = []
+    for src in ('v1', 'bte'):
+        if os.path.exists(f'lane_extras_{src}.pkl'):
+            extra += pickle.load(open(f'lane_extras_{src}.pkl', 'rb')).get(LANE, [])
+    return [(n, FB(f)) for n, f in UF + EX + extra]
 
 
+EXTRA_CEIL = []
 ABOVE = ['tray', 'frame_left', 'frame_right', 'motor_mount', 'gearbox_cover']
 
 
@@ -50,16 +62,19 @@ def ceiling():
     """Z of the first solid surface above Z 56.95 at each XY (tray underside, pocket ceilings,
     front rail, panel). Open through-holes reach the cap (75)."""
     try:
-        d = np.load('ceiling.npz'); return d['C']
+        d = np.load(f'ceiling{SFX}.npz'); return d['C']
     except Exception:
         pass
     xs, ys = grid(RC); C = np.full((len(ys), len(xs)), 75.0)
     hf = [b for n, b in under_parts() if n == 'Hex_Front v2'][0]
+    global EXTRA_CEIL
+    EXTRA_CEIL = [(n, b) for n, b in under_parts() if n.startswith('skirt_mount')]
     for z in ZC[::-1]:
         s = boxmask(IDX[4]['box'], z, RC) | raster(hf.section(z), *W, RC)[0]
         for n in ABOVE: s |= raster(section(P[n], z), *W, RC)[0]
+        for n, b in EXTRA_CEIL: s |= raster(b.section(z), *W, RC)[0]
         C[s] = z
-    np.savez_compressed('ceiling.npz', C=C); return C
+    np.savez_compressed(f'ceiling{SFX}.npz', C=C); return C
 
 
 def tube_centreline():
@@ -97,7 +112,7 @@ def obstacles():
     """Boolean stacks on (ZO, Y, X) at RO: 'fixed' (all parts below/around the hood, incl. panel and
     rail), 'arm' (trigger + lightbox carrier swept over ARMS), 'tube' (PTFE)."""
     try:
-        d = np.load('obst.npz'); return {k: d[k] for k in d.files}
+        d = np.load(f'obst{SFX}.npz'); return {k: d[k] for k in d.files}
     except Exception:
         pass
     xs, ys = grid(RO); ny, nx = len(ys), len(xs)
@@ -115,7 +130,7 @@ def obstacles():
         for Tt in arms: A[k] |= raster(section(Tt, z), *W, RO)[0]
         T[k] = tube_dist(X, Y, np.full(X.shape, z), c) <= TUBE_OD / 2
         if k % 20 == 0: print('obstacles layer', k, z, flush=True)
-    np.savez_compressed('obst.npz', fixed=F, arm=A, tube=T); return {'fixed': F, 'arm': A, 'tube': T}
+    np.savez_compressed(f'obst{SFX}.npz', fixed=F, arm=A, tube=T); return {'fixed': F, 'arm': A, 'tube': T}
 
 
 if __name__ == '__main__':

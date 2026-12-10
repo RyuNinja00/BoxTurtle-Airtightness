@@ -20,6 +20,12 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 - **Corrections (owner):** the arm returns by magnets (arm pocket Y 211.7–212.2, motor-mount pocket Y ≈ 205.4, both Z ≈ 90.2). The lightbox snaps in, and the Ø6 frame pockets don't hold magnets.
 - **Photos received (2026-12-08):** they confirm the CAD layout and the PTFE route, and show a lane harness bundle crossing each hood footprint at Y ≈ 185, LED leads leaving the collet block toward the front, existing tape on the inter-lane seams and foil on the mid-tray openings, and the AFC board on the lower rail under lane 4.
 - **Fusion 360 kit (2026-12-10):** `revisions/R5/tools/fusion_kit.py` + `tools/fusion/BuildR5Assembly.py`. It was built and checked in the owner's Fusion. The enclosure STEP holds the BoxTurtle turned 180° about Z, and the script turns the V1 unit and the R5 parts to match. There is no fan conflict; an earlier note said otherwise and was wrong.
+- **Per-lane hoods (2026-12-10):** lanes are named L1–L4 left to right from the enclosure door (= V1 STEP lanes 4–1).
+  - **L1:** steps round the AFC-Lite drivers of the V1 CAD and needs two extra putty dabs at the retainer.
+  - **L2/L3:** front walls lowered under the enclosure's `skirt_mount_center`.
+  - **L4:** standard.
+  - All four lanes trace sealed at 0° and 7°. The jackless variant is dropped.
+  - **Open:** confirm where the owner's AFC board really sits (the photo differs from the CAD).
 - **R2 hood:** superseded by R5. As modelled it encloses the lane's tray ECAS collet with no pass-through for the PTFE tube to the extruder (review §2.1). Wire routes for the LED and respooler motor are also unverified.
 - **R2 gaskets:** the contour gaskets were cut from the printed tray, not the LDO moulded tray. Compression comes from a rigid printed stack with ±0.3–0.5 mm likely error against a 0.25 mm design interference.
 - **R3:** rail coupons are still useful as fit gauges. Unused-lane caps are low value (about 1% of the estimated leak).

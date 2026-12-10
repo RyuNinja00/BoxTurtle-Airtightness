@@ -16,7 +16,7 @@ def rd(p):
 
 
 def render():
-    T = rd('BT-H20_lane_trigger_hood_ABS_print.stl')
+    T = rd(f'BT-H20_L{g.DOOR}_trigger_hood_ABS_print.stl')
     n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
     fig = plt.figure(figsize=(18, 8))
     for k, (el, az, title) in enumerate([(32, -55, 'from the rear-left, as printed (floor on the bed)'),
@@ -27,13 +27,13 @@ def render():
         ax.add_collection3d(Poly3DCollection(T, facecolors=plt.cm.Blues(0.35 + 0.6 * sh), edgecolor='none'))
         ax.set_xlim(-6, 49); ax.set_ylim(179, 238); ax.set_zlim(0, 34); ax.set_box_aspect((55, 59, 34)); ax.view_init(el, az)
         ax.set_xlabel('X'); ax.set_ylabel('Y (front ->)'); ax.set_zlabel('Z'); ax.set_title(title, fontsize=10)
-    plt.tight_layout(); plt.savefig('hood_render.png', dpi=80); plt.close()
+    plt.tight_layout(); plt.savefig(f'hood_render_L{g.DOOR}.png', dpi=80); plt.close()
 
 
 def plan():
-    C = np.load('ceiling.npz')['C']; info = json.load(open('check5.json'))['info']
-    d = np.load('hood_hf_0.5.npz'); t = d['t']
-    O = np.load('obst.npz'); xs, ys = g.grid(g.RO)
+    C = np.load(f'ceiling{g.SFX}.npz')['C']; info = json.load(open(f'check5{g.SFX}.json'))['info']
+    d = np.load(f'hood_hf_0.5{g.SFX}.npz'); t = d['t']
+    O = np.load(f'obst{g.SFX}.npz'); xs, ys = g.grid(g.RO)
     k0, k1 = np.searchsorted(g.ZO, 37), np.searchsorted(g.ZO, 56.9)
     fig, ax = plt.subplots(figsize=(13, 13))
     ax.imshow(np.clip(C, 56.9, 70.5), origin='lower', extent=g.W, cmap='Greys_r', alpha=.55)
@@ -59,13 +59,13 @@ def plan():
     ax.text(-11, 185.2, 'photos: lane harness bundle runs here (re-dress below the hood floor)', fontsize=8)
     ax.set_xlim(-12, 62); ax.set_ylim(170, 241); ax.set_xticks(range(-12, 63, 4)); ax.set_yticks(range(170, 242, 4)); ax.grid(alpha=.3)
     ax.set_xlabel('X (lane 1, R2 frame)'); ax.set_ylabel('Y (front ->)')
-    ax.set_title('BT-H20 on the lane-1 tray underside (view from above through the tray; grey = tray underside depth)')
+    ax.set_title(f'BT-H20 lane L{g.DOOR} (door view; V1 lane {g.LANE}) on the tray underside, lane-local V1 coordinates (view from above through the tray)')
     ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.07), ncol=3, fontsize=8, framealpha=.9)
-    plt.savefig('hood_plan.png', dpi=70); plt.close()
+    plt.savefig(f'hood_plan_L{g.DOOR}.png', dpi=70); plt.close()
 
 
 def side():
-    d = np.load('hood_hf_0.5.npz'); xs, ys, b, t = d['xs'], d['ys'], d['b'], d['t']
+    d = np.load(f'hood_hf_0.5{g.SFX}.npz'); xs, ys, b, t = d['xs'], d['ys'], d['b'], d['t']
     fig, axs = plt.subplots(1, 2, figsize=(20, 8))
     for ax, x0 in zip(axs, (15.0, 38.0)):
         i = np.searchsorted(xs, x0)
@@ -81,7 +81,7 @@ def side():
         ax.add_patch(Rectangle((237.5, 5.2), 3.5, 69.6, fc='0.7', ec='k'))
         ax.set_xlim(170, 252); ax.set_ylim(0, 95); ax.set_aspect('equal'); ax.grid(alpha=.3)
         ax.set_title(f'side section X = {x0} (blue = hood; red/magenta = trigger 0/7 deg; grey = rails, panel)'); ax.set_xlabel('Y'); ax.set_ylabel('Z')
-    plt.tight_layout(); plt.savefig('hood_side.png', dpi=70); plt.close()
+    plt.tight_layout(); plt.savefig(f'hood_side_L{g.DOOR}.png', dpi=70); plt.close()
 
 
 def grommets():
@@ -101,4 +101,5 @@ def grommets():
 
 
 if __name__ == '__main__':
-    render(); plan(); side(); grommets()
+    render(); plan(); side()
+    if g.LANE == 1: grommets()
