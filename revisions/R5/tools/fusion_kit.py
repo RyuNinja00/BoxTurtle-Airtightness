@@ -1,5 +1,5 @@
 """Build the R5 Fusion 360 kit: every R5 part placed in the V1 / BTE assembly frame for all four lanes,
-seal and putty markers, and a Fusion 360 script that assembles them with the two upstream STEP files.
+EPDM seal pieces, and a Fusion 360 script that assembles them with the two upstream STEP files.
 
 Output: $R5_BUILD/R5_Fusion_Kit/ (parts/*.stl, BuildR5Assembly/BuildR5Assembly.py + .manifest, README.txt).
 The STEP files are not generated here: copy BoxTurtle.step (upstream/BoxTurtle_V1_Cad.zip) and
@@ -65,9 +65,10 @@ def main():
         put('BT-H22_ptfe_grommet_B', gB, 'BT-H22 PTFE grommet B (TPU)')
         put('BT-H24_post_washer', w, 'BT-H24 post washer (TPU)')
         put('EPDM_3x3_rim_compressed', rim_strip(sfx), 'EPDM 3x3 rim strip, compressed (marker)')
-        put('MARK_foil_tape_front_seam', box(h.SEAM_TAPE[0], h.SEAM_TAPE[1], h.SEAM_TAPE[2], h.SEAM_TAPE[3], 56.5, 57.0), 'marker: foil tape, front seam')
+        for si, bb in enumerate(h.SEAM_STRIPS):
+            put(f'EPDM_3x1_seam_strip_{"LR"[si]}', box(*bb), f'EPDM 3x1 strip under the front seam ({"left" if si == 0 else "right"} of the window)')
         for n, bb in putty.items():
-            put('MARK_putty_' + n, box(*bb), 'marker: putty, ' + n.replace('_', ' '))
+            put('EPDM_' + n, box(*bb), 'EPDM ' + h.EPDM_KIND[n] + ': ' + n.replace('_', ' '))
         comps.append([f'R5 Lane L{door} ({DOOR_DESC[door]}) - V1 lane {v1}', files])
     h.write_stl(os.path.join(pdir, 'L4_BT-H20G_rim_gauge.stl'), gauge, 'BT-H20G rim gauge (lane L4 position)')
     comps.append(['R5 Rim gauge BT-H20G (fits lane L4; hidden)', [['BT-H20G rim gauge (PLA)', 'L4_BT-H20G_rim_gauge.stl']]])

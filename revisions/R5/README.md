@@ -2,7 +2,7 @@
 
 **Status (2026-12-09): CAD and analysis only. Nothing printed, fitted or tested.** The rim is cut to the upstream V1 tray CAD, not to a scan of the LDO moulded tray. Print the rim gauge (BT-H20G) first and check it against the real tray before printing a hood.
 
-**Update (2026-12-09, same day):** reworked for the owner's EPDM stock (3 mm wide strips, 1 mm and 3 mm thick) and printable TPU seals. The 3×3 strip goes on the rim tops (now 1.8 mm under the tray, 40 % compression), the 3×1 strip on the tower step faces, and optionally the front face. Split TPU grommets replace the port putty, and a TPU washer goes under the post screw. The rear-wall notch is gone. Putty is left only where no printed part can reach: the rib notch and the two seam ends.
+**Update (2026-12-09, same day):** reworked for the owner's EPDM stock (3 mm wide strips, 1 mm and 3 mm thick) and printable TPU seals. The 3×3 strip goes on the rim tops (now 1.8 mm under the tray, 40 % compression), the 3×1 strip on the tower step faces, and optionally the front face. Split TPU grommets replace the port putty, and a TPU washer goes under the post screw. The rear-wall notch is gone. The rib notch and the two seam ends, which no printed part can reach, were putty at first; since 2026-12-10 they are EPDM pieces too.
 
 R5 picks up the earlier idea of enclosing the bottom of the trigger area, corrected for the problems that put the R2 hood on hold (review §2.1): the PTFE tube and the switch/LED leads now pass through sealed ports, the gasket is compliant, a screw loads the hood toward the tray, and the front is closed against the panel.
 
@@ -105,19 +105,22 @@ The step-face strips are needed. With the 3×3 strip only on the flat tops, the 
   - 2 × M3 heat-set insert (M3 × 5.7) + 2 × M3x30.
 - **EPDM:** about 0.21 m of 3×3 and 0.1–0.2 m of 3×1.
 - **TPU:** 2 × BT-H21 halves (one size), BT-H22 A + B, BT-H24.
-- **Foil tape:** a 52 × 20 mm strip under the tray front edge, across the hood span. It covers the CAD seam at Y 230.1–230.4.
-- **Putty (non-hardening), about 0.11 cm³, only where nothing printed can reach:**
+- **EPDM tray seals (2026-12-10):** these replace all putty and tape below the tray, so every seal under the tray is your EPDM:
 
-| Location | Volume | Why not TPU |
+| Seal | EPDM | Where |
 |---|---|---|
-| Rib notch at the rear-right (X 40–44.5, Y 180.5–183.5) | 0.06 cm³ | It's in the rib web above a 1.5 mm foot, reachable only sideways through the inner pocket, and it may not exist on the LDO tray. |
-| Seam ends where the seam opens into the trigger window (X −3…−1 and 31…33.5, Y 229.6–230.9) | 0.025 cm³ each | It's a 0.3 mm CAD seam that needs confirming on the real tray first. |
+| Seam strips | 3×1, two pieces of about 2 mm and 15 mm | Stuck under the tray front edge (Y 229–232) either side of the trigger window (X −4.2…−2 and 32…47.4), covering the CAD seam at Y 230.1–230.4. The side-wall rim strip lands on them. None goes across the window, where the arm swings (it would have touched the arm). |
+| Seam-end patches | 3×1, about 13 mm long, ×2 | Stuck upright on the trigger window's left and right side faces (X ≈ −2 and 32, Y 229–232), over the ends of that seam. At least 7.3 mm from the swinging arm. |
+| Rib-notch plug | 3×3, about 5 mm long | Pushed sideways from the inner pocket into the notch through the rear rib web (X 40–44.5, Y 180.5–183.5). |
+| Retainer plugs (L1 only) | 3×3, about 3 mm and 4 mm long | Packed into the tray pocket over each edge of the retainer flange where the L1 rear wall passes under it (X 28.6–31 and 41.5–45.2, Y 190–193). Do this while the retainer screw is out. |
+
+Non-hardening putty is now only a fallback if a seam or notch on your LDO tray turns out to be a different shape.
 
 ### Install (power off, spool out, filament unloaded)
 1. Mark the retainer's position on the tray, because its slot sets the switch. Note how the lane harness and the LED lead run.
 2. Release the lane's PTFE at the **extruder inlet** collet (press the collar, pull). Unplug the switch and LED connectors.
 3. Re-dress the lane harness out of the hood footprint: below the future floor or behind the rear wall. Dress the switch and LED leads so they hang straight down to the lead port.
-4. Apply the foil strip under the tray front edge. Put putty in the rib notch at the rear-right and at the two seam ends; both are reachable from below through the open trigger window and the inner pocket.
+4. Fit the EPDM tray seals (table above): the two 3×1 seam strips under the tray front edge, the two upright 3×1 patches on the window side faces, and the 3×3 plug in the rib notch. All are reachable from below, through the open trigger window and the inner pocket. On L1, pack the two retainer plugs in step 6 while the retainer screw is out.
 5. Fit the EPDM: the 3×1 pieces on the step faces first, then the 3×3 strip along the tops, butting each tower-top piece against the step pieces. Optionally add 3×1 on the front face. Press the inserts into the jack bosses.
 6. Thread the PTFE end down through the PTFE port and the connectors through the lead port. Remove the retainer's M3x8 and washer, holding the retainer on its mark. Raise the hood straight up so the towers enter the pockets, then fit the M3x20 + TPU washer through the post and snug it.
 7. Set the jacks. Close the BT-H22 halves round the PTFE and push them up into the port until the lip clicks over the floor. Lay the five leads in one BT-H21 half, add the other half and push them in the same way. Reconnect the PTFE at the extruder inlet and plug in the connectors.
@@ -126,10 +129,10 @@ The step-face strips are needed. With the 3×3 strip only on the flat tops, the 
    - Load and unload filament.
    - Flashlight test, then the humidity A/B against the HANDOFF baseline.
 
-**To remove:** reverse the steps. The grommets pop out downward. Nothing is glued to the printer except the foil strip and the three putty dabs.
+**To remove:** reverse the steps. The grommets pop out downward. Nothing is stuck to the printer except the small EPDM seam strips and patches, which peel off.
 
 ## Fusion 360 kit (2026-12-10)
-`tools/fusion_kit.py` writes `R5_Fusion_Kit/`: every R5 part for all four lanes placed in the assembly frame, plus seal and putty markers and a Fusion 360 script (`tools/fusion/BuildR5Assembly.py`). The script imports both upstream STEP files and the parts as named, coloured components; File > Save then gives an .f3d. The kit README lists every component and a manual fallback. The STEP files are too large for this repo, so add them to `BuildR5Assembly/cad/`: `BoxTurtle.step` from `upstream/BoxTurtle_V1_Cad.zip`, and `BTE V1.0.step` from `CAD.zip` in ArmoredTurtle/BoxTurtle-Enclosure (GPL-3.0, commit b01329d). The script has not been run in Fusion.
+`tools/fusion_kit.py` writes `R5_Fusion_Kit/`: every R5 part for all four lanes placed in the assembly frame, plus the EPDM seal pieces and a Fusion 360 script (`tools/fusion/BuildR5Assembly.py`). The script imports both upstream STEP files and the parts as named, coloured components; File > Save then gives an .f3d. The kit README lists every component and a manual fallback. The STEP files are too large for this repo, so add them to `BuildR5Assembly/cad/`: `BoxTurtle.step` from `upstream/BoxTurtle_V1_Cad.zip`, and `BTE V1.0.step` from `CAD.zip` in ArmoredTurtle/BoxTurtle-Enclosure (GPL-3.0, commit b01329d). The script has not been run in Fusion.
 
 - **Two STEP files:** the V1 STEP has the base unit (chassis, lanes, electronics, front skirt) but **no enclosure**. The official enclosure is its own STEP, `BTE V1.0.step`.
 - **Frames:** the BTE file holds the BoxTurtle **turned 180° about Z** about X 150, Y 120: its lane fronts face −Y, the door side. The 2020 frame and tray outlines are symmetric, which hid this at first. With the V1 unit and the R5 parts turned the same way, the V1 triggers sit exactly on the BTE file's own triggers (checked in Fusion, 2026-12-10).
@@ -153,21 +156,21 @@ The step-face strips are needed. With the 3×3 strip only on the flat tops, the 
 | Sealing set | Result |
 |---|---|
 | Hood + EPDM (3×3 tops, 3×1 steps and front) + grommets + screws | **open**: along the 0.3 mm front seam (Y 230.1) |
-| + rib-notch putty | open, same path |
-| + foil strip on the seam | open: through the seam end into the window |
-| **+ seam-end putty (full kit)** | **sealed** |
+| + rib-notch EPDM plug | open, same path |
+| + EPDM seam strips | open: through the seam end into the window |
+| **+ EPDM seam-end patches (full kit)** | **sealed, all four lanes** |
 | Full kit without the front-face 3×1 | sealed |
 | Full kit without the step-face 3×1 | open: up the rear-right corner tower (Y 183.6) |
 
-The 3×3 strip is modelled as filling the column above each wall top up to 3 mm, clipped by the tray. The 3×1 strips fill 1 mm sideways from each step face and from the top strip. The grommets (with the wires and tube in their channels) and the screws are modelled as filling their holes, and the putty as filling the listed boxes.
+The 3×3 strip is modelled as filling the column above each wall top up to 3 mm, clipped by the tray. The 3×1 strips fill 1 mm sideways from each step face and from the top strip. The grommets (with the wires and tube in their channels) and the screws are modelled as filling their holes, and the EPDM plugs and patches as filling their boxes.
 
-Figures: `figures/hood_plan_L1…L4.png` (rim height map on each lane's tray underside, ports, post, jacks, putty and tape), `figures/hood_side_L1.png` / `_L2.png` (sections at X 15 and 38), `figures/hood_render_L1.png` / `_L4.png`, `figures/grommets_render.png`.
+Figures: `figures/hood_plan_L1…L4.png` (rim height map on each lane's tray underside, ports, post, jacks, EPDM seam strips and plugs), `figures/hood_side_L1.png` / `_L2.png` (sections at X 15 and 38), `figures/hood_render_L1.png` / `_L4.png`, `figures/grommets_render.png`.
 
 ## Limitations
 - **Tray model:** the rim is cut to the **upstream V1 tray STL**, which the R4 alignment matched to the V1 STEP; the LDO moulded tray has not been digitised. The rib pattern in the photos looks like the CAD's around the trigger, but the tower positions, the rib notch and the front seam must be confirmed with the gauge.
 - **TPU fits:** the 0.1 mm interference and the 0.6 mm lip are design values. TPU prints vary, so print one pair first and check that it snaps in and grips the leads; adjust `PLUG_GROW`, `LIP` and `WIRE_SIZES` in `grommets5.py` if needed.
 - **PTFE and wires:** the PTFE route is the CAD route, and the real tube bends differ slightly by lane (the BT-H22 bore is fixed at the CAD crossing; the PTFE flexes enough for a couple of mm). Wires other than the CAD's are not modelled; the harness is taken from the photos.
-- **"Sealed" is a CAD statement:** it means no air path at 0.25 mm voxel resolution, given that the foam and putty perform as modelled. Real leakage depends on foam compression, putty work and print accuracy. Measure it (HANDOFF steps 2–5).
+- **"Sealed" is a CAD statement:** it means no air path at 0.25 mm voxel resolution, given that the EPDM pieces perform as modelled. Real leakage depends on foam compression, putty work and print accuracy. Measure it (HANDOFF steps 2–5).
 - **Per-lane checks:** each lane is checked with its own parts: the AFC board and drivers on L1, and the enclosure skirt mount on L2 and L3. The drivers and mounts are as modelled in the V1 and BTE STEPs; your AFC board may sit differently (photo).
 - **No STEP export:** there is no CAD kernel in this environment. The STLs are exact for the heightfield model (0.5 mm pixels in XY, exact heights).
 

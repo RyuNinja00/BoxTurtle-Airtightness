@@ -30,8 +30,9 @@ COMPONENTS AND BODIES (mm)
      BT-H22 PTFE grommet A / B (TPU)               orange, in the PTFE port
      BT-H24 post washer (TPU)                      orange, under the M3x20 head in the post
      EPDM 3x3 rim strip, compressed (marker)       black, shows where the 3x3 strip sits (3x1 step strips not drawn)
-     marker: putty ...                             red boxes = where the putty dabs go (L1 has two more, at the retainer)
-     marker: foil tape front seam                  grey = foil strip under the tray front edge
+     EPDM 3x1 strip under the front seam (L/R)    black: 3x1 EPDM under the tray front edge, either side of the window
+     EPDM ... plug / patch                         black: 3x3 plug in the rib notch, 3x1 upright patches on the seam ends,
+                                                   and on L1 two 3x3 plugs over the retainer flange edges
   R5 Rim gauge BT-H20G (fits lane L4; hidden)     turn on to compare with the hood
 
 MANUAL ALTERNATIVE (if the script won't run)
