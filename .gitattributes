@@ -2,3 +2,4 @@
 *.step -text
 *.zip binary
 *.png binary
+*.f3d binary
