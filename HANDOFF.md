@@ -16,6 +16,7 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 - **Leak trace (CAD):** sealed at 0° and 7° on all four lanes with the full kit: 3×3 rim, 3×1 step faces (required), grommets and screws. L2/L3 also need a 3×1 piece at the centre skirt mount-to-rail corner.
 - **L1 blocker:** the V1 CAD puts the AFC-Lite board under L1's right half, inside the hood. Confirm where the board really is before fitting L1.
 - **Not checked:** the LDO lattice-boss positions. The printed tray's boss holes, used as stand-ins, sit under the rear and side rims; the gauge will show it.
+- **Fusion (2026-12-11):** the LDO-cut parts replace the old R5 meshes in the owner's "Box Turtle AirTight" design, in the R5 Lane L1–L4 components and the rim gauge (hidden). They're placed with the same 180° turn. Imported but **not saved**; the owner saves when ready. The owner is printing the L4 gauge.
 - The printed-tray cut is in `revisions/R5/archive_printed_tray_cut/`. `print/` still holds that old kit; rebuilding it (STLs and pictures) is a separate job.
 
 ## Current state
