@@ -8,7 +8,8 @@ vertical channels (switch 2 + LED 3), bored 0.1 mm under the wire OD; variants f
 BT-H22 PTFE grommet: two mirror halves split through the tube axis, with the 4 mm PTFE bore
 (3.9 mm, 0.1 mm grip) inclined like the CAD tube where it crosses the floor.
 
-BT-H24 TPU washer under the M3x20 head in the retainer post counterbore (6.0 / 3.2 x 1.2 mm).
+BT-H24 TPU washer under the M3x20 head in the retainer post counterbore (6.0 / 3.2 x 1.2 mm). Unused since the LDO
+re-cut (2026-12-11), which has no retainer post.
 
 Every half is a single-interval heightfield normal to its split face (so it prints split-face-down
 with no supports) and is meshed with hood5.mesh. Outputs go to the R5 build dir.

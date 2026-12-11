@@ -24,15 +24,12 @@ COMPONENTS AND BODIES (mm)
   BoxTurtle Enclosure BTE V1.0                     official enclosure (carries its own simplified BoxTurtle copy:
                                                    hide its "Lanes"/"Extrusions" if they double up)
   R5 Lane L1..L4                                   per lane, L1 = left end standing at the door (AFC side):
-     BT-H20 hood L<n> (ABS)                        each lane has its own hood: L1 steps round the AFC drivers,
-                                                   L2/L3 are notched under the enclosure skirt mount, L4 is standard
+     BT-H20 hood L<n> (ABS)                        LDO cut (2026-12-11): L1 and L4 are standard (L1 clashes with the AFC
+                                                   board where the V1 CAD puts it), L2/L3 lower the tongue under the skirt mount
      BT-H21 lead grommet half +Y / -Y (TPU)        orange, in the lead port (1.4 mm channels shown)
      BT-H22 PTFE grommet A / B (TPU)               orange, in the PTFE port
-     BT-H24 post washer (TPU)                      orange, under the M3x20 head in the post
      EPDM 3x3 rim strip, compressed (marker)       black, shows where the 3x3 strip sits (3x1 step strips not drawn)
-     EPDM 3x1 strip under the front seam (L/R)    black: 3x1 EPDM under the tray front edge, either side of the window
-     EPDM ... plug / patch                         black: 3x3 plug in the rib notch, 3x1 upright patches on the seam ends,
-                                                   and on L1 two 3x3 plugs over the retainer flange edges
+     EPDM mount rail corner (L2 left, L3 right)    black: 3x1 piece pressed into the skirt mount-to-rail corner
   R5 Rim gauge BT-H20G (fits lane L4; hidden)     turn on to compare with the hood
 
 MANUAL ALTERNATIVE (if the script won't run)

@@ -93,7 +93,7 @@ def run(context):
             p = o.fullPathName
             if p.startswith('BoxTurtle V1') and 'Corner_Printed' in p and o.name.split(':')[0].split(' (')[0] in ('Foot', 'Hardware', 'LED_Corner_Cover'):
                 o.isLightBulbOn = False
-        msg = 'R5 assembly built.\n\nComponents: BoxTurtle V1, Enclosure, R5 Lane L1-L4 (hood, grommets, washer, EPDM rim strip, EPDM seam strips, plugs and patches), rim gauge (hidden).'
+        msg = 'R5 assembly built.\n\nComponents: BoxTurtle V1, Enclosure, R5 Lane L1-L4 (hood, grommets, EPDM rim strip, mount-corner EPDM pieces on L2/L3), rim gauge (hidden).'
         if missing: msg += '\n\nMissing STEP files in cad/: ' + ', '.join(missing)
         msg += '\n\nSave the design now (File > Save).'
         ui.messageBox(msg)

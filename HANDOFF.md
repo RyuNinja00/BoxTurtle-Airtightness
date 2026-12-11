@@ -1,15 +1,22 @@
-# Engineering handoff — 2026-12-09 (R5)
+# Engineering handoff — 2026-12-11 (R5, LDO re-cut)
 
 Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6, its comparison with the original ChatGPT conversation. Earlier handoffs are kept in [docs/history/](docs/history/): the [R3 repo handoff](docs/history/HANDOFF_R3_2026-12-06.md) and the [consolidated R3 handoff](docs/history/Engineering_Handoff_R3_consolidated_2026-12-06.md). Their requirements, test data and safety constraints still apply. Their ordering of next steps is replaced below.
 
-## Read this first: R5 hoods don't match the LDO tray (2026-12-10)
-**Don't print the R5 rim gauge or hoods until the rim is re-cut.** R5 was cut to the printed-tray STL (`tray_plain_x4.stl`). The owner confirmed the tab/front wall by eye, and supplied an LDO product photo of the underside:
-- **No U-channel or front lip, and no 0.3 mm seam (owner confirmed).** In the STL they are separate hollow breakaway print supports (local Y 225.4-229.4 front and 0.6-4.6 rear, Z 0-20.46). The wall at Y 230 runs straight up to the rail tab. Wherever R5 uses the U-channel, the space is open (Y 230 to the panel), so the hood's front corners are open. The seam strips and seam-end patches aren't needed.
-- **Front legs (photo):** either side of the trigger window the moulded tray has deep, open, rib-free pockets, from about Y 198 (estimated from the photo) to the front wall. The printed tray has shallow lattice there.
-- **Extra screw bosses (photo):** several ring bosses stand in the lattice, including near the hood's rear half. Check the towers against them.
-- **Desiccant opening (photo):** the moulded tray has the large mid-floor opening and a deep rear trough. Both are outside the hood.
-- **Leak result:** "sealed on all four lanes" is not valid for the LDO tray. Statements below about the U-channel, lip, seam or tower fit are superseded.
-- **Next:** measure the front third of the LDO underside (leg pocket length, depth and wall thickness, boss positions and diameters), delete the support bodies from the tray model, model the LDO legs, re-cut the rim and rerun the leak and fit checks. The rim may be able to seal on the flat bottom edges of the leg walls instead of rising into pockets.
+## Read this first: R5 re-cut for the LDO tray (2026-12-11)
+**CAD only. The hoods are re-cut to the LDO moulded tray, modelled from the owner's measurements (not a scan).** See [revisions/R5 › LDO re-cut](revisions/R5/README.md#ldo-re-cut-2026-12-11-current).
+- **Tray model** (`geom5.LDO`):
+  - Flat underside at Z 57, no lip or seam, 2.5 mm end wall up to the rail tab.
+  - 33.73 mm slot for the blue block. Its joints, the LED lead notch and the block-to-rail gap are treated as open.
+  - 22 mm open-bottom leg pockets (29.5 mm back, 30 mm deep, closed to the chamber), assumed centred in the legs.
+  - Inserts at X −11 / 41, Y 183 (47 mm from the front face, 52 c-c). The switch bracket and its bolt are as in the V1 CAD.
+- **Hood:** spans both pockets with the side walls on the outer pocket-wall bottoms, rear wall at Y 174. The rim is flat at 1.8 mm under the underside, with no towers.
+  - A front tongue spans only the slot and rises to the rail.
+  - Two M3x20 go up into the tray inserts (the boss tops are the hard stop). The retainer post, BT-H24, the rail jacks, the seam strips, the patches and the rib-notch plug are gone.
+  - The bracket and its bolt are inside and untouched, 1.1 mm clear.
+- **Leak trace (CAD):** sealed at 0° and 7° on all four lanes with the full kit: 3×3 rim, 3×1 step faces (required), grommets and screws. L2/L3 also need a 3×1 piece at the centre skirt mount-to-rail corner.
+- **L1 blocker:** the V1 CAD puts the AFC-Lite board under L1's right half, inside the hood. Confirm where the board really is before fitting L1.
+- **Not checked:** the LDO lattice-boss positions. The printed tray's boss holes, used as stand-ins, sit under the rear and side rims; the gauge will show it.
+- The printed-tray cut is in `revisions/R5/archive_printed_tray_cut/`. `print/` still holds that old kit; rebuilding it (STLs and pictures) is a separate job.
 
 ## Current state
 - **Prototypes:** nothing has been printed, fitted or physically tested.
@@ -24,7 +31,7 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
   - **Mounting:** a post through which an M3x20 replaces the retainer's M3x8, plus two jack screws onto the lower rail.
   - **CAD leak trace:** sealed at 0° and 7° on all four lanes with the full kit: EPDM rim, step and seam strips, EPDM plugs and patches, and the grommets. Since 2026-12-10 there is no putty or tape under the tray. Without the seam aids it is open: the CAD tray has a 0.3 mm seam at the front edge and a notch in the rear rib.
   - **Correction:** `Wire_Section_One` in the V1 STEP is the switch lead itself, not a retainer channel. The rear-wall notch built around it was removed.
-  - **Caveat:** cut to the upstream tray STL, so print the BT-H20G rim gauge first.
+  - **Caveat:** cut to the upstream tray STL, so print the BT-H20G rim gauge first. **Superseded by the 2026-12-11 LDO re-cut (above); the rim, mounting and sealing-aid notes in this R5 entry and the per-lane list below describe the archived printed-tray cut.**
   - It supersedes the R2 hood and makes BT-S10 unnecessary. BT-S10 stays as the no-disassembly fallback.
 - **Corrections (owner):** the arm returns by magnets (arm pocket Y 211.7–212.2, motor-mount pocket Y ≈ 205.4, both Z ≈ 90.2). The lightbox snaps in, and the Ø6 frame pockets don't hold magnets.
 - **Photos received (2026-12-08):** they confirm the CAD layout and the PTFE route, and show a lane harness bundle crossing each hood footprint at Y ≈ 185, LED leads leaving the collet block toward the front, existing tape on the inter-lane seams and foil on the mid-tray openings, and the AFC board on the lower rail under lane 4.
@@ -57,13 +64,13 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 3. **Desiccant side (Phase 1).** Regenerate the sieves and confirm by mass loss. Spread them in thin, open containers; consider the upstream LDO-tray desiccant cases (commit `de5b079`). Re-measure the steady state. Stop here if the target is met.
 4. **Leak localisation (Phase 2).** First a flashlight test (powered off, dark room, light in the bay, look into each tray and around the door). Then slight positive pressure through one dryer port (powered off) plus a smoke or incense test at all seams, door corners, extrusion ends and tray notches from the bay side. Then seal one suspect at a time with removable tape or putty and measure Δk or Δg/day.
 5. **R5 gauge and fit (can run in parallel with 1–4).**
-   - **Gauge:** print BT-H20G (PLA, about 40 min) and offer it up under lane 1. Every tower must enter its pocket, and the band must sit about 1.8 mm below the tray all round.
+   - **Gauge:** print the LDO-cut BT-H20G (PLA, 10.7 cm³) and screw it into the two inserts under L4 (2 × M3x20). It must pull up flat with about 1.8 mm under the tray all round, its strip on flat underside with no boss holes under it, side walls on the pocket-wall bottoms, tongue walls beside the slot, and no contact with the switch bracket.
    - **TPU:** print one BT-H21 pair (in the size matching the measured lead OD) and one BT-H22 pair, and check they snap into a test port and grip.
-   - **Tray checks:** look for the rib notch at the rear-right and for the front-edge seam (Y ≈ 230; flashlight from the chamber side). Report any mismatch with a photo or a putty impression so the rim can be re-cut.
-   - **Hood:** then print one BT-H20 and fit it powered off per the R5 install steps (unplug the PTFE at the extruder inlet and the lead connectors, re-dress the harness, and swap the retainer screw).
+   - **Tray checks:** measure the pocket position across the leg (outer wall bottoms assumed 3.07 mm), confirm the 47 mm insert datum (front face assumed), and note any bosses in the strip Y 172–178 and along the side walls. Report mismatches with a photo or a putty impression so the rim can be re-cut.
+   - **Hood:** then print one BT-H20 and fit it powered off: unplug the PTFE at the extruder inlet and the lead connectors, remove the black wire anchors and re-route the harness below the floor, then fit the hood with 2 × M3x20 into the tray inserts. Leave the switch bracket and its bolt alone.
    - **After fitting:** cycle the trigger by hand, check the switch and the LED, load and unload filament, then flashlight test and humidity A/B against the step 2 baseline.
    - If the hood can't be used, fall back to the R4 BT-S10 blade + wire-slot putty.
-6. **Physical facts still missing.** Measure the real front gap (tray front U-channel to the panel; the CAD has 3.5 mm) and the space under the hood floor for the re-dressed harness. Lane 4: check where the AFC board sits relative to the hood.
+6. **Physical facts still missing.** The space under the hood floor for the re-routed harness. **L1: where the AFC board sits** (in the V1 CAD it is inside the L1 hood). The LDO lattice-boss positions near the rim.
 7. **Design only for proven paths (Phase 3).**
    - **Hood:** R5 BT-H20 meets the earlier requirements (pass-throughs, compliant gasket, a mount that loads the seal toward the tray, front and rear clearances). Re-cut the rim if the gauge shows the LDO tray differs.
    - **Slots and ends:** commercial 2020 slot covers and end caps where those paths leak.
@@ -71,7 +78,7 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 8. **One-lane qualification.** After the powered-off fit gate passes, one supervised lane (switch, feed, unload, respool, cooling) before four-lane use.
 
 ## Starting files
-- **R5 pipeline:** `revisions/R5/tools/run_r5.sh` (needs the R4 caches; about 5 min).
+- **R5 pipeline:** `revisions/R5/tools/run_r5.sh` (needs the R4 caches and a BTE STEP cache; about 20 min), then `validate5.py`. `TRAY_MODEL=ldo` (default) uses the LDO model in `geom5.py`.
   - `hood5.py` holds all hood parameters.
   - `check5.py` runs the fit and leak checks.
   - `figs5.py` makes the figures.
@@ -82,4 +89,4 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 - **Regenerating CAD:** generators need CadQuery/OCP and trimesh. They were not installable in the review session, so re-run them in a copy of the revision folder where packages are available.
 
 ## Open questions for the owner
-Answered: tests ran powered with fans intermittent; sensors, scale and pump/incense are available (review §6). PTFE and wire routes under the trays: answered by the 2026-12-08 photos (R5 README). Still open: panel material and inside dimensions (volume), the real front gap, and whether the LDO tray matches the CAD under the hood rim (the BT-H20G gauge answers this).
+Answered: tests ran powered with fans intermittent; sensors, scale and pump/incense are available (review §6). PTFE and wire routes under the trays: answered by the 2026-12-08 photos (R5 README). Still open: panel material and inside dimensions (volume), the AFC board position under L1, the pocket position across the leg and the insert datum, and whether the LDO underside is flat and boss-free under the rim (the BT-H20G gauge answers this).

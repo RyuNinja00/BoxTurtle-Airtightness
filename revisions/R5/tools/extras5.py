@@ -35,7 +35,7 @@ for pd, n in names.items():
         for k in range(1, 5):
             dx = 90.0 * (k - 1)
             # hood zone of lane k (with margin)
-            if hi[0] > dx - 12 and lo[0] < dx + 62 and hi[1] > 166 and lo[1] < 241 and lo[2] < 72 and hi[2] > 20:
+            if hi[0] > dx - 36 and lo[0] < dx + 66 and hi[1] > 166 and lo[1] < 241 and lo[2] < 72 and hi[2] > 20:
                 sh = [[[np.asarray(P) - [dx, 0, 0] for P in L] for L in loops] for loops in b.faces]
                 res[k].append((n, sh))
 for k, v in res.items():

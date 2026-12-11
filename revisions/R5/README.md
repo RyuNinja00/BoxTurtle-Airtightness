@@ -1,10 +1,85 @@
 # R5 — Lane trigger hood (BT-H20): closing the trigger area from below
 
-**Status (2026-12-09): CAD and analysis only. Nothing printed, fitted or tested.** The rim is cut to the upstream V1 tray CAD, not to a scan of the LDO moulded tray. Print the rim gauge (BT-H20G) first and check it against the real tray before printing a hood.
+**Status (2026-12-11): re-cut for the LDO moulded tray, see the next section. CAD and analysis only. Nothing printed, fitted or tested.** *(Original 2026-12-09 status:)* The rim is cut to the upstream V1 tray CAD, not to a scan of the LDO moulded tray. Print the rim gauge (BT-H20G) first and check it against the real tray before printing a hood.
 
 **Update (2026-12-09, same day):** reworked for the owner's EPDM stock (3 mm wide strips, 1 mm and 3 mm thick) and printable TPU seals. The 3×3 strip goes on the rim tops (now 1.8 mm under the tray, 40 % compression), the 3×1 strip on the tower step faces, and optionally the front face. Split TPU grommets replace the port putty, and a TPU washer goes under the post screw. The rear-wall notch is gone. The rib notch and the two seam ends, which no printed part can reach, were putty at first; since 2026-12-10 they are EPDM pieces too.
 
 R5 picks up the earlier idea of enclosing the bottom of the trigger area, corrected for the problems that put the R2 hood on hold (review §2.1): the PTFE tube and the switch/LED leads now pass through sealed ports, the gasket is compliant, a screw loads the hood toward the tray, and the front is closed against the panel.
+
+## LDO re-cut (2026-12-11): current
+
+**CAD only. Nothing printed, fitted or physically tested.** The hood is re-cut to a model of the LDO moulded tray built from the owner's measurements. The approach is unchanged: an open-top box under the tray that encloses the full arm swing (the R4 channel map), with ports for the PTFE and the leads and a tall front wall up to the rail. Only the parts that touch the tray changed. The printed-tray cut (2026-12-09/10) is in [`archive_printed_tray_cut/`](archive_printed_tray_cut/); don't print it.
+
+### The LDO tray model (`geom5.LDO`, `TRAY_MODEL=ldo`)
+Lane-local R2 coordinates (V1 lane 1, lane centre X 15, front face Y 230, underside Z 57). Every lane and its neighbours use the same model at the 90 mm pitch.
+
+| Feature | Source | Model |
+|---|---|---|
+| Front | Owner: no lip, no seam | Nothing of the tray below the rail in front of Y 230. The end wall (Y 227.5–230, 2.5 mm) runs up to the rail tab |
+| Slot for the blue switch/PTFE block | Owner: 33.73 mm | X −1.87…31.87, back to Y 189 (printed-tray rear edge). Left **open** through the tray: the block-to-slot joints, the LED lead notch and the block-to-rail gap all count as leaks the hood must enclose |
+| Leg pockets | Owner: 22 mm wide, 29.5 mm back from the end wall, 30 mm deep, curved ceiling, closed to the chamber (light test) | Y 198–227.5, open from below. The ceiling follows the printed leg's top surface less a 2.6 mm skin, capped at Z 87. **Assumed centred in the 28.1 mm legs**, which leaves 3.07 mm wall bottoms each side |
+| Underside | Owner: the rim seals on flat underside | Flat at Z 57. The printed tray's floor slab is extended down; its through-holes at Y 183 (X 2.7, 15, 27.3) are kept open |
+| Heat-set inserts | Owner, measured: 47 mm from the end wall, 52 mm c-c; assumed symmetric | X −11 and 41, Y 183. The 47 mm is taken from the front face, the same datum as the bracket bolt's 33 mm |
+| Switch bracket and bolt | Owner photo (~33 mm back); CAD retainer | The V1 CAD retainer and its M3x8 + washer, bolt at (38.0, 197.0), 33 mm from the front face. Untouched |
+
+### What changed on the hood (BT-H20, all lanes)
+- **Outline:** 89.3 × 63 × 31.2 mm, 22.8 cm³ (about 24 g ABS).
+  - **Spans both pockets.** The bracket hangs under the right pocket, so no wall can cross that open pocket mouth. The pockets become part of the hood volume, which is fine because they're closed to the chamber.
+  - **Side walls** (2.4 mm) are centred on the outer pocket-wall bottoms, X −29.67…−27.27 and 57.27…59.67. That leaves 0.65 mm to the next lane's hood.
+  - **Rear wall** at Y 174.0–176.4, behind the inserts and the tray through-holes.
+  - **Front:** along the 2.5 mm end-wall bottom either side of the slot.
+- **Rim:** every wall top under the tray is flat at Z 55.2 (1.8 mm below the underside, so the 3×3 EPDM is at 40 %). There are no towers. All 7880 rim pixels land on solid flat underside, and the nearest opening is 0.62 mm from the strip.
+- **Front tongue:** the tall front wall now spans only the slot (X −4.27…34.27). Its side walls sit on the end-wall bottom beside the slot and rise to the rail in front of it. The front wall is 0.5 mm off the panel.
+  - Outside the slot the front gap doesn't reach the chamber (solid end wall, closed pockets), so it doesn't need closing.
+  - This also keeps the end lanes clear of the enclosure's side skirt mounts, which fill the front corners below the rail.
+  - The arm reaches Y 230.9 at 7° (233.75 at 10°), so the tongue has to reach under the rail.
+- **Mounting:** two Ø9 bosses with M3x20 SHCS from below into the tray's own inserts. The head sits in a counterbore (Z 37–42), the shank runs 15 mm through the boss, and 5 mm goes into the insert. The boss tops bear on the tray: a hard stop that sets the gasket gap.
+  - The R5 retainer post, the BT-H24 washer and the front rail jacks are gone.
+- **Removed sealing aids:** the seam strips, the seam-end patches and the rib-notch plug (the LDO tray has no seam, lip or rib notch), and L1's retainer plugs.
+- **Unchanged:** the floor (Z 37–39), the PTFE port and BT-H22, the lead port at (30.5, 188.2) and BT-H21, and the 3×1 EPDM on the step faces and the front face.
+- **Harness:** the owner removes the black wire anchors and re-routes the harness below the floor. No zip-tie slots.
+
+### Per lane
+| Lane | V1 lane | Hood | Extra |
+|---|---|---|---|
+| L1 | 4 | Same as L4 | **Clashes with the AFC-Lite board where the V1 CAD puts it** (board, PCB, TMC2209s and header at X 28.6–56.9, Y 174–197.6, Z 37–55). In that position the bracket can't be enclosed without touching it. Don't fit L1 until the board's real position is confirmed (the owner's photo shows it elsewhere) |
+| L2 | 3 | Tongue top lowered 2 mm (66.2) under the centre skirt mount, left half | 3×1 EPDM piece (about 3.5 mm) pressed into the mount-to-rail corner over the left tongue wall |
+| L3 | 2 | Same, right half | Same piece, over the right tongue wall |
+| L4 | 1 | Standard | None. The rim gauge BT-H20G is cut for this lane |
+
+The mount piece closes a sliver channel (about 0.25 mm) that the mount's chamfered top-rear edge leaves along the rail underside. No hood wall can reach it. Without the piece, L2/L3 trace open there.
+
+### Checks (CAD only, `check5.py`, 0.25 mm voxels)
+| | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|
+| Leak, full kit, 0° and 7° | sealed | sealed | sealed | sealed |
+| Without the 3×1 step-face strips | open (tongue corner at the end wall) | open | open | open |
+| Without the front-face 3×1 | sealed | sealed | sealed | sealed |
+| Static parts (excl. boss seats) | **0.0: AFC board** | 0.49 | 0.49 | 0.49 |
+| Switch bracket and bolt | (board in the box) | 1.12 | 1.12 | 1.12 |
+| Trigger 0° / 7° / swept 0–10° | 2.38 / 2.38 / 1.12 | same | same | same |
+| PTFE (CAD route) | 1.02 | 1.02 | 1.02 | 1.02 |
+| First trigger angle touching the hood | 11.5° | 11.5° | 11.5° | 11.5° |
+
+Clearances are in mm. "Hood only" and "+ EPDM" stay open through the screw holes, which the M3x20s close. Every STL reimports watertight (`validation.json`).
+
+- **Rim vs bosses:** the rim strip stays 4.9 mm from both inserts and 17.4 mm from the bracket bolt hole.
+- **Lattice bosses:** the LDO boss positions aren't measured. As a stand-in, the check lists the printed tray's 4.5–7 mm boss holes the strip would cross. They are (6.8, 174.5) under the rear rim, and (−24.7, 178.2) and (54.7, 182.1 / 212.1) at the side walls. On the flat LDO underside these may not exist. **Check them with the gauge.**
+
+### Gauge and next physical checks
+- **Gauge:** print BT-H20G (PLA, 89 × 63 × 26.2 mm, 10.7 cm³): the wall band and both insert bosses above Z 42. Screw it up into the two inserts under L4 (2 × M3x20). It should pull up flat with an even 1.8 mm gap all round and no contact with the bracket.
+  - The strip must land on flat underside everywhere, with no boss holes under it.
+  - The side walls must sit on the pocket wall bottoms.
+  - The tongue walls must sit beside the slot on the end wall.
+- **Measurements that would firm up the model:**
+  - pocket position across the leg (the outer wall bottoms are assumed 3.07 mm);
+  - whether the 47 mm insert distance is from the front face (assumed) or the inside of the end wall (that would move the inserts 2.5 mm back);
+  - boss positions in the strip Y 172–178 and along the side walls;
+  - the AFC board's position under L1.
+
+
+---
+*The sections below describe the printed-tray cut (2026-12-09/10). Where they mention the retainer post, front jacks, BT-H24, seam strips, patches, plugs, towers or the L1 step, the LDO re-cut above replaces them.*
 
 ## Why a bottom hood
 

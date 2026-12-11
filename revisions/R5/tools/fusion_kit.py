@@ -1,5 +1,5 @@
 """Build the R5 Fusion 360 kit: every R5 part placed in the V1 / BTE assembly frame for all four lanes,
-EPDM seal pieces, and a Fusion 360 script that assembles them with the two upstream STEP files.
+EPDM seal pieces (LDO cut, 2026-12-11), and a Fusion 360 script that assembles them with the two upstream STEP files.
 
 Output: $R5_BUILD/R5_Fusion_Kit/ (parts/*.stl, BuildR5Assembly/BuildR5Assembly.py + .manifest, README.txt).
 The STEP files are not generated here: copy BoxTurtle.step (upstream/BoxTurtle_V1_Cad.zip) and
@@ -8,6 +8,7 @@ The STEP files are not generated here: copy BoxTurtle.step (upstream/BoxTurtle_V
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import r5paths  # noqa: E401,F401
 import json, struct, shutil, numpy as np
 import hood5 as h
+import geom5 as g
 
 LANE_PITCH = 90.0
 KIT = 'R5_Fusion_Kit'
@@ -29,15 +30,14 @@ def rim_strip(sfx):
     d = np.load(f'hood_hf_0.5{sfx}.npz'); xs, ys, t = d['xs'], d['ys'], d['t']
     wall = ~np.isnan(t) & (t > h.Z_FLOOR + 0.5) & (t < 69)
     X, Y = np.meshgrid(xs, ys)
-    wall &= np.hypot(X - h.POST['c'][0], Y - h.POST['c'][1]) > h.POST['r'] + 0.3
-    for cx, cy in h.JACKS: wall &= ~((np.hypot(X - cx, Y - cy) <= h.JACK['r'] + 0.3) & (t < 45))
+    for cx, cy in h.INSERTS: wall &= np.hypot(X - cx, Y - cy) > h.BOSS['r'] + 0.3    # boss tops bear on the tray, no strip
     b = np.where(wall, t, np.nan); tt = np.where(wall, t + h.GAP, np.nan)
     return h.mesh(xs, ys, b, tt)
 
 
 DOOR_DESC = {1: 'left end from the door, AFC side', 2: 'second from left', 3: 'third from left', 4: 'right end from the door'}
-VARIANT = {1: 'AFC-end: steps forward behind the AFC drivers', 2: 'notched under the enclosure skirt mount',
-           3: 'notched under the enclosure skirt mount', 4: 'standard'}
+VARIANT = {1: 'standard; clashes with the AFC-Lite board where the V1 CAD puts it', 2: 'tongue lowered under the enclosure skirt mount',
+           3: 'tongue lowered under the enclosure skirt mount', 4: 'standard'}
 
 
 def main():
@@ -46,15 +46,13 @@ def main():
     lead_p = rd('BT-H21_lead_grommet_half_w1.4_TPU_assembly_plusY.stl')
     lead_m = lead_p.copy(); lead_m[..., 1] = 2 * h.WIRE_PORT['c'][1] - lead_m[..., 1]; lead_m = lead_m[:, ::-1]
     gA = rd('BT-H22_ptfe_grommet_A_TPU_assembly.stl'); gB = rd('BT-H22_ptfe_grommet_B_TPU_assembly.stl')
-    w = rd('BT-H24_post_washer_TPU_print.stl') + [h.POST['c'][0], h.POST['c'][1], h.POST['z_cb'] - 1.2]
     gauge = rd('BT-H20G_rim_gauge_PLA_assembly.stl')
     comps = []
     for v1 in range(1, 5):
-        door = 5 - v1; sfx = '' if v1 == 1 else f'_L{v1}'
+        door = 5 - v1; sfx = ('' if v1 == 1 else f'_L{v1}') + g.LDO_SFX
         dx = np.array([90.0 * (v1 - 1), 0, 0]); L = f'L{door}'
         lead_off = np.zeros(3)
-        if v1 == 4: lead_off = np.array([h.LEAD_PORT_LANE4[0] - h.WIRE_PORT['c'][0], h.LEAD_PORT_LANE4[1] - h.WIRE_PORT['c'][1], 0])
-        putty = dict(h.PUTTY); putty.update(h.PUTTY_LANE4 if v1 == 4 else {})
+        putty = h.mount_patches_for(v1)
         files = []
         def put(name, T, label):
             fn = f'{L}_{name}.stl'; h.write_stl(os.path.join(pdir, fn), T + dx, f'{name} lane {L}'); files.append([label, fn])
@@ -63,7 +61,6 @@ def main():
         put('BT-H21_lead_grommet_minusY', lead_m + lead_off, 'BT-H21 lead grommet half -Y (TPU)')
         put('BT-H22_ptfe_grommet_A', gA, 'BT-H22 PTFE grommet A (TPU)')
         put('BT-H22_ptfe_grommet_B', gB, 'BT-H22 PTFE grommet B (TPU)')
-        put('BT-H24_post_washer', w, 'BT-H24 post washer (TPU)')
         put('EPDM_3x3_rim_compressed', rim_strip(sfx), 'EPDM 3x3 rim strip, compressed (marker)')
         for si, bb in enumerate(h.SEAM_STRIPS):
             put(f'EPDM_3x1_seam_strip_{"LR"[si]}', box(*bb), f'EPDM 3x1 strip under the front seam ({"left" if si == 0 else "right"} of the window)')

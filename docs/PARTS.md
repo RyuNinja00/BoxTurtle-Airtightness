@@ -3,15 +3,14 @@ Current R5 and R4 parts first, then the historical R2+R3 list. **Nothing has bee
 
 | Part | Status | Per lane / system |
 |---|---|---|
-| **BT-H20G R5 rim gauge, PLA** (wall band only, 8.9 cm³) | **Print first**: check the rim against the real LDO tray ([R5](../revisions/R5/README.md)) | 1 (one lane) |
-| **BT-H20 R5 lane trigger hoods L1–L4, ABS/ASA** (one per lane, door view left to right; 51.5 × 56.5 × 31.2 mm, 16–16.6 cm³) | Modeled and CAD-checked per lane; print after the gauge fits | 1 of each |
+| **BT-H20G R5 rim gauge, PLA** (LDO cut 2026-12-11: wall band + insert bosses, 10.7 cm³) | **Print first**: screw it into L4's inserts to check the rim on the real LDO tray ([R5](../revisions/R5/README.md#ldo-re-cut-2026-12-11-current)) | 1 (one lane) |
+| **BT-H20 R5 lane trigger hoods L1–L4, ABS/ASA** (LDO cut; one per lane, door view left to right; 89.3 × 63 × 31.2 mm, 22.7–22.8 cm³; L1 blocked by the AFC board as placed in the V1 CAD) | Modeled and CAD-checked per lane; print after the gauge fits | 1 of each |
 | **BT-H21 R5 lead grommet half, TPU** (5 channels; 1.2 / 1.4 / 1.6 mm wire sizes) | Modeled; pick the size from the wire OD | 2 / 8 |
 | **BT-H22 R5 PTFE grommet halves A + B, TPU** (3.9 mm bore) | Modeled | 1 pair / 4 pairs |
-| **BT-H24 R5 post washer, TPU** (6.0 / 3.2 × 1.2 mm) | Modeled | 1 / 4 |
-| M3x20 ISO 4762 | R5: replaces the retainer's M3x8 + washer, through the hood post | 1 / 4 |
-| M3 heat-set insert (M3 × 5.7, Ø4.0 hole) + M3x30 ISO 4762 | R5 front jacks onto the lower 2020 rail (not on lane 4) | 2 each / 6 each |
-| EPDM sponge strip, 3 mm wide × 3 mm (owner has it) | R5 rim tops, about 0.21 m per lane, plus a rib-notch plug (and two retainer plugs on L1) | ~0.9 m |
-| EPDM sponge strip, 3 mm wide × 1 mm (owner has it) | R5 step faces (about 80 mm per lane), seam strips and seam-end patches (about 45 mm per lane), optional front face | ~0.8 m |
+| ~~BT-H24 R5 post washer, TPU~~ | Dropped with the LDO re-cut (no retainer post) | 0 |
+| M3x20 ISO 4762 | R5 LDO cut: up through the hood bosses into the tray's own heat-set inserts (2 per lane) | 2 / 8 |
+| EPDM sponge strip, 3 mm wide × 3 mm (owner has it) | R5 rim tops, about 0.31 m per lane | ~1.3 m |
+| EPDM sponge strip, 3 mm wide × 1 mm (owner has it) | R5 tongue step faces (required, about 30 mm per lane), optional front face (about 40 mm per lane), one 3.5 mm mount-corner piece on L2 and L3 | ~0.3 m |
 | Non-hardening putty (butyl/duct-seal) | R4 wire slot, about 0.4 cm³ per lane. R5 uses EPDM pieces instead (fallback only) | ~2 cm³ (R4) |
 | **BT-S10 R4 saddle blade, ABS** (0.4 / 0.6 mm true arm clearance, chamfered) | **Modeled; fallback if the R5 hood can't be used** ([R4](../revisions/R4/README.md)); not needed with BT-H20 | 1 / 4 |
 | BT-S01 R2 hood, ABS | Modeled; on hold (PTFE tube trapped, review §2.1) | 1 / 4 |

@@ -15,54 +15,77 @@ from scipy import ndimage
 import geom5 as g
 
 # ---------------------------------------------------------------- parameters (mm, R2 frame)
-WALL = 2.5
-XO = (-4.2, 47.4)            # outer X: left wall on the tray rib X -4.25..-1.7, right wall clears retainer (X 43.8)
-YO = (180.7, 237.0)          # outer Y: rear wall on the transverse rib (Y 180.75-183.25); front 0.5 mm off Hex_Front (237.5)
+# 2026-12-11 LDO re-cut. Unchanged from R5: the floor, the open-top box enclosing the full arm swing, the PTFE and lead
+# ports (TPU grommets), the tall front wall to the rail with 3x1 EPDM to the panel, the 1.8 mm gasket gap. Re-cut where
+# the hood meets the tray (geom5.LDO): the rim now lands on the flat LDO underside with no towers, the outline spans both
+# leg pockets (the bracket sits under the right one, so a wall can't cross that open pocket mouth) with the side walls on
+# the outer leg-wall bottoms, and the rear wall sits behind the two heat-set inserts. The retainer post and the rail jacks
+# are gone: two M3x20 from below into the tray's own inserts pull the rim up, with the boss tops as hard stops.
+L = g.LDO
+WALL = 2.4
+_SIDE = (L['pocket_u'][1] + 45.0) / 2               # centre of the outer leg-wall bottom (|X - xc|)
+XO = (L['xc'] - _SIDE - WALL / 2, L['xc'] + _SIDE + WALL / 2)   # outer X: side walls centred on the outer lands
+YO = (174.0, 237.0)          # outer Y: rear wall behind the inserts and the tray through-holes; front 0.5 mm off Hex_Front
 Z_BOT = 37.0                 # floor underside (print bed face)
-Z_FLOOR = 39.0               # floor top: trigger lowest 41.2 (0 deg), switch hinge 43.4, retainer 44.0
+Z_FLOOR = 39.0               # floor top: trigger lowest 41.2 (0 deg), switch hinge 43.4, bracket 44.0
 GAP = 1.8                    # rim top sits this far below the tray: 3x3 mm EPDM sponge strip at 40 % compression
 FOAM = 3.0                   # rim strip thickness (3 mm wide x 3 mm EPDM), on wall tops
 FRONT_FOAM = 1.0             # 3x1 mm EPDM strips on the front face, into the 0.5 mm gap to the panel
 RAIL_UNDERSIDE = 70.0
-LATERAL = 0.5                # towers stay ~0.6 mm (voxel-measured) off the pocket walls: room for a 3x1 EPDM strip on each step face
+LATERAL = 0.5                # the tall front-corner steps stay 0.5 mm off the tray end wall: room for 3x1 EPDM on the step face
 STEP_FOAM = 1.0              # 3 mm wide x 1 mm EPDM on the vertical step faces (about 40 % compression)
-OPEN_MIN = 1.0               # narrowest tower/fin the rim top may form (narrower ceiling features -> putty)
-POST = dict(c=(37.95, 196.95), r=4.0, bore=1.7, cbore=3.1, z_cb=40.6, z_top=53.9)  # retainer screw post; the counterbore
-# holds the M3 head + the 1.2 mm TPU washer BT-H24, so an M3x20 ends at Z 59.4 like the stock M3x8
-JACKS = [(0.75, 232.25), (41.5, 232.25)]  # M3 heat-set insert bosses; M3x30 SHCS heads bear on the lower 2020 rail
-if os.environ.get('HOOD_JACKS', 'both') == 'none': JACKS = []   # optional variant without the front jacks
-# Outline per V1 lane (lane-local X). The V1 STEP puts the AFC-Lite board on the lane-4 side with its TMC2209 drivers
-# reaching into lane 4 at X 28.5-56.6, Y 169-189.6, Z 34-56 (lane-local), so that hood steps forward behind them and
-# its rear wall crosses under the retainer (whose underside becomes the wall's ceiling there).
-OUTLINES = {4: [(XO[0], YO[0]), (27.6, YO[0]), (27.6, 190.4), (XO[1], 190.4), (XO[1], YO[1]), (XO[0], YO[1])]}
-JACK = dict(r=3.5, ins=2.0, clr=1.7, z_ledge=38.3, z_top=44.0)
+OPEN_MIN = 1.0               # narrowest step the rim top may form
+UNDER = L['under']           # flat LDO underside
+INSERTS = [tuple(c) for c in L['inserts']]
+BOSS = dict(r=4.5, clr=1.7, cbore=3.1, z_cb=42.0, z_top=UNDER)   # M3x20 SHCS from below: head in the counterbore, 15 mm
+# through the boss, 5 mm into the insert; the boss top bears on the tray (hard stop that sets the 1.8 mm gasket gap)
+# Front tongue: only the slot needs closing in front of the tray (the end wall is solid and the pockets are closed), so the
+# tall front wall to the rail spans just the slot, with its side walls on the end-wall bottom either side of the slot.
+# Elsewhere the outline closes along the 2.5 mm end-wall bottom (Y 227.5-230). This also keeps the end lanes clear of the
+# enclosure's side skirt mounts, which fill the front corners (X < -19.4 on L4) below the rail.
+TONGUE_X = (L['xc'] - L['slot_w'] / 2 - 0.2 - WALL, L['xc'] + L['slot_w'] / 2 + 0.2 + WALL)
+OUTLINE = [(XO[0], YO[0]), (XO[1], YO[0]), (XO[1], L['front']), (TONGUE_X[1], L['front']), (TONGUE_X[1], YO[1]),
+           (TONGUE_X[0], YO[1]), (TONGUE_X[0], L['front']), (XO[0], L['front'])]
+OUTLINES = {}                # per-V1-lane outline overrides (none for the LDO cut; see README for L1)
 TUBE_PORT = dict(ax=3.2, ay=5.0)          # floor port for the PTFE (ellipse semi-axes), centred on the CAD tube at the floor;
 # sealed by the TPU split grommet BT-H22 (grommets5.py)
-WIRE_PORT = dict(c=(30.5, 188.2) if g.LANE != 4 else (17.6, 190.8), ax=6.5, ay=3.8)  # lane 4 = LEAD_PORT_LANE4  # floor port for the switch + LED leads (passes a JST-SM 3-pin housing);
+WIRE_PORT = dict(c=(30.5, 188.2), ax=6.5, ay=3.8)  # floor port for the switch + LED leads (passes a JST-SM 3-pin housing);
 # sealed by the TPU split grommet BT-H21 (grommets5.py)
-CHAMFER = 0.6                # bed-edge chamfer
-GAUGE_Z = 42.0               # BT-H20G rim gauge: bottom of the rim band (below the wire-section notch, 44.6)
-# Sealing aids found necessary by the leak trace (check5.py), all in the owner's EPDM sponge strip (3 mm wide; 1 mm
-# or 3 mm thick, adhesive back) so nothing below the tray needs putty or tape. Boxes are (x0, x1, y0, y1, z0, z1).
-# 1) 3x1 strip stuck under the tray front edge across the hood span: the CAD shows a 0.3 mm seam (Y 230.1-230.4)
-#    between the tray front wall and the front U-channel, open at the bottom. The side-wall rim foam lands on it.
-# Only where the tray front exists: the trigger window (X -2..32) is open and the arm swings through it.
-SEAM_STRIPS = [(XO[0], -2.0, 229.0, 232.0, 56.0, 57.0), (32.0, XO[1], 229.0, 232.0, 56.0, 57.0)]
-PUTTY = {   # (name kept for the code; every entry is an EPDM piece)
-    'rib_notch_rear_right': (39.5, 45.0, 180.5, 183.5, 57.0, 63.5),   # 3x3 piece pushed into the notch through the rear rib web
-    'seam_end_left': (-2.3, -1.0, 229.0, 232.0, 57.0, 70.0),          # 3x1 patch stuck upright on the trigger-window side
-    'seam_end_right': (31.0, 32.3, 229.0, 232.0, 57.0, 70.0),         # faces, over the ends of the same seam
-}
-EPDM_KIND = {'rib_notch_rear_right': '3x3 plug, about 5 mm long', 'seam_end_left': '3x1 patch, 13 mm long, upright',
-             'seam_end_right': '3x1 patch, 13 mm long, upright', 'retainer_crossing_left': '3x3 plug, about 3 mm long',
-             'retainer_crossing_right': '3x3 plug, about 4 mm long'}
-# AFC-end hood (V1 lane 4): its rear wall passes under the retainer flange. Seal where the wall meets the flange edges,
-# and the tray pocket above the flange edge that bridges the wall line (pack 3x3 pieces in while the retainer screw is out).
-PUTTY_LANE4 = {'retainer_crossing_left': (28.6, 31.0, 190.2, 193.1, 51.5, 63.5),
-               'retainer_crossing_right': (41.5, 45.2, 190.2, 193.1, 51.5, 63.5)}
-LEAD_PORT_LANE4 = (17.6, 190.8)
-if g.LANE == 4:
-    PUTTY.update(PUTTY_LANE4)
+CHAMFER = 0.6                # bed-edge chamfer (outer bottom edge)
+GAUGE_Z = 42.0               # BT-H20G rim gauge: the rim band and the insert bosses above Z 42
+# No seam strips, seam-end patches or rib-notch plugs: the LDO tray has no front seam, lip or rib notch.
+SEAM_STRIPS = []
+PUTTY = {}                   # (name kept for the code; every entry is an EPDM piece) boxes (x0, x1, y0, y1, z0, z1)
+EPDM_KIND = {}
+
+
+def _mount_patches():
+    """L2/L3: the enclosure's centre skirt mount sits under the rail across a tongue side wall. Its top rear edge is
+    chamfered against the rail, leaving a sliver channel along the rail that no wall can reach. A 3x1 EPDM piece pressed
+    into that corner over the wall closes it."""
+    from slicer import raster
+    xs, ys = g.grid(0.25); X, Y = np.meshgrid(xs, ys)
+    mounts = [b for n, b in g.under_parts() if n.startswith('skirt_mount')]
+    out = {}
+    for side, (x0, x1) in (('left', (TONGUE_X[0], TONGUE_X[0] + WALL)), ('right', (TONGUE_X[1] - WALL, TONGUE_X[1]))):
+        m = np.zeros(X.shape, bool)
+        for b in mounts: m |= raster(b.section(69.5), *g.W, 0.25)[0]
+        if (m & (X > x0) & (X < x1) & (Y > 233.0) & (Y < 234.0)).any():
+            out[f'mount_rail_corner_{side}'] = (x0 - 0.5, x1 + 0.5, 232.75, 234.25, 68.5, 70.0)
+            EPDM_KIND[f'mount_rail_corner_{side}'] = '3x1 piece, about 3.5 mm long, pressed into the mount-to-rail corner over the tongue wall'
+    return out
+
+
+PUTTY.update(_mount_patches())
+
+
+def mount_patches_for(lane):
+    """The mount-corner EPDM pieces of another V1 lane (for the Fusion kit, which places all four lanes)."""
+    keep = g.LANE; g.LANE = lane
+    try:
+        return _mount_patches()
+    finally:
+        g.LANE = keep
 
 
 def tube_floor_point():
@@ -85,14 +108,14 @@ def build(r):
     """Return xs, ys, b, t (NaN where empty) and labelled regions for reporting."""
     xs, ys = g.grid(r); X, Y = np.meshgrid(xs, ys)
     C = ceiling_at(r)
-    # anything below the tray that a wall passes under (e.g. the retainer on lane 4) is its ceiling too
+    # anything below the tray that a wall passes under is its ceiling too
     O = g.obstacles(); F = O['fixed']; zc = g.ZO
     low = np.full(X.shape, 99.0)
     for k in range(len(zc) - 1, -1, -1):
         if zc[k] - g.RO / 2 > Z_FLOOR + 0.5: low[F[k]] = zc[k] - g.RO / 2
     C = np.minimum(C, low)
     from matplotlib.path import Path
-    poly = OUTLINES.get(g.LANE, [(XO[0], YO[0]), (XO[1], YO[0]), (XO[1], YO[1]), (XO[0], YO[1])])
+    poly = OUTLINES.get(g.LANE, OUTLINE)
     inside_o = Path(poly).contains_points(np.c_[X.ravel(), Y.ravel()]).reshape(X.shape)
     inner = inside_o & (ndimage.distance_transform_edt(inside_o) * r > WALL)
     xi = (XO[0] + WALL, XO[1] - WALL); yi = (YO[0] + WALL, YO[1] - WALL)
@@ -103,6 +126,8 @@ def build(r):
     k = 2 * int(round(OPEN_MIN / 2 / r)) + 1
     kl = 2 * int(round(LATERAL / r)) + 1                 # keep towers LATERAL mm off pocket walls (print tolerance)
     Cl = ndimage.grey_erosion(np.minimum(C, RAIL_UNDERSIDE), size=(kl, kl))
+    under = Y < L['front'] + LATERAL                      # under the tray: the rim lands on the flat underside, no towers
+    Cl = np.where(under, UNDER, Cl)
     Cw = np.where(wall, Cl, -1e3)
     top = ndimage.grey_opening(Cw, size=(k, k))
     t[wall] = top[wall] - GAP; b[wall] = Z_BOT
@@ -114,17 +139,12 @@ def build(r):
     wp = ((X - WIRE_PORT['c'][0]) / WIRE_PORT['ax']) ** 2 + ((Y - WIRE_PORT['c'][1]) / WIRE_PORT['ay']) ** 2 <= 1
     for m in (port, wp):
         m &= inner; b[m] = np.nan; t[m] = np.nan
-    # retainer screw post (replaces the retainer's M3x8 + washer with M3x20 from below)
-    R = np.hypot(X - POST['c'][0], Y - POST['c'][1])
-    m = R <= POST['r']; b[m] = Z_BOT; t[m] = POST['z_top']
-    m = R <= POST['cbore']; b[m] = POST['z_cb']
-    m = R <= POST['bore']; b[m] = np.nan; t[m] = np.nan
-    # jack bosses
-    for (cx, cy) in JACKS:
+    # insert bosses (the switch bracket and its bolt are inside the hood and untouched)
+    for (cx, cy) in INSERTS:
         R = np.hypot(X - cx, Y - cy)
-        m = (R <= JACK['r']) & inside_o; b[m] = Z_BOT; t[m] = np.maximum(np.nan_to_num(t[m], nan=0), JACK['z_top'])
-        m = R <= JACK['ins']; t[m] = JACK['z_ledge']
-        m = R <= JACK['clr']; b[m] = np.nan; t[m] = np.nan
+        m = (R <= BOSS['r']) & inside_o; b[m] = Z_BOT; t[m] = BOSS['z_top']
+        m = R <= BOSS['cbore']; b[m] = BOSS['z_cb']
+        m = R <= BOSS['clr']; b[m] = np.nan; t[m] = np.nan
     # bed-edge chamfer
     solid = ~np.isnan(t)
     d = ndimage.distance_transform_edt(ndimage.binary_fill_holes(solid)) * r - r / 2   # outer edge only
@@ -215,9 +235,8 @@ if __name__ == '__main__':
     gauge = os.environ.get('HOOD_GAUGE') == '1'
     if gauge:   # BT-H20G rim gauge: only the rim band above GAUGE_Z, to check the rim against the real tray before the full print
         X, Y = np.meshgrid(xs, ys)
-        keep = ~np.isnan(t) & (t > GAUGE_Z + 2.0)            # walls only: floor (39) and jack bosses (44) drop out
-        keep &= np.hypot(X - POST['c'][0], Y - POST['c'][1]) > POST['r'] + 0.1
-        b = np.where(keep, GAUGE_Z, np.nan); t = np.where(keep, t, np.nan)
+        keep = ~np.isnan(t) & (t > GAUGE_Z + 2.0)            # walls and insert bosses: the floor (39) drops out
+        b = np.where(keep, np.maximum(GAUGE_Z, np.nan_to_num(b, nan=GAUGE_Z)), np.nan); t = np.where(keep, t, np.nan)
     T = mesh(xs, ys, b, t)
     rep = check_mesh(T); rep.update({k: v for k, v in info.items() if k != 'inner_mask'})
     name = 'BT-H20G_rim_gauge_PLA' if gauge else f'BT-H20_L{g.DOOR}_trigger_hood_ABS{tag}'
@@ -227,4 +246,4 @@ if __name__ == '__main__':
     if not gauge:
         np.savez_compressed(f'hood_hf_{r}{g.SFX}{tag}.npz', xs=xs, ys=ys, b=b, t=t, inner=info['inner_mask'])
     json.dump(rep, open(f'{name}_mesh.json', 'w'), indent=1)
-    print(json.dumps({k: rep[k] for k in ('triangles', 'unpaired_or_dup_edges', 'volume_mm3', 'door_lane', 'v1_lane')}))
+    print(json.dumps({k: rep[k] for k in ('triangles', 'unpaired_or_dup_edges', 'volume_mm3', 'door_lane', 'v1_lane')}), [round(v, 2) for v in XO], YO)

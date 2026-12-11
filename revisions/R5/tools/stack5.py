@@ -24,7 +24,7 @@ def build():
     S = np.zeros((len(ZS), len(ys), len(xs)), bool); A0 = np.zeros_like(S); A7 = np.zeros_like(S)
     for k, z in enumerate(ZS):
         s = g.boxmask(g.IDX[2]['box'], z, R) | g.boxmask(g.IDX[4]['box'], z, R)
-        for n in g.ABOVE + ['retainer']: s |= raster(section(g.P[n], z), *g.W, R)[0]
+        for n in g.ABOVE + ['retainer']: s |= g.part_mask(n, z, R)
         for n, b in parts:
             if n == 'Feed-Trigger_Retainer v2': continue
             s |= raster(b.section(z), *g.W, R)[0]

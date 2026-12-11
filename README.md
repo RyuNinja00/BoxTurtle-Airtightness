@@ -1,8 +1,8 @@
 # BoxTurtle Airtightness — V1 retrofit
 
-**Engineering work in progress (R5, 2026-12-09). Nothing has been printed or fit-checked yet. Not a production-ready kit.**
+**Engineering work in progress (R5, re-cut for the LDO moulded tray 2026-12-11). Nothing has been printed or fit-checked yet. Not a production-ready kit.**
 
-> **New in R5:** the [lane trigger hood](revisions/R5/README.md) (BT-H20). One printed box per lane closes the whole trigger area from below. Its rim follows the tray underside into the lattice pockets. Split TPU grommets seal the PTFE tube and the switch/LED leads where they leave, and one screw (with a TPU washer) replaces the retainer screw. Gaskets use 3×3 and 3×1 mm EPDM strip. In the CAD leak trace, with the full kit (hood, EPDM gaskets, plugs and seam strips, and the grommets; no putty or tape), no air path remains past the hood at 0° or 7° on any of the four lanes. The rim is cut to the upstream tray CAD, so print the rim gauge (BT-H20G) first.
+> **New in R5:** the [lane trigger hood](revisions/R5/README.md) (BT-H20). One printed box per lane closes the whole trigger area from below. **Re-cut 2026-12-11 for the LDO moulded tray:** the rim seals flat on the tray underside, the hood spans both leg pockets, a front tongue closes the slot up to the rail, and two M3x20 go into the tray's own heat-set inserts. Split TPU grommets seal the PTFE tube and the switch/LED leads. Gaskets use 3×3 and 3×1 mm EPDM strip. In the CAD leak trace all four lanes are sealed at 0° and 7° (L1 needs the AFC board position confirmed). Print the rim gauge first.
 >
 > **Printing it:** the [print kit](print/README.md) has every printable STL sorted by step and material, plus a picture guide to what to print and how the parts go together.
 
