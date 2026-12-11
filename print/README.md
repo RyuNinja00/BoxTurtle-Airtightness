@@ -1,6 +1,6 @@
 # Print kit: R5 lane trigger hoods
 
-> **Stop: don't print these yet (2026-12-10).** They were cut to the printed tray and don't match the LDO moulded tray. See HANDOFF.md.
+> **Stop: don't print these (2026-12-11).** They are the old printed-tray cut. The LDO re-cut is in [revisions/R5](../revisions/R5/README.md#ldo-re-cut-2026-12-11-current) (start with its gauge, `revisions/R5/BT-H20G_rim_gauge_PLA_print.stl`). This print kit and its pictures haven't been rebuilt for it yet.
 
 Everything you need to print and fit the R5 hoods (BT-H20) on a BoxTurtle V1 in the official enclosure. Each hood is a small open-top box that fits under a lane's trigger arm and switch, below the tray. It seals that area off from the outside air.
 

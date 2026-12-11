@@ -8,13 +8,17 @@ distance field; first trigger angle that touches the hood.
 
 Leak: air inside the hood (below the tray) vs the bay, with the chamber above the tray floor made
 solid (a lid at Z > 65.2 for Y < 229.5) so paths through other tray openings do not count. Cases:
-hood only; + EPDM rim and step-face strips; + grommets and screws; + EPDM rib-notch plug; + 3x1
-EPDM seam strips under the tray front edge (outside the trigger window); + EPDM seam-end patches
-(full kit; L1 also gets two 3x3 retainer plugs). Each open case lists
-where the path crosses the hood footprint.
+hood only; + EPDM (3x3 rim tops, 3x1 step and front faces); + grommets and screws (full kit); full
+kit without the step-face or front-face 3x1. Connectivity by voxel labelling; an open case also gets
+its shortest path.
+
+Rim landing (LDO cut): every rim-top pixel under the tray must land on solid flat underside; reports
+the distance from the 3 mm rim strip to the nearest underside opening (slot, pockets, through-holes),
+to the inserts and bracket bolt, and to the printed-tray boss holes (stand-ins: LDO boss positions
+are not measured).
 """
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import r5paths  # noqa: E401,F401
-import json, numpy as np
+import os, json, numpy as np
 from scipy import ndimage
 import geom5 as g, hood5 as h, stack5
 from slicer import section, raster, rotx
@@ -68,13 +72,17 @@ def main():
     Aw = Aw[zi][:, np.repeat(np.arange(Aw.shape[1]), 2)][:, :, np.repeat(np.arange(Aw.shape[2]), 2)]
     c = g.tube_centreline()
     Tb = np.array([g.tube_dist(X, Y, np.full(X.shape, z), c) <= g.TUBE_OD / 2 for z in zs])
-    # the retainer's original M3x8 + washer (Z 50.4-53.9, replaced by the post) and the post seat are excluded from 'static'
-    post = (np.hypot(X - h.POST['c'][0], Y - h.POST['c'][1]) <= h.POST['r'] + 0.6)[None] & (Z > 50.0) & (Z < h.POST['z_top'] + 0.5)
+    # the insert-boss tops bear on the tray underside by design (hard stop); they are excluded from 'static'
+    seat = np.zeros(X.shape, bool)
+    for cx, cy in h.INSERTS: seat |= np.hypot(X - cx, Y - cy) <= h.BOSS['r'] + 0.6
+    post = seat[None] & (Z > h.UNDER - 0.6)
     fixed = S & ~Tb
-    fit = {'static_parts_excl_post_seat_mm': clearance(H, fixed & ~post),
-           'retainer_flange_at_post_seat_mm (designed contact; old screw+washer removed)': clearance(H, fixed & post),
+    brk = ((X > 29.0) & (X < 44.5) & (Y > 188.0) & (Y < 220.0))[None] & (Z > 43.0) & (Z < 56.9)   # switch bracket + bolt
+    fit = {'static_parts_excl_insert_boss_seats_mm': clearance(H, fixed & ~post),
+           'insert_boss_tops_on_tray_mm (designed contact, hard stop)': clearance(H, fixed & post),
+           'switch_bracket_and_bolt_mm (must not touch)': clearance(H, fixed & brk),
            'hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)': clearance(H, fixed & (Y > 237.3)[None]),
-           'tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, towers 0.5 lateral)': clearance(H, fixed & ~post & (Y <= 237.3)[None] & (Z > 56.9)),
+           'tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, steps 0.5 lateral)': clearance(H, fixed & ~post & (Y <= 237.3)[None] & (Z > 56.9)),
            'parts_below_Z56.9_excl_panel_mm': clearance(H, fixed & ~post & (Y <= 237.3)[None] & (Z <= 56.9)),
            'trigger_0deg_mm': clearance(H, d['A0']), 'trigger_7deg_mm': clearance(H, d['A7']),
            'trigger_swept_0_10deg_mm (0.5 mm grid)': clearance(H, Aw),
@@ -87,6 +95,22 @@ def main():
     fit['trigger_angle_first_touching_hood_deg'] = touch
     out['fit'] = fit
     print(json.dumps(fit, indent=1), flush=True)
+    # ---------------- rim landing on the LDO underside
+    under_t = (~np.isnan(t)) & (t > h.Z_FLOOR + 0.5) & (Y < g.LDO['front'])
+    under_t &= np.abs(t - (h.UNDER - h.GAP)) < 0.01                          # rim tops under the tray (not the bosses)
+    tm = g.tray_mask(h.UNDER + 0.1, R); opening = ~tm & (Y < g.LDO['front'])
+    dop = ndimage.distance_transform_edt(~opening, sampling=R)
+    land = dict(rim_pixels=int(under_t.sum()), on_solid_underside=int((under_t & tm).sum()),
+                min_rim_to_opening_mm=round(float(dop[under_t].min()) - R / 2, 2))
+    def dist_to(cx, cy, rad): return round(float((np.hypot(X - cx, Y - cy)[under_t]).min()) - rad, 2)
+    land['rim_to_insert_mm'] = [dist_to(cx, cy, 2.25) for cx, cy in h.INSERTS]
+    land['rim_to_bracket_bolt_hole_mm'] = dist_to(*g.LDO['bracket_bolt'], 2.25)
+    PB = [(-24.74, 155.85, 5.14), (8.72, 166.84, 4.82), (6.76, 174.47, 6.41), (-24.75, 178.19, 5.12), (54.72, 182.05, 7.14),
+          (-24.74, 185.85, 5.14), (-24.75, 208.19, 5.12), (54.72, 212.05, 7.14), (-24.74, 215.85, 5.14), (36.14, 223.14, 4.72)]
+    land['printed_tray_boss_holes_crossed (not confirmed on LDO)'] = [
+        dict(c=[cx, cy], d=dd, rim_dist_mm=dist_to(cx, cy, dd / 2)) for cx, cy, dd in PB if dist_to(cx, cy, dd / 2) < 1.0]
+    out['rim_landing'] = land
+    print(json.dumps(land), flush=True)
     # ---------------- sealing model
     def box(b):
         return ((X > b[0]) & (X < b[1]) & (Y > b[2]) & (Y < b[3]))[None] & (Z > b[4]) & (Z < b[5])
@@ -101,13 +125,13 @@ def main():
     d2 = np.array([ndimage.distance_transform_edt(~(H[k] | top_foam[k]), sampling=R) for k in range(len(zs))])
     step_foam = wallfp[None] & (Z > tt[None]) & (d2 <= h.STEP_FOAM + R / 2) & (Z < Cvox[None]) & ~S
     foam = top_foam | step_foam
-    fx = (X > h.XO[0]) & (X < h.XO[1])
+    fx = (X > h.TONGUE_X[0]) & (X < h.TONGUE_X[1])
     ffoam = (fx & (Y > h.YO[1]) & (Y < 237.5))[None] & (Z >= h.Z_BOT) & (Z <= h.RAIL_UNDERSIDE)
     holes = ndimage.binary_fill_holes(~np.isnan(t)) & np.isnan(t)
     fl = (Z >= h.Z_BOT - 0.25) & (Z <= h.Z_FLOOR + 0.25)
-    scr = np.hypot(X - h.POST['c'][0], Y - h.POST['c'][1]) <= h.POST['r']
-    for cx, cy in h.JACKS: scr |= np.hypot(X - cx, Y - cy) <= h.JACK['r']
-    screws = (scr & (holes | ~np.isnan(t)))[None] & (Z >= h.Z_BOT - 0.25) & (Z <= 54.0) & ~H
+    scr = np.zeros(X.shape, bool)
+    for cx, cy in h.INSERTS: scr |= np.hypot(X - cx, Y - cy) <= h.BOSS['r']
+    screws = (scr & (holes | ~np.isnan(t)))[None] & (Z >= h.Z_BOT - 0.25) & (Z <= h.UNDER + 0.3) & ~H
     ports = holes[None] & fl & ~scr[None] & ~S
     notch = np.zeros_like(H)   # (the rear-wall notch was removed: the leads now leave through the BT-H21 grommet)
     tape = np.zeros_like(H)
@@ -124,23 +148,27 @@ def main():
     allputty = np.zeros_like(H)
     for v in putty.values(): allputty |= v
     base = H | foam | ffoam | screws | ports | notch
-    cases = [('full kit without the front-face 3x1', H | foam | screws | ports | allputty | tape),
-             ('hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws', base),
-             ('+ rib-notch EPDM plug', base | putty['rib_notch_rear_right']),
-             ('+ rib-notch plug + EPDM seam strips', base | putty['rib_notch_rear_right'] | tape),
-             ('full kit (EPDM seam strips, plugs and patches)', base | allputty | tape),
-             ('full kit without the 3x1 step-face strips', H | top_foam | ffoam | screws | ports | allputty | tape)]
+    cases = [('hood only', H),
+             ('hood + EPDM (3x3 rim tops, 3x1 steps and front)', H | foam | ffoam),
+             ('full kit (EPDM + grommets + screws)', base | allputty),
+             ('full kit without the 3x1 step-face strips', H | top_foam | ffoam | screws | ports | allputty),
+             ('full kit without the front-face 3x1', H | foam | screws | ports | allputty)]
     leak = {}
+    if os.environ.get('LEAK_CASE'): cases = [cases[int(os.environ['LEAK_CASE'])]]   # debugging: one case
     for a in (0, 7):
         for name, add in cases:
             air = ~(S | d[f'A{a}'] | lid | add)
-            p = shortest_path(air, src, dst)
-            res = dict(sealed=p is None)
+            lab, _ = ndimage.label(air)
+            ls = set(np.unique(lab[src & air])) - {0}; ld = set(np.unique(lab[dst & air])) - {0}
+            p = shortest_path(air, src, dst) if ls & ld else None
+            res = dict(sealed=not (ls & ld))
             if p is not None:
                 P = np.c_[xs[p[:, 2]], ys[p[:, 1]], zs[p[:, 0]]]
                 k = int(np.argmax(P[:, 2])); res['path_highest_point'] = [round(float(v), 2) for v in P[k]]
                 res['path_length_mm'] = round(len(P) * R, 1)
             leak[f'{name} @ {a} deg'] = res
+            if p is not None and os.environ.get('LEAK_DUMP'):   # debugging: LEAK_DUMP=<dir> saves each open path
+                np.save(os.path.join(os.environ['LEAK_DUMP'], f'path_{g.LANE}_{a}_{len(leak)}.npy'), P)
             print(a, name, res, flush=True)
     out['leak'] = leak
     out['leak_method'] = ('6-connected shortest air path from inside the hood (Z 45-50) to the bay (Z 30) through the 0.25 mm stack; '

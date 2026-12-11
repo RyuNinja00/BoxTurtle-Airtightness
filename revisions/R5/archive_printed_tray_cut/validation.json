@@ -1,0 +1,1005 @@
+{
+ "revision": "R5 (per-lane hoods, door-view naming, EPDM-only tray seals)",
+ "date": "2026-12-10",
+ "status": "CAD only; nothing printed or fitted",
+ "lane_naming": "L1..L4 left to right standing at the enclosure door = V1 STEP lanes 4..1",
+ "tray_source": "upstream V1 tray_plain STL aligned by R4 (not the LDO moulded tray)",
+ "seals": {
+  "rim": "3 mm wide x 3 mm EPDM on wall tops, rim 1.8 mm under the tray (40 %)",
+  "steps": "3 mm wide x 1 mm EPDM on tower step faces (towers ~0.6 mm off pocket walls)",
+  "front": "3x1 EPDM on the front face (optional: the trace seals without it)",
+  "ports": "TPU split grommets BT-H21 (leads) and BT-H22 (PTFE)",
+  "post": "TPU washer BT-H24 under the M3x20 head",
+  "tray_epdm": "EPDM pieces replace all putty and tape below the tray: two 3x1 seam strips under the tray front edge outside the trigger window, two upright 3x1 seam-end patches on the window side faces, a 3x3 rib-notch plug, and on L1 two 3x3 retainer plugs"
+ },
+ "lanes": {
+  "L4 (V1 lane 1)": {
+   "info": {
+    "tube_floor_point": [
+     14.04,
+     203.26,
+     38.0
+    ],
+    "inner_x": [
+     -1.7000000000000002,
+     44.9
+    ],
+    "inner_y": [
+     183.2,
+     234.5
+    ],
+    "v1_lane": 1,
+    "door_lane": 4,
+    "outline": [
+     [
+      -4.2,
+      180.7
+     ],
+     [
+      47.4,
+      180.7
+     ],
+     [
+      47.4,
+      237.0
+     ],
+     [
+      -4.2,
+      237.0
+     ]
+    ],
+    "lead_port": [
+     30.5,
+     188.2
+    ]
+   },
+   "method": "0.25 mm voxels; hood = exported 0.5 mm heightfield upsampled",
+   "fit": {
+    "static_parts_excl_post_seat_mm": 0.43,
+    "retainer_flange_at_post_seat_mm (designed contact; old screw+washer removed)": 0.12,
+    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 0.62,
+    "tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, towers 0.5 lateral)": 0.62,
+    "parts_below_Z56.9_excl_panel_mm": 0.43,
+    "trigger_0deg_mm": 2.38,
+    "trigger_7deg_mm": 3.45,
+    "trigger_swept_0_10deg_mm (0.5 mm grid)": 0.62,
+    "ptfe_cad_route_mm": 1.02,
+    "trigger_angle_first_touching_hood_deg": 11.0
+   },
+   "sealing_aids_cm3": {
+    "rib_notch_rear_right": 0.058,
+    "seam_end_left": 0.023,
+    "seam_end_right": 0.023
+   },
+   "grommet_filled_port_volume_cm3": 0.282,
+   "leak": {
+    "full kit without the front-face 3x1 @ 0 deg": {
+     "sealed": true
+    },
+    "hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch EPDM plug @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch plug + EPDM seam strips @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      -0.38,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 42.2
+    },
+    "full kit (EPDM seam strips, plugs and patches) @ 0 deg": {
+     "sealed": true
+    },
+    "full kit without the 3x1 step-face strips @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      183.62,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "full kit without the front-face 3x1 @ 7 deg": {
+     "sealed": true
+    },
+    "hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch EPDM plug @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch plug + EPDM seam strips @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      -0.38,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 42.2
+    },
+    "full kit (EPDM seam strips, plugs and patches) @ 7 deg": {
+     "sealed": true
+    },
+    "full kit without the 3x1 step-face strips @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      183.62,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    }
+   },
+   "leak_method": "6-connected shortest air path from inside the hood (Z 45-50) to the bay (Z 30) through the 0.25 mm stack; chamber above the tray floor lidded (Y<229.5, Z>65.2) so only paths past the hood count; trigger at 0 and 7 deg"
+  },
+  "L3 (V1 lane 2)": {
+   "info": {
+    "tube_floor_point": [
+     14.04,
+     203.26,
+     38.0
+    ],
+    "inner_x": [
+     -1.7000000000000002,
+     44.9
+    ],
+    "inner_y": [
+     183.2,
+     234.5
+    ],
+    "v1_lane": 2,
+    "door_lane": 3,
+    "outline": [
+     [
+      -4.2,
+      180.7
+     ],
+     [
+      47.4,
+      180.7
+     ],
+     [
+      47.4,
+      237.0
+     ],
+     [
+      -4.2,
+      237.0
+     ]
+    ],
+    "lead_port": [
+     30.5,
+     188.2
+    ]
+   },
+   "method": "0.25 mm voxels; hood = exported 0.5 mm heightfield upsampled",
+   "fit": {
+    "static_parts_excl_post_seat_mm": 0.43,
+    "retainer_flange_at_post_seat_mm (designed contact; old screw+washer removed)": 0.12,
+    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 0.62,
+    "tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, towers 0.5 lateral)": 0.62,
+    "parts_below_Z56.9_excl_panel_mm": 0.43,
+    "trigger_0deg_mm": 2.38,
+    "trigger_7deg_mm": 3.45,
+    "trigger_swept_0_10deg_mm (0.5 mm grid)": 0.62,
+    "ptfe_cad_route_mm": 1.02,
+    "trigger_angle_first_touching_hood_deg": 11.0
+   },
+   "sealing_aids_cm3": {
+    "rib_notch_rear_right": 0.058,
+    "seam_end_left": 0.023,
+    "seam_end_right": 0.023
+   },
+   "grommet_filled_port_volume_cm3": 0.282,
+   "leak": {
+    "full kit without the front-face 3x1 @ 0 deg": {
+     "sealed": true
+    },
+    "hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch EPDM plug @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch plug + EPDM seam strips @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      -0.38,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 42.2
+    },
+    "full kit (EPDM seam strips, plugs and patches) @ 0 deg": {
+     "sealed": true
+    },
+    "full kit without the 3x1 step-face strips @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      183.62,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "full kit without the front-face 3x1 @ 7 deg": {
+     "sealed": true
+    },
+    "hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch EPDM plug @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch plug + EPDM seam strips @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      -0.38,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 42.2
+    },
+    "full kit (EPDM seam strips, plugs and patches) @ 7 deg": {
+     "sealed": true
+    },
+    "full kit without the 3x1 step-face strips @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      183.62,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    }
+   },
+   "leak_method": "6-connected shortest air path from inside the hood (Z 45-50) to the bay (Z 30) through the 0.25 mm stack; chamber above the tray floor lidded (Y<229.5, Z>65.2) so only paths past the hood count; trigger at 0 and 7 deg"
+  },
+  "L2 (V1 lane 3)": {
+   "info": {
+    "tube_floor_point": [
+     14.04,
+     203.26,
+     38.0
+    ],
+    "inner_x": [
+     -1.7000000000000002,
+     44.9
+    ],
+    "inner_y": [
+     183.2,
+     234.5
+    ],
+    "v1_lane": 3,
+    "door_lane": 2,
+    "outline": [
+     [
+      -4.2,
+      180.7
+     ],
+     [
+      47.4,
+      180.7
+     ],
+     [
+      47.4,
+      237.0
+     ],
+     [
+      -4.2,
+      237.0
+     ]
+    ],
+    "lead_port": [
+     30.5,
+     188.2
+    ]
+   },
+   "method": "0.25 mm voxels; hood = exported 0.5 mm heightfield upsampled",
+   "fit": {
+    "static_parts_excl_post_seat_mm": 0.43,
+    "retainer_flange_at_post_seat_mm (designed contact; old screw+washer removed)": 0.12,
+    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 0.62,
+    "tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, towers 0.5 lateral)": 0.62,
+    "parts_below_Z56.9_excl_panel_mm": 0.43,
+    "trigger_0deg_mm": 2.38,
+    "trigger_7deg_mm": 3.45,
+    "trigger_swept_0_10deg_mm (0.5 mm grid)": 0.62,
+    "ptfe_cad_route_mm": 1.02,
+    "trigger_angle_first_touching_hood_deg": 11.0
+   },
+   "sealing_aids_cm3": {
+    "rib_notch_rear_right": 0.058,
+    "seam_end_left": 0.023,
+    "seam_end_right": 0.023
+   },
+   "grommet_filled_port_volume_cm3": 0.282,
+   "leak": {
+    "full kit without the front-face 3x1 @ 0 deg": {
+     "sealed": true
+    },
+    "hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch EPDM plug @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch plug + EPDM seam strips @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      -0.38,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 42.2
+    },
+    "full kit (EPDM seam strips, plugs and patches) @ 0 deg": {
+     "sealed": true
+    },
+    "full kit without the 3x1 step-face strips @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      183.62,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "full kit without the front-face 3x1 @ 7 deg": {
+     "sealed": true
+    },
+    "hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch EPDM plug @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    },
+    "+ rib-notch plug + EPDM seam strips @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      -0.38,
+      230.12,
+      58.38
+     ],
+     "path_length_mm": 42.2
+    },
+    "full kit (EPDM seam strips, plugs and patches) @ 7 deg": {
+     "sealed": true
+    },
+    "full kit without the 3x1 step-face strips @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      44.88,
+      183.62,
+      58.38
+     ],
+     "path_length_mm": 39.8
+    }
+   },
+   "leak_method": "6-connected shortest air path from inside the hood (Z 45-50) to the bay (Z 30) through the 0.25 mm stack; chamber above the tray floor lidded (Y<229.5, Z>65.2) so only paths past the hood count; trigger at 0 and 7 deg"
+  },
+  "L1 (V1 lane 4)": {
+   "info": {
+    "tube_floor_point": [
+     14.04,
+     203.26,
+     38.0
+    ],
+    "inner_x": [
+     -1.7000000000000002,
+     44.9
+    ],
+    "inner_y": [
+     183.2,
+     234.5
+    ],
+    "v1_lane": 4,
+    "door_lane": 1,
+    "outline": [
+     [
+      -4.2,
+      180.7
+     ],
+     [
+      27.6,
+      180.7
+     ],
+     [
+      27.6,
+      190.4
+     ],
+     [
+      47.4,
+      190.4
+     ],
+     [
+      47.4,
+      237.0
+     ],
+     [
+      -4.2,
+      237.0
+     ]
+    ],
+    "lead_port": [
+     17.6,
+     190.8
+    ]
+   },
+   "method": "0.25 mm voxels; hood = exported 0.5 mm heightfield upsampled",
+   "fit": {
+    "static_parts_excl_post_seat_mm": 0.38,
+    "retainer_flange_at_post_seat_mm (designed contact; old screw+washer removed)": 0.12,
+    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 0.62,
+    "tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, towers 0.5 lateral)": 0.62,
+    "parts_below_Z56.9_excl_panel_mm": 0.38,
+    "trigger_0deg_mm": 2.38,
+    "trigger_7deg_mm": 3.45,
+    "trigger_swept_0_10deg_mm (0.5 mm grid)": 0.62,
+    "ptfe_cad_route_mm": 1.02,
+    "trigger_angle_first_touching_hood_deg": 11.0
+   },
+   "sealing_aids_cm3": {
+    "rib_notch_rear_right": 0.058,
+    "seam_end_left": 0.023,
+    "seam_end_right": 0.023,
+    "retainer_crossing_left": 0.048,
+    "retainer_crossing_right": 0.098
+   },
+   "grommet_filled_port_volume_cm3": 0.281,
+   "leak": {
+    "full kit without the front-face 3x1 @ 0 deg": {
+     "sealed": true
+    },
+    "hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      43.88,
+      193.12,
+      57.12
+     ],
+     "path_length_mm": 38.2
+    },
+    "+ rib-notch EPDM plug @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      43.88,
+      193.12,
+      57.12
+     ],
+     "path_length_mm": 38.2
+    },
+    "+ rib-notch plug + EPDM seam strips @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      43.88,
+      193.12,
+      57.12
+     ],
+     "path_length_mm": 38.2
+    },
+    "full kit (EPDM seam strips, plugs and patches) @ 0 deg": {
+     "sealed": true
+    },
+    "full kit without the 3x1 step-face strips @ 0 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      31.62,
+      193.12,
+      55.38
+     ],
+     "path_length_mm": 33.8
+    },
+    "full kit without the front-face 3x1 @ 7 deg": {
+     "sealed": true
+    },
+    "hood + EPDM (3x3 tops, 3x1 steps and front) + grommets + screws @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      43.88,
+      193.12,
+      57.12
+     ],
+     "path_length_mm": 38.2
+    },
+    "+ rib-notch EPDM plug @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      43.88,
+      193.12,
+      57.12
+     ],
+     "path_length_mm": 38.2
+    },
+    "+ rib-notch plug + EPDM seam strips @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      43.88,
+      193.12,
+      57.12
+     ],
+     "path_length_mm": 38.2
+    },
+    "full kit (EPDM seam strips, plugs and patches) @ 7 deg": {
+     "sealed": true
+    },
+    "full kit without the 3x1 step-face strips @ 7 deg": {
+     "sealed": false,
+     "path_highest_point": [
+      31.62,
+      193.12,
+      55.38
+     ],
+     "path_length_mm": 33.8
+    }
+   },
+   "leak_method": "6-connected shortest air path from inside the hood (Z 45-50) to the bay (Z 30) through the 0.25 mm stack; chamber above the tray floor lidded (Y<229.5, Z>65.2) so only paths past the hood count; trigger at 0 and 7 deg"
+  }
+ },
+ "mesh_reports": {
+  "BT-H20G_rim_gauge_PLA_mesh.json": {
+   "triangles": 10090,
+   "unpaired_or_dup_edges": 0,
+   "volume_mm3": 8840.6,
+   "tube_floor_point": [
+    14.04,
+    203.26,
+    38.0
+   ],
+   "inner_x": [
+    -1.7000000000000002,
+    44.9
+   ],
+   "inner_y": [
+    183.2,
+    234.5
+   ],
+   "v1_lane": 1,
+   "door_lane": 4,
+   "outline": [
+    [
+     -4.2,
+     180.7
+    ],
+    [
+     47.4,
+     180.7
+    ],
+    [
+     47.4,
+     237.0
+    ],
+    [
+     -4.2,
+     237.0
+    ]
+   ],
+   "lead_port": [
+    30.5,
+    188.2
+   ]
+  },
+  "BT-H20_L1_trigger_hood_ABS_mesh.json": {
+   "triangles": 44526,
+   "unpaired_or_dup_edges": 0,
+   "volume_mm3": 15998.4,
+   "tube_floor_point": [
+    14.04,
+    203.26,
+    38.0
+   ],
+   "inner_x": [
+    -1.7000000000000002,
+    44.9
+   ],
+   "inner_y": [
+    183.2,
+    234.5
+   ],
+   "v1_lane": 4,
+   "door_lane": 1,
+   "outline": [
+    [
+     -4.2,
+     180.7
+    ],
+    [
+     27.6,
+     180.7
+    ],
+    [
+     27.6,
+     190.4
+    ],
+    [
+     47.4,
+     190.4
+    ],
+    [
+     47.4,
+     237.0
+    ],
+    [
+     -4.2,
+     237.0
+    ]
+   ],
+   "lead_port": [
+    17.6,
+    190.8
+   ]
+  },
+  "BT-H20_L2_trigger_hood_ABS_mesh.json": {
+   "triangles": 47724,
+   "unpaired_or_dup_edges": 0,
+   "volume_mm3": 16555.9,
+   "tube_floor_point": [
+    14.04,
+    203.26,
+    38.0
+   ],
+   "inner_x": [
+    -1.7000000000000002,
+    44.9
+   ],
+   "inner_y": [
+    183.2,
+    234.5
+   ],
+   "v1_lane": 3,
+   "door_lane": 2,
+   "outline": [
+    [
+     -4.2,
+     180.7
+    ],
+    [
+     47.4,
+     180.7
+    ],
+    [
+     47.4,
+     237.0
+    ],
+    [
+     -4.2,
+     237.0
+    ]
+   ],
+   "lead_port": [
+    30.5,
+    188.2
+   ]
+  },
+  "BT-H20_L3_trigger_hood_ABS_mesh.json": {
+   "triangles": 47724,
+   "unpaired_or_dup_edges": 0,
+   "volume_mm3": 16501.9,
+   "tube_floor_point": [
+    14.04,
+    203.26,
+    38.0
+   ],
+   "inner_x": [
+    -1.7000000000000002,
+    44.9
+   ],
+   "inner_y": [
+    183.2,
+    234.5
+   ],
+   "v1_lane": 2,
+   "door_lane": 3,
+   "outline": [
+    [
+     -4.2,
+     180.7
+    ],
+    [
+     47.4,
+     180.7
+    ],
+    [
+     47.4,
+     237.0
+    ],
+    [
+     -4.2,
+     237.0
+    ]
+   ],
+   "lead_port": [
+    30.5,
+    188.2
+   ]
+  },
+  "BT-H20_L4_trigger_hood_ABS_mesh.json": {
+   "triangles": 47702,
+   "unpaired_or_dup_edges": 0,
+   "volume_mm3": 16625.2,
+   "tube_floor_point": [
+    14.04,
+    203.26,
+    38.0
+   ],
+   "inner_x": [
+    -1.7000000000000002,
+    44.9
+   ],
+   "inner_y": [
+    183.2,
+    234.5
+   ],
+   "v1_lane": 1,
+   "door_lane": 4,
+   "outline": [
+    [
+     -4.2,
+     180.7
+    ],
+    [
+     47.4,
+     180.7
+    ],
+    [
+     47.4,
+     237.0
+    ],
+    [
+     -4.2,
+     237.0
+    ]
+   ],
+   "lead_port": [
+    30.5,
+    188.2
+   ]
+  },
+  "grommets_mesh.json": {
+   "BT-H21_lead_grommet_half_w1.2_TPU_print.stl": {
+    "triangles": 19622,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 191.3
+   },
+   "BT-H21_lead_grommet_half_w1.4_TPU_print.stl": {
+    "triangles": 19958,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 187.5
+   },
+   "BT-H21_lead_grommet_half_w1.4_TPU_assembly_plusY.stl": {
+    "triangles": 19958,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 187.5
+   },
+   "BT-H21_lead_grommet_half_w1.6_TPU_print.stl": {
+    "triangles": 20350,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 183.0
+   },
+   "BT-H22_ptfe_grommet_A_TPU_print.stl": {
+    "triangles": 18140,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 108.2
+   },
+   "BT-H22_ptfe_grommet_B_TPU_print.stl": {
+    "triangles": 18140,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 108.2
+   },
+   "BT-H22_ptfe_grommet_A_TPU_assembly.stl": {
+    "triangles": 18140,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 108.2
+   },
+   "BT-H22_ptfe_grommet_B_TPU_assembly.stl": {
+    "triangles": 18140,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 108.2
+   },
+   "BT-H24_post_washer_TPU_print.stl": {
+    "triangles": 4108,
+    "unpaired_or_dup_edges": 0,
+    "volume_mm3": 24.4
+   },
+   "ptfe_grommet": {
+    "port_centre": [
+     14.04,
+     203.26,
+     38.0
+    ],
+    "bore_dir_yz": [
+     0.565,
+     0.825
+    ],
+    "bore_angle_from_horizontal_deg": 55.6
+   }
+  }
+ },
+ "stl_reimport": {
+  "BT-H20G_rim_gauge_PLA_print.stl": {
+   "triangles": 10090,
+   "bad_edges": 0,
+   "genus": 1,
+   "volume_mm3": 8840.6,
+   "sha256": "4a344d8d08dcb7576b9a929bc2ac28eda67931887c206e6b424925f073812554"
+  },
+  "BT-H20_L1_trigger_hood_ABS_print.stl": {
+   "triangles": 44526,
+   "bad_edges": 0,
+   "genus": 5,
+   "volume_mm3": 15998.4,
+   "sha256": "3a72f6124546dafcd7220dc24c84e6241fd82d3a5b06a0549fe56247e18ce5ff"
+  },
+  "BT-H20_L2_trigger_hood_ABS_print.stl": {
+   "triangles": 47724,
+   "bad_edges": 0,
+   "genus": 5,
+   "volume_mm3": 16555.9,
+   "sha256": "c5d543f214e0e49e24a65903787952ea34307615b22bee4e6d3c43764f64a8bc"
+  },
+  "BT-H20_L3_trigger_hood_ABS_print.stl": {
+   "triangles": 47724,
+   "bad_edges": 0,
+   "genus": 5,
+   "volume_mm3": 16501.9,
+   "sha256": "486fcc9fac0000d0990d751956b5bacf3a2ba2a1634edc098ae4c8407ecea9a8"
+  },
+  "BT-H20_L4_trigger_hood_ABS_print.stl": {
+   "triangles": 47702,
+   "bad_edges": 0,
+   "genus": 5,
+   "volume_mm3": 16625.2,
+   "sha256": "83a7a8ff27ec7aec9a835e59780396469a6a14d44dc227d6b7a07aef6bbc2e90"
+  },
+  "BT-H21_lead_grommet_half_w1.2_TPU_print.stl": {
+   "triangles": 19622,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 191.3,
+   "sha256": "3b358df355ae1e0740a27c284ab82484206b42def28945576cd0c22491348438"
+  },
+  "BT-H21_lead_grommet_half_w1.4_TPU_print.stl": {
+   "triangles": 19958,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 187.5,
+   "sha256": "c489ca615f57c1defe400b748abb00d476c52b887f2602e6cc154505fc82a1ba"
+  },
+  "BT-H21_lead_grommet_half_w1.6_TPU_print.stl": {
+   "triangles": 20350,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 183.0,
+   "sha256": "47d427a25ff581bfc396d0088eba7be38d50b7589c96c6a6f154cff804832835"
+  },
+  "BT-H22_ptfe_grommet_A_TPU_print.stl": {
+   "triangles": 18140,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 108.2,
+   "sha256": "85421a8abaa35da46d54aa0f872f435d87929d91aaa786038cb1e8d5fdcca0a1"
+  },
+  "BT-H22_ptfe_grommet_B_TPU_print.stl": {
+   "triangles": 18140,
+   "bad_edges": 0,
+   "genus": 0,
+   "volume_mm3": 108.2,
+   "sha256": "707d879387b0fd071809a591c8d3cc9775a21a8270e86fd01574b4ac339ef173"
+  },
+  "BT-H24_post_washer_TPU_print.stl": {
+   "triangles": 4108,
+   "bad_edges": 0,
+   "genus": 1,
+   "volume_mm3": 24.4,
+   "sha256": "1fd4193a6d2c9fbc1d1333e6e9f4ff6ec062993aa086c5e43f91ed523124b6b1"
+  },
+  "BT-H20G_rim_gauge_PLA_assembly.stl": {
+   "triangles": 10090,
+   "bad_edges": 0,
+   "genus": 1,
+   "volume_mm3": 8840.6,
+   "sha256": "5d24f7fd607c0c71a21b3cf61368f297f81c15f59e9d085318b5768ee28458fe"
+  }
+ },
+ "enclosure_frame": "BTE V1.0.step holds the BoxTurtle turned 180 deg about Z through X 150, Y 120 mm; extras5.py turns its parts into the V1 frame",
+ "enclosure_comparison_mm2_0deg_8deg": {
+  "today_no_seal": [
+   139,
+   162
+  ],
+  "R4_BT-S10_0.6_plus_putty": [
+   60,
+   90
+  ],
+  "ideal_bellows_near_pivot": [
+   38,
+   38
+  ],
+  "ideal_top_cap_or_full_top_cover": [
+   38,
+   63
+  ],
+  "ideal_bottom_enclosure": [
+   0,
+   0
+  ],
+  "note": "ad-hoc R4 min-cut runs during the 2026-12-08 discussion, wire slot puttied; not regenerated by a committed script"
+ },
+ "reproducibility": "run_r5.sh from clean caches (about 21 min CPU)"
+}

@@ -15,8 +15,8 @@ from paths import BUILD as R4BUILD, REPO
 
 LANE = int(os.environ.get('R5_LANE', '1'))
 DOOR = 5 - LANE                           # lane number seen from the enclosure door, left to right
-SFX = '' if LANE == 1 else f'_L{LANE}'      # cache / output suffix (V1 lane index)
-W = (-12.0, 62.0, 166.0, 241.0)          # X0, X1, Y0, Y1
+SFX = ('' if LANE == 1 else f'_L{LANE}') + ('_ldo' if os.environ.get('TRAY_MODEL', 'ldo') == 'ldo' else '')  # cache suffix
+W = (-36.0, 66.0, 166.0, 241.0)          # X0, X1, Y0, Y1 (full lane X -30..60 plus 6 mm of each neighbour, for the LDO hood)
 RC = 0.25                                 # ceiling map pixel
 ZC = np.arange(56.95, 75.0, 0.2)          # ceiling sampling
 RO = 0.5                                  # obstacle voxel
@@ -57,6 +57,61 @@ def under_parts():
 EXTRA_CEIL = []
 ABOVE = ['tray', 'frame_left', 'frame_right', 'motor_mount', 'gearbox_cover']
 
+# ---------------------------------------------------------------- LDO injection-moulded tray (2026-12-11)
+# R5 was first cut to the printed-tray STL (tray_plain_x4). TRAY_MODEL=ldo (default) replaces it, in every lane and its
+# neighbours (90 mm pitch, lane centre X 15), with a model of the LDO moulded tray from the owner's measurements:
+#  - underside flat at Z 57 (owner: the rim seals on flat underside); no lattice, so the printed tray's floor slab at
+#    Z 63.5 is extended down to Z 57. Its only through-holes in this area (X 2.7/15/27.3, Y 183) are kept, open.
+#  - slot for the blue switch/PTFE block: 33.73 mm wide, centred on the lane; left open through the tray (the block's
+#    joints, the LED lead notch and the block-to-rail gap are all treated as leaks the hood must enclose).
+#  - no front lip/U-channel and no seam: nothing of the tray below the rail in front of the end wall (Y > 230).
+#  - end wall Y 227.5-230 (2.5 mm) up to the rail tab.
+#  - a 22 mm pocket either side of the slot, open from below: back 29.5 mm from the end wall (Y 198-227.5), 30 mm deep,
+#    with a curved ceiling rising toward the front (the leg's top surface less a 2.6 mm skin, capped at Z 87). The
+#    pockets are assumed centred in the 28.1 mm legs (3.07 mm wall bottoms each side). Closed off from the chamber.
+TRAY_MODEL = os.environ.get('TRAY_MODEL', 'ldo')
+LDO = dict(xc=15.0, pitch=90.0, slot_w=33.73, pocket_w=22.0, leg_w=28.135, front=230.0, end_wall=2.5,
+           pocket_len=29.5, pocket_depth=30.0, slab_z=63.5, skin=2.6, under=57.0,
+           inserts=[(15.0 - 26.0, 183.0), (15.0 + 26.0, 183.0)],   # M3 heat-set inserts: 47 mm from the front face, 52 c-c
+           bracket_bolt=(37.97, 196.98))                           # switch bracket bolt (printed-tray boss; photo ~33 mm)
+LDO['pocket_u'] = (LDO['slot_w'] / 2 + (LDO['leg_w'] - LDO['pocket_w']) / 2,
+                   LDO['slot_w'] / 2 + (LDO['leg_w'] + LDO['pocket_w']) / 2)          # |X - xc| range of a pocket
+LDO['pocket_y'] = (LDO['front'] - LDO['end_wall'] - LDO['pocket_len'], LDO['front'] - LDO['end_wall'])
+_LEGTOP = np.array([(196, 64.6), (204, 64.6), (208, 65.6), (212, 67.1), (216, 69.6), (220, 74.6), (224, 89.1), (230, 89.6)])
+LDO_SFX = '_ldo' if TRAY_MODEL == 'ldo' else ''
+
+
+def pocket_ceiling(y):
+    top = np.interp(y, _LEGTOP[:, 0], _LEGTOP[:, 1])
+    return np.minimum(LDO['under'] + LDO['pocket_depth'], top - LDO['skin'])
+
+
+def _printed_periodic(z, r):
+    """Printed-tray section at z, repeated at the 90 mm lane pitch over the window W."""
+    xs, ys = grid(r)
+    m1 = raster(section(P['tray'], z), -30.0, 60.0, W[2], W[3], r)[0]
+    i = np.floor(((xs + 30.0) % 90.0) / r).astype(int).clip(0, m1.shape[1] - 1)
+    return m1[:, i]
+
+
+def tray_mask(z, r):
+    """Tray solid at height z on the grid of W at pixel r (TRAY_MODEL ldo or printed)."""
+    if TRAY_MODEL != 'ldo':
+        return _printed_periodic(z, r) if z >= 56.9 else np.zeros(tuple(len(a) for a in grid(r)[::-1]), bool)
+    xs, ys = grid(r); X, Y = np.meshgrid(xs, ys)
+    if z < LDO['under']: return np.zeros(X.shape, bool)
+    m = _printed_periodic(max(z, LDO['slab_z']), r)
+    u = np.abs(((X - LDO['xc'] + 45.0) % 90.0) - 45.0)
+    m &= ~((u < LDO['slot_w'] / 2) & (Y > 189.0))                      # blue-block slot (joints treated as open)
+    m &= ~((Y > LDO['front']) & (z < 70.0))                            # no lip / U-channel below the rail
+    pk = (u > LDO['pocket_u'][0]) & (u < LDO['pocket_u'][1]) & (Y > LDO['pocket_y'][0]) & (Y < LDO['pocket_y'][1])
+    m &= ~(pk & (z < pocket_ceiling(Y)))
+    return m
+
+
+def part_mask(n, z, r):
+    return tray_mask(z, r) if n == 'tray' else raster(section(P[n], z), *W, r)[0]
+
 
 def ceiling():
     """Z of the first solid surface above Z 56.95 at each XY (tray underside, pocket ceilings,
@@ -71,7 +126,7 @@ def ceiling():
     EXTRA_CEIL = [(n, b) for n, b in under_parts() if n.startswith('skirt_mount')]
     for z in ZC[::-1]:
         s = boxmask(IDX[4]['box'], z, RC) | raster(hf.section(z), *W, RC)[0]
-        for n in ABOVE: s |= raster(section(P[n], z), *W, RC)[0]
+        for n in ABOVE: s |= part_mask(n, z, RC)
         for n, b in EXTRA_CEIL: s |= raster(b.section(z), *W, RC)[0]
         C[s] = z
     np.savez_compressed(f'ceiling{SFX}.npz', C=C); return C
@@ -122,7 +177,7 @@ def obstacles():
     arms = [rotx(P['trigger'], a) for a in ARMS]
     for k, z in enumerate(ZO):
         s = boxmask(IDX[2]['box'], z, RO) | boxmask(IDX[4]['box'], z, RO)
-        for n in ABOVE + ['retainer']: s |= raster(section(P[n], z), *W, RO)[0]
+        for n in ABOVE + ['retainer']: s |= part_mask(n, z, RO)
         for n, b in parts:
             if n in ('Feed-Trigger_Retainer v2',): continue  # = P['retainer'] (aligned STL)
             s |= raster(b.section(z), *W, RO)[0]
