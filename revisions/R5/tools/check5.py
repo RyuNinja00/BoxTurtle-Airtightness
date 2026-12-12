@@ -79,7 +79,7 @@ def main():
     fixed = S & ~Tb
     brk = ((X > 29.0) & (X < 44.5) & (Y > 188.0) & (Y < 220.0))[None] & (Z > 43.0) & (Z < 56.9)   # switch bracket + bolt
     fit = {'static_parts_excl_insert_boss_seats_mm': clearance(H, fixed & ~post),
-           'insert_boss_tops_on_tray_mm (designed contact, hard stop)': clearance(H, fixed & post),
+           'insert_boss_tops_to_tray_mm (rim height since 2026-12-12; 3x3 strip between)': clearance(H, fixed & post),
            'switch_bracket_and_bolt_mm (must not touch)': clearance(H, fixed & brk),
            'hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)': clearance(H, fixed & (Y > 237.3)[None]),
            'tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, steps 0.5 lateral)': clearance(H, fixed & ~post & (Y <= 237.3)[None] & (Z > 56.9)),
@@ -120,7 +120,8 @@ def main():
     Cvox = np.full(X.shape, 99.0)                                       # first solid above Z 56.9 per column
     for k in range(len(zs) - 1, -1, -1):
         if zs[k] > 56.9: Cvox[S[k]] = zs[k]
-    top_foam = wallfp[None] & (Z > tt[None]) & (Z <= (tt + h.FOAM)[None]) & (Z < Cvox[None]) & ~S    # strip on the wall tops only
+    fth = np.where(Y >= g.LDO['front'] + h.LATERAL, h.TONGUE_FOAM, h.FOAM)    # two stacked 3x3 strips on the tongue tops
+    top_foam = wallfp[None] & (Z > tt[None]) & (Z <= (tt + fth)[None]) & (Z < Cvox[None]) & ~S    # strip on the wall tops only
     # 3x1 EPDM on the vertical step faces: within 1 mm sideways of the hood or of the top strip, above the local wall top,
     # inside the wall footprint (the strip runs up the step face to the pocket ceiling)
     d2 = np.array([ndimage.distance_transform_edt(~(H[k] | top_foam[k]), sampling=R) for k in range(len(zs))])
