@@ -93,6 +93,15 @@ def main():
         if any(raster(section(Ta, z), *g.W, R)[0][H[k]].any() for k, z in enumerate(zs) if z < 70.5):
             touch = float(a); break
     fit['trigger_angle_first_touching_hood_deg'] = touch
+    # TPU grommet lips (0.7 mm proud of the port, Z 39-39.8) to the nearest wall or boss rising above them
+    rg = 0.1; Xg, Yg = np.meshgrid(np.arange(g.W[0], g.W[1], rg) + rg / 2, np.arange(g.W[2], g.W[3], rg) + rg / 2)
+    ii = np.clip(np.round((Xg[0] - xs[0]) / R).astype(int), 0, len(xs) - 1); jj = np.clip(np.round((Yg[:, 0] - ys[0]) / R).astype(int), 0, len(ys) - 1)
+    up = np.nan_to_num(t[np.ix_(jj, ii)], nan=0) > h.Z_FLOOR + 0.9
+    dg = ndimage.distance_transform_edt(~up, sampling=rg)
+    def lip(cx, cy, ax, ay): return ((Xg - cx) / (ax + 0.7)) ** 2 + ((Yg - cy) / (ay + 0.7)) ** 2 <= 1
+    tp = h.tube_floor_point()
+    fit['BT-H21_lead_grommet_lip_to_wall_or_boss_mm'] = round(float(dg[lip(*h.WIRE_PORT['c'], h.WIRE_PORT['ax'], h.WIRE_PORT['ay'])].min()), 2)
+    fit['BT-H22_ptfe_grommet_lip_to_wall_or_boss_mm'] = round(float(dg[lip(tp[0], tp[1], h.TUBE_PORT['ax'], h.TUBE_PORT['ay'])].min()), 2)
     out['fit'] = fit
     print(json.dumps(fit, indent=1), flush=True)
     # ---------------- rim landing on the LDO underside

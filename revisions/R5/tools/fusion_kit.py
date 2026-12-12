@@ -30,8 +30,9 @@ def rim_strip(sfx):
     d = np.load(f'hood_hf_0.5{sfx}.npz'); xs, ys, t = d['xs'], d['ys'], d['t']
     wall = ~np.isnan(t) & (t > h.Z_FLOOR + 0.5) & (t < 69)
     X, Y = np.meshgrid(xs, ys)
-    for cx, cy in h.INSERTS: wall &= np.hypot(X - cx, Y - cy) > h.BOSS['r'] + 0.3    # boss tops bear on the tray, no strip
-    b = np.where(wall, t, np.nan); tt = np.where(wall, t + h.GAP, np.nan)
+    # (since 2026-12-12 the bosses are part of the rear wall at rim height, and the strip runs over them)
+    gap = np.where(Y >= h.L['front'] + h.LATERAL, h.GAP + h.TONGUE_DROP, h.GAP)    # tongue tops: two stacked strips
+    b = np.where(wall, t, np.nan); tt = np.where(wall, t + gap, np.nan)
     return h.mesh(xs, ys, b, tt)
 
 
