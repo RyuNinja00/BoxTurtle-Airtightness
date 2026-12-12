@@ -79,7 +79,7 @@ def main():
     fixed = S & ~Tb
     brk = ((X > 29.0) & (X < 44.5) & (Y > 188.0) & (Y < 220.0))[None] & (Z > 43.0) & (Z < 56.9)   # switch bracket + bolt
     fit = {'static_parts_excl_insert_boss_seats_mm': clearance(H, fixed & ~post),
-           'insert_boss_tops_on_tray_mm (designed contact, hard stop)': clearance(H, fixed & post),
+           'insert_boss_tops_to_tray_mm (rim height since 2026-12-12; 3x3 strip between)': clearance(H, fixed & post),
            'switch_bracket_and_bolt_mm (must not touch)': clearance(H, fixed & brk),
            'hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)': clearance(H, fixed & (Y > 237.3)[None]),
            'tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, steps 0.5 lateral)': clearance(H, fixed & ~post & (Y <= 237.3)[None] & (Z > 56.9)),

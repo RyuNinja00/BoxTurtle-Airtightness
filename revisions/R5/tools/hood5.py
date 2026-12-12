@@ -26,7 +26,9 @@ WALL = 2.4
 _SIDE = (L['pocket_u'][1] + 45.0) / 2               # centre of the outer leg-wall bottom (|X - xc|)
 _XC = L['xc'] + L['pocket_shift']                   # outline centre: follows the legs (owner's gauge: 1.5 mm -X), not the slot
 XO = (_XC - _SIDE - WALL / 2, _XC + _SIDE + WALL / 2)   # outer X: side walls centred on the outer lands
-YO = (174.0, 236.0)          # outer Y: rear wall behind the inserts and the tray through-holes; front 1.5 mm off Hex_Front
+YO = (180.85, 236.0)         # outer Y: rear wall centred on the cross-rib (Y 180.9-183.2) under the inserts; front 1.5 mm off Hex_Front
+# (2026-12-12, owner: the rib is flat right across the lane, so no towers. The three tray holes on it are partly behind the
+# wall; the owner tapes their uncovered parts)
 # (moved back 1 mm on 2026-12-12 at the owner's request, clear of the skirt bracket on the extrusion)
 Z_BOT = 37.0                 # floor underside (print bed face)
 Z_FLOOR = 39.0               # floor top: trigger lowest 41.2 (0 deg), switch hinge 43.4, bracket 44.0
@@ -42,14 +44,18 @@ TONGUE_FOAM = 6.0            # the front skirt bracket; two 3x3 strips stacked o
 OPEN_MIN = 1.0               # narrowest step the rim top may form
 UNDER = L['under']           # flat LDO underside
 INSERTS = [tuple(c) for c in L['inserts']]
-BOSS = dict(r=4.5, clr=1.7, cbore=3.1, z_cb=42.0, z_top=UNDER, web=6.0)   # web: rib to the rear wall, top at the rim height   # M3x20 SHCS from below: head in the counterbore, 15 mm
+BOSS = dict(r=4.5, clr=1.7, cbore=3.1, z_cb=42.0, z_top=UNDER - GAP, web=6.0)   # since the rear wall sits on the rib, the bosses
+# are part of it: their tops are at rim height and the 3x3 strip runs over them (the screws clamp through it; no hard stop)   # web: rib to the rear wall, top at the rim height   # M3x20 SHCS from below: head in the counterbore, 15 mm
 # through the boss, 5 mm into the insert; the boss top bears on the tray (hard stop that sets the 1.8 mm gasket gap)
 # Front tongue: only the slot needs closing in front of the tray (the end wall is solid and the pockets are closed), so the
 # tall front wall to the rail spans just the slot, with its side walls on the end-wall bottom either side of the slot.
 # Elsewhere the outline closes along the 2.5 mm end-wall bottom (Y 227.5-230). This also keeps the end lanes clear of the
 # enclosure's side skirt mounts, which fill the front corners (X < -19.4 on L4) below the rail.
 TONGUE_X = (L['xc'] - L['slot_w'] / 2 - 0.2 - WALL, L['xc'] + L['slot_w'] / 2 + 0.2 + WALL)
-OUTLINE = [(XO[0], YO[0]), (XO[1], YO[0]), (XO[1], L['front']), (TONGUE_X[1], L['front']), (TONGUE_X[1], YO[1]),
+# Rear jog (2026-12-12, owner): behind the three tray holes on the rib, the solid bar runs back to Y 177.1, so the rear wall
+# steps back over it and encloses the holes. Outer edge follows the bar's tapered sides (upstream tray geometry).
+REAR_JOG = [(-2.55, YO[0]), (-0.45, 177.15), (31.3, 177.15), (32.3, 178.75), (35.8, 179.05), (35.8, YO[0])]
+OUTLINE = [(XO[0], YO[0])] + REAR_JOG + [(XO[1], YO[0]), (XO[1], L['front']), (TONGUE_X[1], L['front']), (TONGUE_X[1], YO[1]),
            (TONGUE_X[0], YO[1]), (TONGUE_X[0], L['front']), (XO[0], L['front'])]
 OUTLINES = {}                # per-V1-lane outline overrides (none for the LDO cut; see README for L1)
 TUBE_PORT = dict(ax=3.2, ay=5.0)          # floor port for the PTFE (ellipse semi-axes), centred on the CAD tube at the floor;

@@ -30,14 +30,19 @@ Changes from the owner's photo:
 - **Tongue front wall back 1 mm** (outer face Y 236, 1.5 mm off the panel), clear of the blue skirt bracket on the extrusion. That leaves no room for a front-face strip, so it's dropped (the trace sealed without it before and still does). Where the tongue front wall crosses the end of the centre skirt mount (L2 at X ≈ 8.5, L3 at X ≈ 21.8), the mount's chamfered top edge leaves the same sliver channel along the rail. The front-face strip used to close it against the panel; now a second 3×1 piece closes it, pressed into the mount-end/rail corner over the front wall.
 - **Arm margin:** the arm first touches at 10.25° (11.5° before); its travel is 0–7° (2.38 mm clear).
 - **Tongue 3 mm lower (later on 2026-12-12):** the tall tongue walls in front of the tray hit the front skirt bracket, so they now stop 3 mm lower: top Z 65.2, or 63.2 under the centre mount on L2/L3. Their tops get **two 3×3 strips stacked** (6 mm), which bridge the 4.8 mm to the rail at about 20 % compression. A single strip would leave a 1.8 mm gap. The hoods are now 28.2 mm tall, the gauge 23.2 mm. All four lanes are re-checked: sealed at 0° and 7°, with clearances unchanged.
-- **Rear-wall towers:** the rear wall (Y 174–176.4) lands on ribs over only about 20 % of its length in the printed-tray cross-hatch, which the owner's old gauge showed matches the real tray. Behind Y 177.5 the tray model now uses that lattice (`LDO['lattice_y']`), and the rear wall's rim follows it.
+- **Rear wall onto the cross-rib, no towers (later on 2026-12-12, owner's photo):** the rear wall now sits on the cross-rib (Y 180.9–183.2), which is flat right across the lane, instead of crossing the lattice at Y 174. The towers are gone.
+  - Behind the three tray holes on the rib, the solid bar runs back to Y 177.1, so the wall jogs back over it (outer edge Y 177.15 there, following the bar's tapered sides) and encloses all three holes.
+  - Behind the middle hole the bar is only 2.6 mm deep: the 2.4 mm wall fits with about 0.17 mm to spare, and the 3 mm strip overhangs about 0.2 mm each side.
+  - The screw inserts are on the rib, so the bosses are part of the wall. Their tops are at rim height and the 3×3 strip runs over them; the M3x20s clamp through it, with no hard stop, so tighten snug only.
+  - The hood is now 89.3 × 59 × 28.2 mm, 19.9 cm³; the gauge is 9.1 cm³. All four lanes are re-checked: sealed at 0° and 7°, with clearances unchanged.
+- **Rear-wall towers (superseded the same day by the rib seat above):** the rear wall (Y 174–176.4) lands on ribs over only about 20 % of its length in the printed-tray cross-hatch, which the owner's old gauge showed matches the real tray. Behind Y 177.5 the tray model now uses that lattice (`LDO['lattice_y']`), and the rear wall's rim follows it.
   - Towers rise into each cell the wall crosses, 0.5 mm off the ribs, at most 6 mm above the flat rim (top Z 61.2).
   - They follow the tray alone, so the V1-CAD AFC board doesn't pull L1's wall down.
   - 3×1 EPDM goes on the tower faces. The trace opens without those strips.
   - The rest of the outline stays flat: the side walls and end-wall segments sit on flat walls, as the owner's photo shows. The bracket-side rear corner is left flat on the strength of that photo, although the lattice suggests cells there; check it with the gauge.
 
 ### What changed on the hood (BT-H20, all lanes)
-- **Outline:** 89.3 × 62 × 28.2 mm, 23.4–23.5 cm³ (about 25 g ABS).
+- **Outline:** 89.3 × 59 × 28.2 mm, 19.9 cm³ (about 25 g ABS).
   - **Spans both pockets.** The bracket hangs under the right pocket, so no wall can cross that open pocket mouth. The pockets become part of the hood volume, which is fine because they're closed to the chamber.
   - **Side walls** (2.4 mm) are centred on the outer pocket-wall bottoms, X −31.17…−28.77 and 55.77…58.17 (after the 2026-12-12 shift). That leaves 0.65 mm to the next lane's hood.
   - **Rear wall** at Y 174.0–176.4, behind the inserts and the tray through-holes.
@@ -81,7 +86,7 @@ Clearances are in mm. "Hood only" and "+ EPDM" stay open through the screw holes
 - **Lattice bosses:** the LDO boss positions aren't measured. As a stand-in, the check lists the printed tray's 4.5–7 mm boss holes the strip would cross. They are (6.8, 174.5) under the rear rim, and (−24.7, 178.2) and (54.7, 182.1 / 212.1) at the side walls. On the flat LDO underside these may not exist. **Check them with the gauge.**
 
 ### Gauge and next physical checks
-- **Gauge:** BT-H20G (PLA, 89 × 62 × 23.2 mm, 11.4 cm³, rear-wall towers and the lowered tongue included): the wall band and both insert bosses above Z 42, with the bosses webbed to the rear wall. The current file includes the 2026-12-12 adjustment; reprint it to confirm the shifted walls and the rear wall. Screw it up into the two inserts under L4 (2 × M3x20). It should pull up flat with an even 1.8 mm gap all round and no contact with the bracket.
+- **Gauge:** BT-H20G (PLA, 89 × 59 × 23.2 mm, 9.1 cm³: rear wall on the cross-rib with the jog around the three holes, lowered tongue): the wall band and both insert bosses above Z 42, with the bosses webbed to the rear wall. The current file includes the 2026-12-12 adjustment; reprint it to confirm the shifted walls and the rear wall. Screw it up into the two inserts under L4 (2 × M3x20). It should pull up flat with an even 1.8 mm gap all round and no contact with the bracket.
   - The strip must land on flat underside everywhere, with no boss holes under it.
   - The side walls must sit on the pocket wall bottoms.
   - The tongue walls must sit beside the slot on the end wall.
