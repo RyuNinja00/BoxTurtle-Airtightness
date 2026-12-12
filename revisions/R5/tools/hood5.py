@@ -36,6 +36,9 @@ FRONT_FOAM = 0.0             # no front-face strip: the gap to the panel is 1.5 
 RAIL_UNDERSIDE = 70.0
 LATERAL = 0.5                # the tall front-corner steps stay 0.5 mm off the tray end wall: room for 3x1 EPDM on the step face
 STEP_FOAM = 1.0              # 3 mm wide x 1 mm EPDM on the vertical step faces (about 40 % compression)
+TONGUE_DROP = 3.0            # 2026-12-12, owner: the tall tongue walls (in front of the tray) come 3 mm lower, clear of
+TONGUE_FOAM = 6.0            # the front skirt bracket; two 3x3 strips stacked on those tops bridge the 4.8 mm to the rail
+                             # (20 % compression)
 OPEN_MIN = 1.0               # narrowest step the rim top may form
 UNDER = L['under']           # flat LDO underside
 INSERTS = [tuple(c) for c in L['inserts']]
@@ -148,6 +151,8 @@ def build(r):
     Cw = np.where(wall, Cl, -1e3)
     top = ndimage.grey_opening(Cw, size=(k, k))
     t[wall] = top[wall] - GAP; b[wall] = Z_BOT
+    tall = wall & (Y >= L['front'] + LATERAL)            # the tongue walls in front of the tray, up toward the rail
+    t[tall] -= TONGUE_DROP
     # floor
     b[inner] = Z_BOT; t[inner] = Z_FLOOR
     # tube port and wire port

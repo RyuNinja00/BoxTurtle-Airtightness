@@ -120,7 +120,8 @@ def main():
     Cvox = np.full(X.shape, 99.0)                                       # first solid above Z 56.9 per column
     for k in range(len(zs) - 1, -1, -1):
         if zs[k] > 56.9: Cvox[S[k]] = zs[k]
-    top_foam = wallfp[None] & (Z > tt[None]) & (Z <= (tt + h.FOAM)[None]) & (Z < Cvox[None]) & ~S    # strip on the wall tops only
+    fth = np.where(Y >= g.LDO['front'] + h.LATERAL, h.TONGUE_FOAM, h.FOAM)    # two stacked 3x3 strips on the tongue tops
+    top_foam = wallfp[None] & (Z > tt[None]) & (Z <= (tt + fth)[None]) & (Z < Cvox[None]) & ~S    # strip on the wall tops only
     # 3x1 EPDM on the vertical step faces: within 1 mm sideways of the hood or of the top strip, above the local wall top,
     # inside the wall footprint (the strip runs up the step face to the pocket ceiling)
     d2 = np.array([ndimage.distance_transform_edt(~(H[k] | top_foam[k]), sampling=R) for k in range(len(zs))])
