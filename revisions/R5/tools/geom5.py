@@ -49,6 +49,10 @@ def under_parts():
     EX = pickle.load(open(str(R4BUILD / 'extra_faces.pkl'), 'rb'))
     extra = []
     for src in ('v1', 'bte'):
+        # 2026-12-12: the owner is moving the AFC-Lite board out from under L1 (V1 lane 4). Every V1 extra in that lane is
+        # part of the board (board, PCBs, TMC2209s, headers, components, its mounting screw), so AFC_MOVED=1 (default)
+        # leaves them out; AFC_MOVED=0 checks against the board where the V1 CAD puts it.
+        if src == 'v1' and LANE == 4 and os.environ.get('AFC_MOVED', '1') == '1': continue
         if os.path.exists(f'lane_extras_{src}.pkl'):
             extra += pickle.load(open(f'lane_extras_{src}.pkl', 'rb')).get(LANE, [])
     return [(n, FB(f)) for n, f in UF + EX + extra]
