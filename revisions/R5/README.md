@@ -22,13 +22,26 @@ Lane-local R2 coordinates (V1 lane 1, lane centre X 15, front face Y 230, unders
 | Heat-set inserts | Owner, measured: 47 mm from the end wall, 52 mm c-c; assumed symmetric | X −11 and 41, Y 183. The 47 mm is taken from the front face, the same datum as the bracket bolt's 33 mm |
 | Switch bracket and bolt | Owner photo (~33 mm back); CAD retainer | The V1 CAD retainer and its M3x8 + washer, bolt at (38.0, 197.0), 33 mm from the front face. Untouched |
 
+### Owner's gauge test and adjustment (2026-12-12)
+**Physically tested (gauge only, under one lane):** the 2026-12-12 gauge screws into the two tray inserts and the holes line up. That confirms the insert positions, including the 47 mm measured from the front face. The side walls and both end-wall segments sit on flat tray walls (owner photo). The rear wall wasn't marked in the photo. The owner's earlier print of the printed-tray-cut gauge also fitted: its towers went into the cross-hatch, so the underside does have that lattice.
+
+Changes from the owner's photo:
+- **Outer outline moved 1.5 mm −X:** the rear wall, both side walls and the end-wall segments, so both side walls sit inside the tray's outer bounds. The bosses, webs and tongue haven't moved. The tray model moves the pockets with it (`LDO['pocket_shift']`), since the legs evidently aren't centred on the slot.
+- **Tongue front wall back 1 mm** (outer face Y 236, 1.5 mm off the panel), clear of the blue skirt bracket on the extrusion. That leaves no room for a front-face strip, so it's dropped (the trace sealed without it before and still does). Where the tongue front wall crosses the end of the centre skirt mount (L2 at X ≈ 8.5, L3 at X ≈ 21.8), the mount's chamfered top edge leaves the same sliver channel along the rail. The front-face strip used to close it against the panel; now a second 3×1 piece closes it, pressed into the mount-end/rail corner over the front wall.
+- **Arm margin:** the arm first touches at 10.25° (11.5° before); its travel is 0–7° (2.38 mm clear).
+- **Rear-wall towers:** the rear wall (Y 174–176.4) lands on ribs over only about 20 % of its length in the printed-tray cross-hatch, which the owner's old gauge showed matches the real tray. Behind Y 177.5 the tray model now uses that lattice (`LDO['lattice_y']`), and the rear wall's rim follows it.
+  - Towers rise into each cell the wall crosses, 0.5 mm off the ribs, at most 6 mm above the flat rim (top Z 61.2).
+  - They follow the tray alone, so the V1-CAD AFC board doesn't pull L1's wall down.
+  - 3×1 EPDM goes on the tower faces. The trace opens without those strips.
+  - The rest of the outline stays flat: the side walls and end-wall segments sit on flat walls, as the owner's photo shows. The bracket-side rear corner is left flat on the strength of that photo, although the lattice suggests cells there; check it with the gauge.
+
 ### What changed on the hood (BT-H20, all lanes)
-- **Outline:** 89.3 × 63 × 31.2 mm, 23.3–23.4 cm³ (about 25 g ABS).
+- **Outline:** 89.3 × 62 × 31.2 mm, 23.1–23.2 cm³ (about 25 g ABS).
   - **Spans both pockets.** The bracket hangs under the right pocket, so no wall can cross that open pocket mouth. The pockets become part of the hood volume, which is fine because they're closed to the chamber.
-  - **Side walls** (2.4 mm) are centred on the outer pocket-wall bottoms, X −29.67…−27.27 and 57.27…59.67. That leaves 0.65 mm to the next lane's hood.
+  - **Side walls** (2.4 mm) are centred on the outer pocket-wall bottoms, X −31.17…−28.77 and 55.77…58.17 (after the 2026-12-12 shift). That leaves 0.65 mm to the next lane's hood.
   - **Rear wall** at Y 174.0–176.4, behind the inserts and the tray through-holes.
   - **Front:** along the 2.5 mm end-wall bottom either side of the slot.
-- **Rim:** every wall top under the tray is flat at Z 55.2 (1.8 mm below the underside, so the 3×3 EPDM is at 40 %). There are no towers. All 7880 rim pixels land on solid flat underside, and the nearest opening is 0.62 mm from the strip.
+- **Rim:** every wall top under the tray in front of Y 177.5 is flat at Z 55.2 (1.8 mm below the underside, so the 3×3 EPDM is at 40 %). No towers there (the rear wall has towers since 2026-12-12, see above). All 7880 rim pixels land on solid flat underside, and the nearest opening is 0.62 mm from the strip.
 - **Front tongue:** the tall front wall now spans only the slot (X −4.27…34.27). Its side walls sit on the end-wall bottom beside the slot and rise to the rail in front of it. The front wall is 0.5 mm off the panel.
   - Outside the slot the front gap doesn't reach the chamber (solid end wall, closed pockets), so it doesn't need closing.
   - This also keeps the end lanes clear of the enclosure's side skirt mounts, which fill the front corners below the rail.
@@ -43,8 +56,8 @@ Lane-local R2 coordinates (V1 lane 1, lane centre X 15, front face Y 230, unders
 | Lane | V1 lane | Hood | Extra |
 |---|---|---|---|
 | L1 | 4 | Same as L4 | **Clashes with the AFC-Lite board where the V1 CAD puts it** (board, PCB, TMC2209s and header at X 28.6–56.9, Y 174–197.6, Z 37–55). In that position the bracket can't be enclosed without touching it. Don't fit L1 until the board's real position is confirmed (the owner's photo shows it elsewhere) |
-| L2 | 3 | Tongue top lowered 2 mm (66.2) under the centre skirt mount, left half | 3×1 EPDM piece (about 3.5 mm) pressed into the mount-to-rail corner over the left tongue wall |
-| L3 | 2 | Same, right half | Same piece, over the right tongue wall |
+| L2 | 3 | Tongue top lowered 2 mm (66.2) under the centre skirt mount, left half | Two 3×1 EPDM pieces (about 3.5 mm): one at the mount end over the front wall (X ≈ 8.5), and one pressed into the mount-to-rail corner over the left tongue wall |
+| L3 | 2 | Same, right half | Same two pieces: the mount end over the front wall (X ≈ 21.8) and the right tongue wall |
 | L4 | 1 | Standard | None. The rim gauge BT-H20G is cut for this lane |
 
 The mount piece closes a sliver channel (about 0.25 mm) that the mount's chamfered top-rear edge leaves along the rail underside. No hood wall can reach it. Without the piece, L2/L3 trace open there.
@@ -55,11 +68,11 @@ The mount piece closes a sliver channel (about 0.25 mm) that the mount's chamfer
 | Leak, full kit, 0° and 7° | sealed | sealed | sealed | sealed |
 | Without the 3×1 step-face strips | open (tongue corner at the end wall) | open | open | open |
 | Without the front-face 3×1 | sealed | sealed | sealed | sealed |
-| Static parts (excl. boss seats) | **0.0: AFC board** | 0.49 | 0.49 | 0.49 |
+| Static parts (excl. boss seats) | **0.0: AFC board** | 0.49 | 0.49 | 0.38 (tray just outside the boss seats) |
 | Switch bracket and bolt | (board in the box) | 1.12 | 1.12 | 1.12 |
-| Trigger 0° / 7° / swept 0–10° | 2.38 / 2.38 / 1.12 | same | same | same |
+| Trigger 0° / 7° / swept 0–10° | 2.38 / 2.38 / 0.12 | same | same | same |
 | PTFE (CAD route) | 1.02 | 1.02 | 1.02 | 1.02 |
-| First trigger angle touching the hood | 11.5° | 11.5° | 11.5° | 11.5° |
+| First trigger angle touching the hood | 10.25° | 10.25° | 10.25° | 10.25° |
 
 Clearances are in mm. "Hood only" and "+ EPDM" stay open through the screw holes, which the M3x20s close. Every STL reimports watertight (`validation.json`).
 
@@ -67,13 +80,12 @@ Clearances are in mm. "Hood only" and "+ EPDM" stay open through the screw holes
 - **Lattice bosses:** the LDO boss positions aren't measured. As a stand-in, the check lists the printed tray's 4.5–7 mm boss holes the strip would cross. They are (6.8, 174.5) under the rear rim, and (−24.7, 178.2) and (54.7, 182.1 / 212.1) at the side walls. On the flat LDO underside these may not exist. **Check them with the gauge.**
 
 ### Gauge and next physical checks
-- **Gauge:** print BT-H20G (PLA, 89 × 63 × 26.2 mm, 11.2 cm³): the wall band and both insert bosses above Z 42, with the bosses webbed to the rear wall. **The 2026-12-11 gauge file had the bosses as loose tubes (not joined to the walls); reprint from the 2026-12-12 file.** Screw it up into the two inserts under L4 (2 × M3x20). It should pull up flat with an even 1.8 mm gap all round and no contact with the bracket.
+- **Gauge:** BT-H20G (PLA, 89 × 62 × 26.2 mm, 11.6 cm³, rear-wall towers included): the wall band and both insert bosses above Z 42, with the bosses webbed to the rear wall. The current file includes the 2026-12-12 adjustment; reprint it to confirm the shifted walls and the rear wall. Screw it up into the two inserts under L4 (2 × M3x20). It should pull up flat with an even 1.8 mm gap all round and no contact with the bracket.
   - The strip must land on flat underside everywhere, with no boss holes under it.
   - The side walls must sit on the pocket wall bottoms.
   - The tongue walls must sit beside the slot on the end wall.
 - **Measurements that would firm up the model:**
-  - pocket position across the leg (the outer wall bottoms are assumed 3.07 mm);
-  - whether the 47 mm insert distance is from the front face (assumed) or the inside of the end wall (that would move the inserts 2.5 mm back);
+  - whether the rear wall (Y 174–176.4) sits on a continuous flat rib, or crosses lattice cells;
   - boss positions in the strip Y 172–178 and along the side walls;
   - the AFC board's position under L1.
 

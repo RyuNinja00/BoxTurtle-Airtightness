@@ -98,6 +98,7 @@ def main():
     # ---------------- rim landing on the LDO underside
     under_t = (~np.isnan(t)) & (t > h.Z_FLOOR + 0.5) & (Y < g.LDO['front'])
     under_t &= np.abs(t - (h.UNDER - h.GAP)) < 0.01                          # rim tops under the tray (not the bosses)
+    under_t &= Y >= g.LDO['lattice_y'] + h.LATERAL                          # the rear wall's towers are checked by the leak trace
     tm = g.tray_mask(h.UNDER + 0.1, R); opening = ~tm & (Y < g.LDO['front'])
     dop = ndimage.distance_transform_edt(~opening, sampling=R)
     land = dict(rim_pixels=int(under_t.sum()), on_solid_underside=int((under_t & tm).sum()),
@@ -126,7 +127,7 @@ def main():
     step_foam = wallfp[None] & (Z > tt[None]) & (d2 <= h.STEP_FOAM + R / 2) & (Z < Cvox[None]) & ~S
     foam = top_foam | step_foam
     fx = (X > h.TONGUE_X[0]) & (X < h.TONGUE_X[1])
-    ffoam = (fx & (Y > h.YO[1]) & (Y < 237.5))[None] & (Z >= h.Z_BOT) & (Z <= h.RAIL_UNDERSIDE)
+    ffoam = (fx & (Y > h.YO[1]) & (Y < h.YO[1] + h.FRONT_FOAM))[None] & (Z >= h.Z_BOT) & (Z <= h.RAIL_UNDERSIDE)
     holes = ndimage.binary_fill_holes(~np.isnan(t)) & np.isnan(t)
     fl = (Z >= h.Z_BOT - 0.25) & (Z <= h.Z_FLOOR + 0.25)
     scr = np.zeros(X.shape, bool)

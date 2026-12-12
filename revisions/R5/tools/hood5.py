@@ -24,13 +24,15 @@ import geom5 as g
 L = g.LDO
 WALL = 2.4
 _SIDE = (L['pocket_u'][1] + 45.0) / 2               # centre of the outer leg-wall bottom (|X - xc|)
-XO = (L['xc'] - _SIDE - WALL / 2, L['xc'] + _SIDE + WALL / 2)   # outer X: side walls centred on the outer lands
-YO = (174.0, 237.0)          # outer Y: rear wall behind the inserts and the tray through-holes; front 0.5 mm off Hex_Front
+_XC = L['xc'] + L['pocket_shift']                   # outline centre: follows the legs (owner's gauge: 1.5 mm -X), not the slot
+XO = (_XC - _SIDE - WALL / 2, _XC + _SIDE + WALL / 2)   # outer X: side walls centred on the outer lands
+YO = (174.0, 236.0)          # outer Y: rear wall behind the inserts and the tray through-holes; front 1.5 mm off Hex_Front
+# (moved back 1 mm on 2026-12-12 at the owner's request, clear of the skirt bracket on the extrusion)
 Z_BOT = 37.0                 # floor underside (print bed face)
 Z_FLOOR = 39.0               # floor top: trigger lowest 41.2 (0 deg), switch hinge 43.4, bracket 44.0
 GAP = 1.8                    # rim top sits this far below the tray: 3x3 mm EPDM sponge strip at 40 % compression
 FOAM = 3.0                   # rim strip thickness (3 mm wide x 3 mm EPDM), on wall tops
-FRONT_FOAM = 1.0             # 3x1 mm EPDM strips on the front face, into the 0.5 mm gap to the panel
+FRONT_FOAM = 0.0             # no front-face strip: the gap to the panel is 1.5 mm since 2026-12-12 (the trace seals without it)
 RAIL_UNDERSIDE = 70.0
 LATERAL = 0.5                # the tall front-corner steps stay 0.5 mm off the tray end wall: room for 3x1 EPDM on the step face
 STEP_FOAM = 1.0              # 3 mm wide x 1 mm EPDM on the vertical step faces (about 40 % compression)
@@ -73,6 +75,16 @@ def _mount_patches():
         if (m & (X > x0) & (X < x1) & (Y > 233.0) & (Y < 234.0)).any():
             out[f'mount_rail_corner_{side}'] = (x0 - 0.5, x1 + 0.5, 232.75, 234.25, 68.5, 70.0)
             EPDM_KIND[f'mount_rail_corner_{side}'] = '3x1 piece, about 3.5 mm long, pressed into the mount-to-rail corner over the tongue wall'
+    # where the tongue front wall crosses the end of a mount (2026-12-12: the front wall is 1.5 mm off the panel now, so
+    # no front-face strip closes that end of the sliver)
+    m = np.zeros(X.shape, bool)
+    for b in mounts: m |= raster(b.section(69.5), *g.W, 0.25)[0]
+    j = int(np.argmin(np.abs(ys - (YO[1] - WALL / 2))))
+    row = m[j]; inx = (xs > TONGUE_X[0]) & (xs < TONGUE_X[1])
+    for i in np.nonzero(inx[1:] & inx[:-1] & (row[1:] != row[:-1]))[0]:
+        xe = float(xs[i] + 0.125)
+        out[f'mount_end_front_{xe:.0f}'] = (xe - 1.75, xe + 1.75, YO[1] - WALL - 0.5, YO[1] + 0.5, 68.5, 70.0)
+        EPDM_KIND[f'mount_end_front_{xe:.0f}'] = '3x1 piece, about 3.5 mm long, pressed into the corner of the mount end and the rail, over the tongue front wall'
     return out
 
 
@@ -107,7 +119,7 @@ def ceiling_at(r):
 def build(r):
     """Return xs, ys, b, t (NaN where empty) and labelled regions for reporting."""
     xs, ys = g.grid(r); X, Y = np.meshgrid(xs, ys)
-    C = ceiling_at(r)
+    C = ceiling_at(r); C_tray = C.copy()
     # anything below the tray that a wall passes under is its ceiling too
     O = g.obstacles(); F = O['fixed']; zc = g.ZO
     low = np.full(X.shape, 99.0)
@@ -126,8 +138,13 @@ def build(r):
     k = 2 * int(round(OPEN_MIN / 2 / r)) + 1
     kl = 2 * int(round(LATERAL / r)) + 1                 # keep towers LATERAL mm off pocket walls (print tolerance)
     Cl = ndimage.grey_erosion(np.minimum(C, RAIL_UNDERSIDE), size=(kl, kl))
-    under = Y < L['front'] + LATERAL                      # under the tray: the rim lands on the flat underside, no towers
+    under = (Y < L['front'] + LATERAL) & (Y >= L['lattice_y'] + LATERAL)   # flat underside: rim flat, no towers
+    # the rear wall (Y < lattice_y) follows the cross-hatch: towers rise into the cells it crosses, 0.5 mm off the ribs
     Cl = np.where(under, UNDER, Cl)
+    # the towers follow the tray alone (the V1-CAD AFC board under L1 would otherwise pull L1's rear wall down; L1 is
+    # meant to be L4's shape until the board's real position is known)
+    rear = Y < L['lattice_y'] + LATERAL
+    Cl = np.where(rear, ndimage.grey_erosion(np.minimum(C_tray, RAIL_UNDERSIDE), size=(kl, kl)), Cl)
     Cw = np.where(wall, Cl, -1e3)
     top = ndimage.grey_opening(Cw, size=(k, k))
     t[wall] = top[wall] - GAP; b[wall] = Z_BOT
