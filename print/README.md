@@ -6,7 +6,7 @@ This folder has everything you need to print and fit the R5 hoods (BT-H20) on a 
 >
 > **L1:** move the AFC-Lite board out from under L1 before fitting its hood (in the V1 CAD the board sits inside the hood's footprint). With the board moved, L1 checks the same as L4.
 
-Design details, measurements and the leak analysis are in [revisions/R5/README.md](../revisions/R5/README.md#ldo-re-cut-2026-12-11-current).
+Design details, measurements and the leak analysis are in [revisions/R5/README.md](../revisions/R5/README.md#current-design-ldo-moulded-tray-2026-12-12).
 
 ## What's in this folder
 
