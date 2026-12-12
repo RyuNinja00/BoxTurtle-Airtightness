@@ -3,14 +3,14 @@ Current R5 and R4 parts first, then the historical R2+R3 list. **Nothing has bee
 
 | Part | Status | Per lane / system |
 |---|---|---|
-| **BT-H20G R5 rim gauge, PLA** (LDO cut, 2026-12-12 adjusted file: wall band + insert bosses webbed to the rear wall, 11.1 cm³) | **Print first**: screw it into L4's inserts to check the rim on the real LDO tray ([R5](../revisions/R5/README.md#ldo-re-cut-2026-12-11-current)) | 1 (one lane) |
-| **BT-H20 R5 lane trigger hoods L1–L4, ABS/ASA** (LDO cut; one per lane, door view left to right; 89.3 × 62 × 31.2 mm, 23.1–23.2 cm³; L1 blocked by the AFC board as placed in the V1 CAD) | Modeled and CAD-checked per lane; print after the gauge fits | 1 of each |
+| **BT-H20G R5 rim gauge, PLA** (LDO cut, 2026-12-12 adjusted file: wall band with rear-wall towers + insert bosses webbed to the rear wall, 11.6 cm³) | **Print first**: screw it into L4's inserts to check the rim on the real LDO tray ([R5](../revisions/R5/README.md#ldo-re-cut-2026-12-11-current)) | 1 (one lane) |
+| **BT-H20 R5 lane trigger hoods L1–L4, ABS/ASA** (LDO cut; one per lane, door view left to right; 89.3 × 62 × 31.2 mm, 23.7 cm³; L1 blocked by the AFC board as placed in the V1 CAD) | Modeled and CAD-checked per lane; print after the gauge fits | 1 of each |
 | **BT-H21 R5 lead grommet half, TPU** (5 channels; 1.2 / 1.4 / 1.6 mm wire sizes) | Modeled; pick the size from the wire OD | 2 / 8 |
 | **BT-H22 R5 PTFE grommet halves A + B, TPU** (3.9 mm bore) | Modeled | 1 pair / 4 pairs |
 | ~~BT-H24 R5 post washer, TPU~~ | Dropped with the LDO re-cut (no retainer post) | 0 |
 | M3x20 ISO 4762 | R5 LDO cut: up through the hood bosses into the tray's own heat-set inserts (2 per lane) | 2 / 8 |
 | EPDM sponge strip, 3 mm wide × 3 mm (owner has it) | R5 rim tops, about 0.31 m per lane | ~1.3 m |
-| EPDM sponge strip, 3 mm wide × 1 mm (owner has it) | R5 tongue step faces (required, about 30 mm per lane), two 3.5 mm mount-corner pieces on L2 and on L3 | ~0.3 m |
+| EPDM sponge strip, 3 mm wide × 1 mm (owner has it) | R5 tongue and rear-wall tower step faces (required, about 30 mm + about 80 mm per lane), two 3.5 mm mount-corner pieces on L2 and on L3 | ~0.3 m |
 | Non-hardening putty (butyl/duct-seal) | R4 wire slot, about 0.4 cm³ per lane. R5 uses EPDM pieces instead (fallback only) | ~2 cm³ (R4) |
 | **BT-S10 R4 saddle blade, ABS** (0.4 / 0.6 mm true arm clearance, chamfered) | **Modeled; fallback if the R5 hood can't be used** ([R4](../revisions/R4/README.md)); not needed with BT-H20 | 1 / 4 |
 | BT-S01 R2 hood, ABS | Modeled; on hold (PTFE tube trapped, review §2.1) | 1 / 4 |

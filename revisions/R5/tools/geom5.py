@@ -74,7 +74,9 @@ LDO = dict(xc=15.0, pitch=90.0, slot_w=33.73, pocket_w=22.0, leg_w=28.135, front
            pocket_len=29.5, pocket_depth=30.0, slab_z=63.5, skin=2.6, under=57.0,
            inserts=[(15.0 - 26.0, 183.0), (15.0 + 26.0, 183.0)],   # M3 heat-set inserts: 47 mm from the front face, 52 c-c
            bracket_bolt=(37.97, 196.98),                           # switch bracket bolt (printed-tray boss; photo ~33 mm)
-           pocket_shift=-1.5)   # owner's gauge print (2026-12-12): the pockets and outer leg walls sit 1.5 mm further -X
+           pocket_shift=-1.5,
+           lattice_y=177.5)     # behind this Y the underside is the printed tray's cross-hatch (owner: the printed-cut gauge's
+                                # towers fit the real lattice), so the rear wall gets towers; in front of it the underside is flat   # owner's gauge print (2026-12-12): the pockets and outer leg walls sit 1.5 mm further -X
                                 # than centred-in-the-leg; the inserts and slot are as measured
 LDO['pocket_u'] = (LDO['slot_w'] / 2 + (LDO['leg_w'] - LDO['pocket_w']) / 2,
                    LDO['slot_w'] / 2 + (LDO['leg_w'] + LDO['pocket_w']) / 2)          # |X - xc| range of a pocket
@@ -103,6 +105,9 @@ def tray_mask(z, r):
     xs, ys = grid(r); X, Y = np.meshgrid(xs, ys)
     if z < LDO['under']: return np.zeros(X.shape, bool)
     m = _printed_periodic(max(z, LDO['slab_z']), r)
+    if z < LDO['slab_z']:                                             # rear strip: the real cross-hatch, open cells
+        lat = Y < LDO['lattice_y']
+        m = np.where(lat, _printed_periodic(z, r), m)
     u = np.abs(((X - LDO['xc'] + 45.0) % 90.0) - 45.0)
     m &= ~((u < LDO['slot_w'] / 2) & (Y > 189.0))                      # blue-block slot (joints treated as open)
     m &= ~((Y > LDO['front']) & (z < 70.0))                            # no lip / U-channel below the rail

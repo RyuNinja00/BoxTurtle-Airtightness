@@ -119,7 +119,7 @@ def ceiling_at(r):
 def build(r):
     """Return xs, ys, b, t (NaN where empty) and labelled regions for reporting."""
     xs, ys = g.grid(r); X, Y = np.meshgrid(xs, ys)
-    C = ceiling_at(r)
+    C = ceiling_at(r); C_tray = C.copy()
     # anything below the tray that a wall passes under is its ceiling too
     O = g.obstacles(); F = O['fixed']; zc = g.ZO
     low = np.full(X.shape, 99.0)
@@ -138,8 +138,13 @@ def build(r):
     k = 2 * int(round(OPEN_MIN / 2 / r)) + 1
     kl = 2 * int(round(LATERAL / r)) + 1                 # keep towers LATERAL mm off pocket walls (print tolerance)
     Cl = ndimage.grey_erosion(np.minimum(C, RAIL_UNDERSIDE), size=(kl, kl))
-    under = Y < L['front'] + LATERAL                      # under the tray: the rim lands on the flat underside, no towers
+    under = (Y < L['front'] + LATERAL) & (Y >= L['lattice_y'] + LATERAL)   # flat underside: rim flat, no towers
+    # the rear wall (Y < lattice_y) follows the cross-hatch: towers rise into the cells it crosses, 0.5 mm off the ribs
     Cl = np.where(under, UNDER, Cl)
+    # the towers follow the tray alone (the V1-CAD AFC board under L1 would otherwise pull L1's rear wall down; L1 is
+    # meant to be L4's shape until the board's real position is known)
+    rear = Y < L['lattice_y'] + LATERAL
+    Cl = np.where(rear, ndimage.grey_erosion(np.minimum(C_tray, RAIL_UNDERSIDE), size=(kl, kl)), Cl)
     Cw = np.where(wall, Cl, -1e3)
     top = ndimage.grey_opening(Cw, size=(k, k))
     t[wall] = top[wall] - GAP; b[wall] = Z_BOT

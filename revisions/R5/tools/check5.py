@@ -98,6 +98,7 @@ def main():
     # ---------------- rim landing on the LDO underside
     under_t = (~np.isnan(t)) & (t > h.Z_FLOOR + 0.5) & (Y < g.LDO['front'])
     under_t &= np.abs(t - (h.UNDER - h.GAP)) < 0.01                          # rim tops under the tray (not the bosses)
+    under_t &= Y >= g.LDO['lattice_y'] + h.LATERAL                          # the rear wall's towers are checked by the leak trace
     tm = g.tray_mask(h.UNDER + 0.1, R); opening = ~tm & (Y < g.LDO['front'])
     dop = ndimage.distance_transform_edt(~opening, sampling=R)
     land = dict(rim_pixels=int(under_t.sum()), on_solid_underside=int((under_t & tm).sum()),
