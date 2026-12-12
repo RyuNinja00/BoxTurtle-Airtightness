@@ -25,7 +25,7 @@ Release gates: actual molded-tray fit, full mechanism motion and return, skirt/P
 - **Tray:** the printed-tray STL is replaced by a model of the LDO moulded tray built from owner measurements (`geom5.LDO`, `TRAY_MODEL=ldo`): flat underside, 33.73 mm slot left open, open-bottom leg pockets closed to the chamber, no lip or seam, inserts at X −11 / 41, Y 183. The pocket position across the leg and the insert datum are assumptions, and the lattice bosses are unmeasured.
 - **Window:** the analysis window is widened to X −36…66 so the hood can span the full lane. The enclosure side skirt mounts now enter the end lanes.
 - **Leak:** connectivity by `ndimage.label` (the shortest path only for open cases), 0° and 7°. Full kit sealed on L1–L4; the 3×1 step-face strips are required.
-- **Fit:** L2–L4 clear everything (bracket 1.12 mm, arm 2.38 mm at 0°/7°, 1.12 mm swept to 10°, PTFE 1.02 mm). L1 intersects the AFC-Lite board as placed in the V1 CAD.
+- **Fit:** L2–L4 clear everything (bracket 1.12 mm, arm 2.38 mm at 0°/7°, 1.12 mm swept to 10°, PTFE 1.02 mm). L1 intersected the AFC-Lite board as placed in the V1 CAD. Since 2026-12-12 the owner is moving the board, and with `AFC_MOVED=1` (default) L1 clears like L4.
 - **Rim landing:** every rim-top pixel is on solid underside. The check also lists the printed-tray boss holes the strip would cross, as stand-ins.
 - **Meshes:** every hood and gauge STL reimports watertight in trimesh (`validate5.py` → `revisions/R5/validation.json`).
 - **Not done:** any physical check. The printed-tray results below are archived in `revisions/R5/archive_printed_tray_cut/validation.json`.

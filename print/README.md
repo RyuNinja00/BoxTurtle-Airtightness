@@ -4,7 +4,7 @@ This folder has everything you need to print and fit the R5 hoods (BT-H20) on a 
 
 > **Status (2026-12-12): ready to print, on the assumption that the current gauge fits.** The owner's earlier gauges confirmed the insert positions and the flat walls the rim sits on. The current gauge, with the rear wall on the cross-rib and the tongue 3 mm lower, is assumed to fit. The hoods themselves are **physically untested**. The leak and fit results are CAD only.
 >
-> **L1 caveat:** in the V1 CAD the AFC-Lite board sits under L1, inside the hood's footprint. Check where your board really is before fitting the L1 hood.
+> **L1:** move the AFC-Lite board out from under L1 before fitting its hood (in the V1 CAD the board sits inside the hood's footprint). With the board moved, L1 checks the same as L4.
 
 Design details, measurements and the leak analysis are in [revisions/R5/README.md](../revisions/R5/README.md#ldo-re-cut-2026-12-11-current).
 
