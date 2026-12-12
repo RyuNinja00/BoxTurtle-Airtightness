@@ -126,7 +126,7 @@ def main():
     step_foam = wallfp[None] & (Z > tt[None]) & (d2 <= h.STEP_FOAM + R / 2) & (Z < Cvox[None]) & ~S
     foam = top_foam | step_foam
     fx = (X > h.TONGUE_X[0]) & (X < h.TONGUE_X[1])
-    ffoam = (fx & (Y > h.YO[1]) & (Y < 237.5))[None] & (Z >= h.Z_BOT) & (Z <= h.RAIL_UNDERSIDE)
+    ffoam = (fx & (Y > h.YO[1]) & (Y < h.YO[1] + h.FRONT_FOAM))[None] & (Z >= h.Z_BOT) & (Z <= h.RAIL_UNDERSIDE)
     holes = ndimage.binary_fill_holes(~np.isnan(t)) & np.isnan(t)
     fl = (Z >= h.Z_BOT - 0.25) & (Z <= h.Z_FLOOR + 0.25)
     scr = np.zeros(X.shape, bool)

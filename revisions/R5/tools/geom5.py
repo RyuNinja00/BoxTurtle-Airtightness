@@ -73,7 +73,9 @@ TRAY_MODEL = os.environ.get('TRAY_MODEL', 'ldo')
 LDO = dict(xc=15.0, pitch=90.0, slot_w=33.73, pocket_w=22.0, leg_w=28.135, front=230.0, end_wall=2.5,
            pocket_len=29.5, pocket_depth=30.0, slab_z=63.5, skin=2.6, under=57.0,
            inserts=[(15.0 - 26.0, 183.0), (15.0 + 26.0, 183.0)],   # M3 heat-set inserts: 47 mm from the front face, 52 c-c
-           bracket_bolt=(37.97, 196.98))                           # switch bracket bolt (printed-tray boss; photo ~33 mm)
+           bracket_bolt=(37.97, 196.98),                           # switch bracket bolt (printed-tray boss; photo ~33 mm)
+           pocket_shift=-1.5)   # owner's gauge print (2026-12-12): the pockets and outer leg walls sit 1.5 mm further -X
+                                # than centred-in-the-leg; the inserts and slot are as measured
 LDO['pocket_u'] = (LDO['slot_w'] / 2 + (LDO['leg_w'] - LDO['pocket_w']) / 2,
                    LDO['slot_w'] / 2 + (LDO['leg_w'] + LDO['pocket_w']) / 2)          # |X - xc| range of a pocket
 LDO['pocket_y'] = (LDO['front'] - LDO['end_wall'] - LDO['pocket_len'], LDO['front'] - LDO['end_wall'])
@@ -104,7 +106,8 @@ def tray_mask(z, r):
     u = np.abs(((X - LDO['xc'] + 45.0) % 90.0) - 45.0)
     m &= ~((u < LDO['slot_w'] / 2) & (Y > 189.0))                      # blue-block slot (joints treated as open)
     m &= ~((Y > LDO['front']) & (z < 70.0))                            # no lip / U-channel below the rail
-    pk = (u > LDO['pocket_u'][0]) & (u < LDO['pocket_u'][1]) & (Y > LDO['pocket_y'][0]) & (Y < LDO['pocket_y'][1])
+    up = np.abs(((X - LDO['xc'] - LDO['pocket_shift'] + 45.0) % 90.0) - 45.0)        # pockets, shifted with the legs
+    pk = (up > LDO['pocket_u'][0]) & (up < LDO['pocket_u'][1]) & (Y > LDO['pocket_y'][0]) & (Y < LDO['pocket_y'][1])
     m &= ~(pk & (z < pocket_ceiling(Y)))
     return m
 

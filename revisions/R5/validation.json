@@ -7,15 +7,15 @@
  "hood": {
   "outline": [
    [
-    -29.66625,
+    -31.16625,
     174.0
    ],
    [
-    59.666250000000005,
+    58.166250000000005,
     174.0
    ],
    [
-    59.666250000000005,
+    58.166250000000005,
     230.0
    ],
    [
@@ -24,18 +24,18 @@
    ],
    [
     34.464999999999996,
-    237.0
+    236.0
    ],
    [
     -4.464999999999998,
-    237.0
+    236.0
    ],
    [
     -4.464999999999998,
     230.0
    ],
    [
-    -29.66625,
+    -31.16625,
     230.0
    ]
   ],
@@ -89,26 +89,26 @@
      38.0
     ],
     "inner_x": [
-     -27.266250000000003,
-     57.26625000000001
+     -28.766250000000003,
+     55.76625000000001
     ],
     "inner_y": [
      176.4,
-     234.6
+     233.6
     ],
     "v1_lane": 1,
     "door_lane": 4,
     "outline": [
      [
-      -29.66625,
+      -31.16625,
       174.0
      ],
      [
-      59.666250000000005,
+      58.166250000000005,
       174.0
      ],
      [
-      59.666250000000005,
+      58.166250000000005,
       230.0
      ],
      [
@@ -117,18 +117,18 @@
      ],
      [
       34.464999999999996,
-      237.0
+      236.0
      ],
      [
       -4.464999999999998,
-      237.0
+      236.0
      ],
      [
       -4.464999999999998,
       230.0
      ],
      [
-      -29.66625,
+      -31.16625,
       230.0
      ]
     ],
@@ -139,17 +139,17 @@
    },
    "method": "0.25 mm voxels; hood = exported 0.5 mm heightfield upsampled",
    "fit": {
-    "static_parts_excl_insert_boss_seats_mm": 0.49,
+    "static_parts_excl_insert_boss_seats_mm": 0.38,
     "insert_boss_tops_on_tray_mm (designed contact, hard stop)": 0.12,
     "switch_bracket_and_bolt_mm (must not touch)": 1.12,
-    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 0.62,
+    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 1.62,
     "tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, steps 0.5 lateral)": 0.49,
-    "parts_below_Z56.9_excl_panel_mm": 0.58,
+    "parts_below_Z56.9_excl_panel_mm": 0.38,
     "trigger_0deg_mm": 2.38,
     "trigger_7deg_mm": 2.38,
-    "trigger_swept_0_10deg_mm (0.5 mm grid)": 1.12,
+    "trigger_swept_0_10deg_mm (0.5 mm grid)": 0.12,
     "ptfe_cad_route_mm": 1.02,
-    "trigger_angle_first_touching_hood_deg": 11.5
+    "trigger_angle_first_touching_hood_deg": 10.25
    },
    "rim_landing": {
     "rim_pixels": 8424,
@@ -183,23 +183,7 @@
        182.05
       ],
       "d": 7.14,
-      "rim_dist_mm": -0.66
-     },
-     {
-      "c": [
-       -24.74,
-       185.85
-      ],
-      "d": 5.14,
-      "rim_dist_mm": 0.32
-     },
-     {
-      "c": [
-       -24.75,
-       208.19
-      ],
-      "d": 5.12,
-      "rim_dist_mm": 0.32
+      "rim_dist_mm": -2.16
      },
      {
       "c": [
@@ -207,15 +191,7 @@
        212.05
       ],
       "d": 7.14,
-      "rim_dist_mm": -0.66
-     },
-     {
-      "c": [
-       -24.74,
-       215.85
-      ],
-      "d": 5.14,
-      "rim_dist_mm": 0.32
+      "rim_dist_mm": -2.16
      }
     ]
    },
@@ -299,26 +275,26 @@
      38.0
     ],
     "inner_x": [
-     -27.266250000000003,
-     57.26625000000001
+     -28.766250000000003,
+     55.76625000000001
     ],
     "inner_y": [
      176.4,
-     234.6
+     233.6
     ],
     "v1_lane": 2,
     "door_lane": 3,
     "outline": [
      [
-      -29.66625,
+      -31.16625,
       174.0
      ],
      [
-      59.666250000000005,
+      58.166250000000005,
       174.0
      ],
      [
-      59.666250000000005,
+      58.166250000000005,
       230.0
      ],
      [
@@ -327,18 +303,18 @@
      ],
      [
       34.464999999999996,
-      237.0
+      236.0
      ],
      [
       -4.464999999999998,
-      237.0
+      236.0
      ],
      [
       -4.464999999999998,
       230.0
      ],
      [
-      -29.66625,
+      -31.16625,
       230.0
      ]
     ],
@@ -352,14 +328,14 @@
     "static_parts_excl_insert_boss_seats_mm": 0.49,
     "insert_boss_tops_on_tray_mm (designed contact, hard stop)": 0.12,
     "switch_bracket_and_bolt_mm (must not touch)": 1.12,
-    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 0.62,
+    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 1.55,
     "tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, steps 0.5 lateral)": 0.49,
     "parts_below_Z56.9_excl_panel_mm": 1.12,
     "trigger_0deg_mm": 2.38,
     "trigger_7deg_mm": 2.38,
-    "trigger_swept_0_10deg_mm (0.5 mm grid)": 1.12,
+    "trigger_swept_0_10deg_mm (0.5 mm grid)": 0.12,
     "ptfe_cad_route_mm": 1.02,
-    "trigger_angle_first_touching_hood_deg": 11.5
+    "trigger_angle_first_touching_hood_deg": 10.25
    },
    "rim_landing": {
     "rim_pixels": 8424,
@@ -393,23 +369,7 @@
        182.05
       ],
       "d": 7.14,
-      "rim_dist_mm": -0.66
-     },
-     {
-      "c": [
-       -24.74,
-       185.85
-      ],
-      "d": 5.14,
-      "rim_dist_mm": 0.32
-     },
-     {
-      "c": [
-       -24.75,
-       208.19
-      ],
-      "d": 5.12,
-      "rim_dist_mm": 0.32
+      "rim_dist_mm": -2.16
      },
      {
       "c": [
@@ -417,20 +377,13 @@
        212.05
       ],
       "d": 7.14,
-      "rim_dist_mm": -0.66
-     },
-     {
-      "c": [
-       -24.74,
-       215.85
-      ],
-      "d": 5.14,
-      "rim_dist_mm": 0.32
+      "rim_dist_mm": -2.16
      }
     ]
    },
    "sealing_aids_cm3": {
-    "mount_rail_corner_right": 0.002
+    "mount_rail_corner_right": 0.002,
+    "mount_end_front_22": 0.01
    },
    "grommet_filled_port_volume_cm3": 0.282,
    "leak": {
@@ -511,26 +464,26 @@
      38.0
     ],
     "inner_x": [
-     -27.266250000000003,
-     57.26625000000001
+     -28.766250000000003,
+     55.76625000000001
     ],
     "inner_y": [
      176.4,
-     234.6
+     233.6
     ],
     "v1_lane": 3,
     "door_lane": 2,
     "outline": [
      [
-      -29.66625,
+      -31.16625,
       174.0
      ],
      [
-      59.666250000000005,
+      58.166250000000005,
       174.0
      ],
      [
-      59.666250000000005,
+      58.166250000000005,
       230.0
      ],
      [
@@ -539,18 +492,18 @@
      ],
      [
       34.464999999999996,
-      237.0
+      236.0
      ],
      [
       -4.464999999999998,
-      237.0
+      236.0
      ],
      [
       -4.464999999999998,
       230.0
      ],
      [
-      -29.66625,
+      -31.16625,
       230.0
      ]
     ],
@@ -564,14 +517,14 @@
     "static_parts_excl_insert_boss_seats_mm": 0.49,
     "insert_boss_tops_on_tray_mm (designed contact, hard stop)": 0.12,
     "switch_bracket_and_bolt_mm (must not touch)": 1.12,
-    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 0.62,
+    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 1.55,
     "tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, steps 0.5 lateral)": 0.49,
     "parts_below_Z56.9_excl_panel_mm": 1.12,
     "trigger_0deg_mm": 2.38,
     "trigger_7deg_mm": 2.38,
-    "trigger_swept_0_10deg_mm (0.5 mm grid)": 1.12,
+    "trigger_swept_0_10deg_mm (0.5 mm grid)": 0.12,
     "ptfe_cad_route_mm": 1.02,
-    "trigger_angle_first_touching_hood_deg": 11.5
+    "trigger_angle_first_touching_hood_deg": 10.25
    },
    "rim_landing": {
     "rim_pixels": 8424,
@@ -605,23 +558,7 @@
        182.05
       ],
       "d": 7.14,
-      "rim_dist_mm": -0.66
-     },
-     {
-      "c": [
-       -24.74,
-       185.85
-      ],
-      "d": 5.14,
-      "rim_dist_mm": 0.32
-     },
-     {
-      "c": [
-       -24.75,
-       208.19
-      ],
-      "d": 5.12,
-      "rim_dist_mm": 0.32
+      "rim_dist_mm": -2.16
      },
      {
       "c": [
@@ -629,20 +566,13 @@
        212.05
       ],
       "d": 7.14,
-      "rim_dist_mm": -0.66
-     },
-     {
-      "c": [
-       -24.74,
-       215.85
-      ],
-      "d": 5.14,
-      "rim_dist_mm": 0.32
+      "rim_dist_mm": -2.16
      }
     ]
    },
    "sealing_aids_cm3": {
-    "mount_rail_corner_left": 0.002
+    "mount_rail_corner_left": 0.002,
+    "mount_end_front_8": 0.011
    },
    "grommet_filled_port_volume_cm3": 0.282,
    "leak": {
@@ -723,26 +653,26 @@
      38.0
     ],
     "inner_x": [
-     -27.266250000000003,
-     57.26625000000001
+     -28.766250000000003,
+     55.76625000000001
     ],
     "inner_y": [
      176.4,
-     234.6
+     233.6
     ],
     "v1_lane": 4,
     "door_lane": 1,
     "outline": [
      [
-      -29.66625,
+      -31.16625,
       174.0
      ],
      [
-      59.666250000000005,
+      58.166250000000005,
       174.0
      ],
      [
-      59.666250000000005,
+      58.166250000000005,
       230.0
      ],
      [
@@ -751,18 +681,18 @@
      ],
      [
       34.464999999999996,
-      237.0
+      236.0
      ],
      [
       -4.464999999999998,
-      237.0
+      236.0
      ],
      [
       -4.464999999999998,
       230.0
      ],
      [
-      -29.66625,
+      -31.16625,
       230.0
      ]
     ],
@@ -776,14 +706,14 @@
     "static_parts_excl_insert_boss_seats_mm": 0.0,
     "insert_boss_tops_on_tray_mm (designed contact, hard stop)": 0.12,
     "switch_bracket_and_bolt_mm (must not touch)": 0.62,
-    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 0.62,
+    "hex_front_panel_mm (designed 0.5 gap, 3x1 EPDM)": 1.62,
     "tray_and_rail_above_Z56.9_mm (rim: designed 1.8 gasket gap, steps 0.5 lateral)": 0.49,
     "parts_below_Z56.9_excl_panel_mm": 0.0,
     "trigger_0deg_mm": 2.38,
     "trigger_7deg_mm": 2.38,
-    "trigger_swept_0_10deg_mm (0.5 mm grid)": 1.12,
+    "trigger_swept_0_10deg_mm (0.5 mm grid)": 0.12,
     "ptfe_cad_route_mm": 1.02,
-    "trigger_angle_first_touching_hood_deg": 11.5
+    "trigger_angle_first_touching_hood_deg": 10.25
    },
    "rim_landing": {
     "rim_pixels": 8424,
@@ -817,23 +747,7 @@
        182.05
       ],
       "d": 7.14,
-      "rim_dist_mm": -0.66
-     },
-     {
-      "c": [
-       -24.74,
-       185.85
-      ],
-      "d": 5.14,
-      "rim_dist_mm": 0.32
-     },
-     {
-      "c": [
-       -24.75,
-       208.19
-      ],
-      "d": 5.12,
-      "rim_dist_mm": 0.32
+      "rim_dist_mm": -2.16
      },
      {
       "c": [
@@ -841,15 +755,7 @@
        212.05
       ],
       "d": 7.14,
-      "rim_dist_mm": -0.66
-     },
-     {
-      "c": [
-       -24.74,
-       215.85
-      ],
-      "d": 5.14,
-      "rim_dist_mm": 0.32
+      "rim_dist_mm": -2.16
      }
     ]
    },
@@ -928,35 +834,35 @@
  },
  "mesh_reports": {
   "BT-H20G_rim_gauge_PLA_mesh.json": {
-   "triangles": 14568,
+   "triangles": 14488,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 11171.4,
+   "volume_mm3": 11066.6,
    "tube_floor_point": [
     14.04,
     203.26,
     38.0
    ],
    "inner_x": [
-    -27.266250000000003,
-    57.26625000000001
+    -28.766250000000003,
+    55.76625000000001
    ],
    "inner_y": [
     176.4,
-    234.6
+    233.6
    ],
    "v1_lane": 1,
    "door_lane": 4,
    "outline": [
     [
-     -29.66625,
+     -31.16625,
      174.0
     ],
     [
-     59.666250000000005,
+     58.166250000000005,
      174.0
     ],
     [
-     59.666250000000005,
+     58.166250000000005,
      230.0
     ],
     [
@@ -965,18 +871,18 @@
     ],
     [
      34.464999999999996,
-     237.0
+     236.0
     ],
     [
      -4.464999999999998,
-     237.0
+     236.0
     ],
     [
      -4.464999999999998,
      230.0
     ],
     [
-     -29.66625,
+     -31.16625,
      230.0
     ]
    ],
@@ -986,35 +892,35 @@
    ]
   },
   "BT-H20_L1_trigger_hood_ABS_mesh.json": {
-   "triangles": 86296,
+   "triangles": 85648,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 23362.0,
+   "volume_mm3": 23167.4,
    "tube_floor_point": [
     14.04,
     203.26,
     38.0
    ],
    "inner_x": [
-    -27.266250000000003,
-    57.26625000000001
+    -28.766250000000003,
+    55.76625000000001
    ],
    "inner_y": [
     176.4,
-    234.6
+    233.6
    ],
    "v1_lane": 4,
    "door_lane": 1,
    "outline": [
     [
-     -29.66625,
+     -31.16625,
      174.0
     ],
     [
-     59.666250000000005,
+     58.166250000000005,
      174.0
     ],
     [
-     59.666250000000005,
+     58.166250000000005,
      230.0
     ],
     [
@@ -1023,18 +929,18 @@
     ],
     [
      34.464999999999996,
-     237.0
+     236.0
     ],
     [
      -4.464999999999998,
-     237.0
+     236.0
     ],
     [
      -4.464999999999998,
      230.0
     ],
     [
-     -29.66625,
+     -31.16625,
      230.0
     ]
    ],
@@ -1044,35 +950,35 @@
    ]
   },
   "BT-H20_L2_trigger_hood_ABS_mesh.json": {
-   "triangles": 86316,
+   "triangles": 85674,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 23292.0,
+   "volume_mm3": 23102.9,
    "tube_floor_point": [
     14.04,
     203.26,
     38.0
    ],
    "inner_x": [
-    -27.266250000000003,
-    57.26625000000001
+    -28.766250000000003,
+    55.76625000000001
    ],
    "inner_y": [
     176.4,
-    234.6
+    233.6
    ],
    "v1_lane": 3,
    "door_lane": 2,
    "outline": [
     [
-     -29.66625,
+     -31.16625,
      174.0
     ],
     [
-     59.666250000000005,
+     58.166250000000005,
      174.0
     ],
     [
-     59.666250000000005,
+     58.166250000000005,
      230.0
     ],
     [
@@ -1081,18 +987,18 @@
     ],
     [
      34.464999999999996,
-     237.0
+     236.0
     ],
     [
      -4.464999999999998,
-     237.0
+     236.0
     ],
     [
      -4.464999999999998,
      230.0
     ],
     [
-     -29.66625,
+     -31.16625,
      230.0
     ]
    ],
@@ -1102,35 +1008,35 @@
    ]
   },
   "BT-H20_L3_trigger_hood_ABS_mesh.json": {
-   "triangles": 86316,
+   "triangles": 85682,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 23292.0,
+   "volume_mm3": 23103.1,
    "tube_floor_point": [
     14.04,
     203.26,
     38.0
    ],
    "inner_x": [
-    -27.266250000000003,
-    57.26625000000001
+    -28.766250000000003,
+    55.76625000000001
    ],
    "inner_y": [
     176.4,
-    234.6
+    233.6
    ],
    "v1_lane": 2,
    "door_lane": 3,
    "outline": [
     [
-     -29.66625,
+     -31.16625,
      174.0
     ],
     [
-     59.666250000000005,
+     58.166250000000005,
      174.0
     ],
     [
-     59.666250000000005,
+     58.166250000000005,
      230.0
     ],
     [
@@ -1139,18 +1045,18 @@
     ],
     [
      34.464999999999996,
-     237.0
+     236.0
     ],
     [
      -4.464999999999998,
-     237.0
+     236.0
     ],
     [
      -4.464999999999998,
      230.0
     ],
     [
-     -29.66625,
+     -31.16625,
      230.0
     ]
    ],
@@ -1160,35 +1066,35 @@
    ]
   },
   "BT-H20_L4_trigger_hood_ABS_mesh.json": {
-   "triangles": 86296,
+   "triangles": 85648,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 23362.0,
+   "volume_mm3": 23167.4,
    "tube_floor_point": [
     14.04,
     203.26,
     38.0
    ],
    "inner_x": [
-    -27.266250000000003,
-    57.26625000000001
+    -28.766250000000003,
+    55.76625000000001
    ],
    "inner_y": [
     176.4,
-    234.6
+    233.6
    ],
    "v1_lane": 1,
    "door_lane": 4,
    "outline": [
     [
-     -29.66625,
+     -31.16625,
      174.0
     ],
     [
-     59.666250000000005,
+     58.166250000000005,
      174.0
     ],
     [
-     59.666250000000005,
+     58.166250000000005,
      230.0
     ],
     [
@@ -1197,18 +1103,18 @@
     ],
     [
      34.464999999999996,
-     237.0
+     236.0
     ],
     [
      -4.464999999999998,
-     237.0
+     236.0
     ],
     [
      -4.464999999999998,
      230.0
     ],
     [
-     -29.66625,
+     -31.16625,
      230.0
     ]
    ],
@@ -1279,74 +1185,74 @@
  },
  "stl_reimport": {
   "BT-H20G_rim_gauge_PLA_print.stl": {
-   "triangles": 14568,
+   "triangles": 14488,
    "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 3,
-   "volume_mm3": 11171.4,
+   "volume_mm3": 11066.6,
    "extents_mm": [
     89.0,
-    63.0,
+    62.0,
     26.2
    ],
-   "sha256": "9bf0eddb477adcd08fc4ff0a9a354c87d9c1337bde46d109cb67c9bcd8763ede"
+   "sha256": "83896aa5cf9eab9b08f1e708a638b0f0d8afe790cc7a2388983037d4ea2208c5"
   },
   "BT-H20_L1_trigger_hood_ABS_print.stl": {
-   "triangles": 86296,
+   "triangles": 85648,
    "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 4,
-   "volume_mm3": 23362.0,
+   "volume_mm3": 23167.4,
    "extents_mm": [
     89.0,
-    63.0,
+    62.0,
     31.2
    ],
-   "sha256": "b338ed9cce112c40c00421f4d54eb21192818214b356993bf96b29280e2f271a"
+   "sha256": "90a07fcfddcfd293398230db57a99c5dd41b7d8e5bc2c1e6b8fee4fe538b43a7"
   },
   "BT-H20_L2_trigger_hood_ABS_print.stl": {
-   "triangles": 86316,
+   "triangles": 85674,
    "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 4,
-   "volume_mm3": 23292.0,
+   "volume_mm3": 23102.9,
    "extents_mm": [
     89.0,
-    63.0,
+    62.0,
     31.2
    ],
-   "sha256": "cad1bb189aeaebc3fae442f343147d2a40b8827b20628708b51b6c5652e206e5"
+   "sha256": "316ab17e8a60fcff6cc2950695171147f4fe3032cbcba30546a8f5db03ba8215"
   },
   "BT-H20_L3_trigger_hood_ABS_print.stl": {
-   "triangles": 86316,
+   "triangles": 85682,
    "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 4,
-   "volume_mm3": 23292.0,
+   "volume_mm3": 23103.1,
    "extents_mm": [
     89.0,
-    63.0,
+    62.0,
     31.2
    ],
-   "sha256": "7aa489fdbad8c2c6792512082a99f5302f3ab24fd8f1117584193f8d09841604"
+   "sha256": "659eb9c2bf3b43e7a77044660840c1910b2e8b4055fe3b03d20cb66fa514ebe5"
   },
   "BT-H20_L4_trigger_hood_ABS_print.stl": {
-   "triangles": 86296,
+   "triangles": 85648,
    "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 4,
-   "volume_mm3": 23362.0,
+   "volume_mm3": 23167.4,
    "extents_mm": [
     89.0,
-    63.0,
+    62.0,
     31.2
    ],
-   "sha256": "1eb458b342d510fcf8ae9f6c70d1768112df4ab17adc73a79183132cb89d414b"
+   "sha256": "b1726b5dff96babebcb9d72ef186396873ac06376b1364abd64a844b1de95537"
   },
   "BT-H21_lead_grommet_half_w1.2_TPU_print.stl": {
    "triangles": 19622,
