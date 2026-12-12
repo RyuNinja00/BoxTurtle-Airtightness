@@ -60,7 +60,8 @@ OUTLINE = [(XO[0], YO[0])] + REAR_JOG + [(XO[1], YO[0]), (XO[1], L['front']), (T
 OUTLINES = {}                # per-V1-lane outline overrides (none for the LDO cut; see README for L1)
 TUBE_PORT = dict(ax=3.2, ay=5.0)          # floor port for the PTFE (ellipse semi-axes), centred on the CAD tube at the floor;
 # sealed by the TPU split grommet BT-H22 (grommets5.py)
-WIRE_PORT = dict(c=(30.5, 188.2), ax=6.5, ay=3.8)  # floor port for the switch + LED leads (passes a JST-SM 3-pin housing);
+WIRE_PORT = dict(c=(29.0, 189.0), ax=6.5, ay=3.8)  # floor port for the switch + LED leads (passes a JST-SM 3-pin housing);
+# moved from (30.5, 188.2) on 2026-12-12 so the BT-H21 lip clears the right insert boss (was 0.64 mm, now about 2 mm);
 # sealed by the TPU split grommet BT-H21 (grommets5.py)
 CHAMFER = 0.6                # bed-edge chamfer (outer bottom edge)
 GAUGE_Z = 42.0               # BT-H20G rim gauge: the rim band and the insert bosses above Z 42

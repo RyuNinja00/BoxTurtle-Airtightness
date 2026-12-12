@@ -5,10 +5,10 @@ Usage (from revisions/R5/tools):
 
 Reads the committed print STLs from revisions/R5 and the lane-placed parts of the Fusion kit
 ($R5_BUILD/R5_Fusion_Kit/BuildR5Assembly/parts, made by fusion_kit.py) for the assembly pictures.
-Writes print/1_test_first, print/2_hoods_ABS, print/3_TPU_seals and print/images. print/README.md is
-written by hand and is not touched.
+Writes print/1_test_first, print/2_hoods_ABS, print/3_TPU_seals and print/images (and removes STLs the design
+no longer has). print/README.md is written by hand and is not touched.
 """
-import os, sys, shutil, struct
+import os, sys, shutil, struct, glob
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 R5 = os.path.dirname(HERE)
 REPO = os.path.dirname(os.path.dirname(R5))
 OUT = os.path.join(REPO, 'print')
-KIT = os.path.join(os.environ.get('R5_BUILD', '/home/claude/r5v5'), 'R5_Fusion_Kit', 'BuildR5Assembly', 'parts')
+KIT = os.path.join(os.environ.get('R5_BUILD', os.path.join(REPO, 'build', 'r5')), 'R5_Fusion_Kit', 'BuildR5Assembly', 'parts')
 IMG = os.path.join(OUT, 'images')
 
 DOOR = {1: 'left end, AFC side', 2: 'second from left', 3: 'third from left', 4: 'right end'}
@@ -30,8 +30,7 @@ FILES = {
                     ('BT-H21_lead_grommet_half_w1.4_TPU_print.stl', 'BT-H21_lead_grommet_half_w1.4_TPU.stl'),
                     ('BT-H21_lead_grommet_half_w1.6_TPU_print.stl', 'BT-H21_lead_grommet_half_w1.6_TPU.stl'),
                     ('BT-H22_ptfe_grommet_A_TPU_print.stl', 'BT-H22_ptfe_grommet_A_TPU.stl'),
-                    ('BT-H22_ptfe_grommet_B_TPU_print.stl', 'BT-H22_ptfe_grommet_B_TPU.stl'),
-                    ('BT-H24_post_washer_TPU_print.stl', 'BT-H24_post_washer_TPU.stl')],
+                    ('BT-H22_ptfe_grommet_B_TPU_print.stl', 'BT-H22_ptfe_grommet_B_TPU.stl')],
 }
 C = {'hood': (0.16, 0.43, 0.86), 'tpu': (0.94, 0.51, 0.08), 'epdm': (0.15, 0.15, 0.15), 'gauge': (0.47, 0.78, 0.35),
      'screw': (0.6, 0.6, 0.62)}
@@ -77,6 +76,9 @@ def label3d(ax, p, text, off=(0, 0, 0), color='black'):
 def copy_files():
     for sub, items in FILES.items():
         d = os.path.join(OUT, sub); os.makedirs(d, exist_ok=True)
+        keep = {dst for _, dst in items}
+        for f in os.listdir(d):                       # drop parts the design no longer has (e.g. BT-H24)
+            if f.endswith('.stl') and f not in keep: os.remove(os.path.join(d, f))
         for src, dst in items:
             shutil.copyfile(os.path.join(R5, src), os.path.join(d, dst))
     os.makedirs(IMG, exist_ok=True)
@@ -84,12 +86,11 @@ def copy_files():
 
 def fig_parts():
     """Every part in its print orientation, as it sits on the bed."""
-    tiles = [('2_hoods_ABS/BT-H20_L4_hood_ABS.stl', 'Hood BT-H20 (ABS/ASA)\n1 per lane, L1-L4 differ', 'hood'),
+    tiles = [('2_hoods_ABS/BT-H20_L4_hood_ABS.stl', 'Hood BT-H20 (ABS/ASA)\n1 per lane (L2/L3 differ slightly)', 'hood'),
              ('1_test_first/BT-H20G_rim_gauge_PLA.stl', 'Rim gauge BT-H20G (PLA)\nprint first, 1 total', 'gauge'),
              ('3_TPU_seals/BT-H21_lead_grommet_half_w1.4_TPU.stl', 'Lead grommet half BT-H21 (TPU)\n2 per lane, one size', 'tpu'),
              ('3_TPU_seals/BT-H22_ptfe_grommet_A_TPU.stl', 'PTFE grommet BT-H22 A (TPU)\n1 per lane', 'tpu'),
-             ('3_TPU_seals/BT-H22_ptfe_grommet_B_TPU.stl', 'PTFE grommet BT-H22 B (TPU)\n1 per lane', 'tpu'),
-             ('3_TPU_seals/BT-H24_post_washer_TPU.stl', 'Post washer BT-H24 (TPU)\n1 per lane', 'tpu')]
+             ('3_TPU_seals/BT-H22_ptfe_grommet_B_TPU.stl', 'PTFE grommet BT-H22 B (TPU)\n1 per lane', 'tpu')]
     fig = plt.figure(figsize=(12, 7.6), dpi=130)
     for i, (f, t, c) in enumerate(tiles):
         ax = fig.add_subplot(2, 3, i + 1, projection='3d')
@@ -121,10 +122,11 @@ def annotate_2d(fig, ax, items):
 
 def fig_exploded(door):
     """Lane parts in place under the tray (V1 frame, Z up), pulled apart along Z. Viewed from below and in front."""
+    sys.path.insert(0, HERE)
+    import hood5 as h
     g = lane(door)
-    TRAY, RIM, GROM, WASH = 44, 20, -20, -34
-    tray_names = ('EPDM_3x1_seam_strip_L', 'EPDM_3x1_seam_strip_R', 'EPDM_seam_end_left', 'EPDM_seam_end_right',
-                  'EPDM_rib_notch_rear_right', 'EPDM_retainer_crossing_left', 'EPDM_retainer_crossing_right')
+    TRAY, RIM, GROM, SCREW = 44, 20, -20, -34
+    mounts = sorted(os.path.basename(p)[3:-4] for p in glob.glob(os.path.join(KIT, f'L{door}_EPDM_mount_*.stl')))
     fig = plt.figure(figsize=(12, 10), dpi=130)
     ax = fig.add_axes([0.22, 0.03, 0.56, 0.88], projection='3d')
     L = (-0.3, 0.6, -0.75)
@@ -133,31 +135,31 @@ def fig_exploded(door):
         tr = g(nm)
         if tr is None: return None
         tr = tr + np.array([0, 0, dz]); draw(ax, tr, C[c], light=L); got[nm] = tr; return tr
-    for nm in tray_names: put(nm, 'epdm', TRAY)
+    for nm in mounts: put(nm, 'epdm', TRAY)
     put('EPDM_3x3_rim_compressed', 'epdm', RIM)
     put('BT-H20_hood', 'hood', 0)
     for nm in ('BT-H22_ptfe_grommet_A', 'BT-H22_ptfe_grommet_B', 'BT-H21_lead_grommet_plusY', 'BT-H21_lead_grommet_minusY'):
         put(nm, 'tpu', GROM)
-    put('BT-H24_post_washer', 'tpu', WASH)
-    import math
-    w = got['BT-H24_post_washer'].reshape(-1, 3); post = (w[:, :2].min(0) + w[:, :2].max(0)) / 2
-    top = w[:, 2].min(); bot = top - 20
-    ax.plot([post[0]] * 2, [post[1]] * 2, [bot, top], color='0.45', lw=4, solid_capstyle='round')
-    frame(ax, np.vstack([t.reshape(-1, 3) for t in got.values()] + [np.array([[post[0], post[1], bot]])]), pad=4)
+    dx = (4 - door) * 90.0                                    # V1 lane offset of this door lane
+    scr = [np.array([cx + dx, cy]) for cx, cy in h.INSERTS]
+    top = h.Z_BOT + SCREW + 14; bot = top - 20
+    for p in scr: ax.plot([p[0]] * 2, [p[1]] * 2, [bot, top], color='0.45', lw=4, solid_capstyle='round')
+    frame(ax, np.vstack([t.reshape(-1, 3) for t in got.values()] + [np.array([[p[0], p[1], bot] for p in scr])]), pad=4)
     ax.set_box_aspect((1, 1, 1), zoom=1.45)
     ax.view_init(elev=-24, azim=-118)
     def mean(*names):
         pts = [got[n].reshape(-1, 3) for n in names if n in got]
         return np.vstack(pts).mean(0)
-    items = [
-        (mean(*tray_names), '1. EPDM pieces stuck to the tray first:\n3x1 seam strips, 3x1 upright patches,\n'
-         '3x3 rib-notch plug' + (', 2 retainer plugs (L1)' if door == 1 else ''), (0.15, 0.80)),
-        (got['EPDM_3x3_rim_compressed'].reshape(-1, 3)[np.argmax(got['EPDM_3x3_rim_compressed'].reshape(-1, 3)[:, 1])],
-         '2. EPDM on the hood rim:\n3x1 on the step faces first,\nthen 3x3 along every wall top', (0.85, 0.78)),
-        (mean('BT-H20_hood') + np.array([-8, 0, -10]), f'3. Hood BT-H20_L{door}\npushed straight up,\ntowers into the tray pockets', (0.13, 0.45)),
+    items = []
+    if mounts:
+        items.append((mean(*mounts), f'1. {len(mounts)} small 3x1 EPDM pieces pressed into\nthe skirt-mount / rail corners first\n(L2 and L3 only)', (0.15, 0.82)))
+    rim = got['EPDM_3x3_rim_compressed'].reshape(-1, 3)
+    items += [
+        (rim[np.argmax(rim[:, 1])], '2. EPDM on the hood rim: 3x1 on the\ntongue step faces first, 3x3 along every\nwall top, a 2nd 3x3 layer on the tongue', (0.85, 0.80)),
+        (mean('BT-H20_hood') + np.array([-8, 0, -10]), f'3. Hood BT-H20_L{door}\npushed straight up', (0.13, 0.45)),
         (mean('BT-H22_ptfe_grommet_A', 'BT-H22_ptfe_grommet_B'), '4. PTFE grommet BT-H22 A + B,\nclosed round the tube,\npushed up into its port', (0.15, 0.16)),
         (mean('BT-H21_lead_grommet_plusY', 'BT-H21_lead_grommet_minusY'), '5. Lead grommet BT-H21 x2\n(5 leads), pushed up\ninto the lead port', (0.86, 0.40)),
-        (np.array([post[0], post[1], (top + bot) / 2]), '6. M3x20 + TPU washer BT-H24\nup through the post into the\nretainer (replaces its M3x8)', (0.84, 0.13)),
+        (np.array([scr[1][0], scr[1][1], (top + bot) / 2]), '6. 2 x M3x20 up through the\nbosses into the tray\'s inserts;\nsnug, until the strip is even', (0.84, 0.13)),
     ]
     annotate_2d(fig, ax, items)
     fig.suptitle(f'L{door} ({DOOR[door]}): how the parts go together under the tray\n'
@@ -174,36 +176,35 @@ def fig_hoods_compare():
         draw(ax, tr, C['hood']); frame(ax, tr.reshape(-1, 3), pad=1)
         ax.view_init(elev=55, azim=-75)
         ax.set_title(f'L{d}: {DOOR[d]}', fontsize=11)
-    fig.suptitle('The four hoods are different: print one of each and keep them with their lane '
-                 '(the lane number is in the file name)', fontsize=12)
+    fig.suptitle('Print one hood per lane and keep each with its lane (the lane number is in the file name). '
+                 'L1 and L4 are the same; L2 and L3 lower half the tongue under the skirt mount', fontsize=11)
     fig.tight_layout(); fig.savefig(os.path.join(IMG, 'hoods_L1_to_L4.png')); plt.close(fig)
 
 
 def fig_epdm():
-    """Where the EPDM goes on the hood rim and under the tray (L4, hood seen from above)."""
-    g = lane(4)
+    """Where the EPDM goes on the hood rim (L3, which also has the two mount-corner pieces; hood seen from above)."""
+    door = 3
+    g = lane(door)
     fig = plt.figure(figsize=(12, 9), dpi=130)
     ax = fig.add_axes([0.2, 0.02, 0.6, 0.86], projection='3d')
     hood = g('BT-H20_hood'); draw(ax, hood, C['hood'], alpha=0.45)
     rim = g('EPDM_3x3_rim_compressed'); draw(ax, rim, C['epdm'])
     red = (0.85, 0.1, 0.1); got = {}
-    for nm in ('EPDM_3x1_seam_strip_L', 'EPDM_3x1_seam_strip_R', 'EPDM_seam_end_left', 'EPDM_seam_end_right',
-               'EPDM_rib_notch_rear_right'):
-        t = g(nm)
-        if t is not None: draw(ax, t, red); got[nm] = t
+    for p in sorted(glob.glob(os.path.join(KIT, f'L{door}_EPDM_mount_*.stl'))):
+        t = load_stl(p); draw(ax, t, red); got[os.path.basename(p)] = t
     frame(ax, np.vstack([hood.reshape(-1, 3)] + [t.reshape(-1, 3) for t in got.values()]), pad=3)
     ax.set_box_aspect((1, 1, 1), zoom=1.3)
     ax.view_init(elev=38, azim=-62)
-    m = lambda *n: np.vstack([got[k].reshape(-1, 3) for k in n if k in got]).mean(0)
     p = rim.reshape(-1, 3)
-    items = [(p[np.argmin(p[:, 0])], '3x3 EPDM along every wall top\n(about 0.21 m per lane);\n3x1 on each vertical step face', (0.12, 0.55)),
-             (m('EPDM_seam_end_left'), '3x1 patch, 13 mm, upright\non the trigger window side\n(one each side)', (0.13, 0.85)),
-             (m('EPDM_seam_end_right'), '3x1 patch, 13 mm, upright\non the other window side', (0.86, 0.85)),
-             (m('EPDM_3x1_seam_strip_R'), '3x1 strips under the tray\nfront edge, either side of\nthe window (not across it)', (0.88, 0.58)),
-             (m('EPDM_rib_notch_rear_right'), '3x3 plug, about 5 mm,\npushed into the rib notch\n(rear right)', (0.86, 0.22))]
+    tongue = p[np.argmax(p[:, 2])]
+    items = [(p[np.argmin(p[:, 0])], '3x3 EPDM along every wall top,\nover the two screw bosses too\n(about 0.3 m per lane)', (0.12, 0.55)),
+             (tongue, 'Tongue tops: two 3x3 layers stacked;\n3x1 on the two step faces where the\ntongue rises in front of the tray', (0.86, 0.85))]
+    if got:
+        q = np.vstack([t.reshape(-1, 3) for t in got.values()]).mean(0)
+        items.append((q, '3x1 pieces, about 3.5 mm, pressed into\nthe skirt-mount / rail corners\nbefore the hood goes up (L2, L3)', (0.86, 0.25)))
     annotate_2d(fig, ax, items)
-    fig.suptitle('EPDM: black goes on the hood rim, red is stuck to the tray before the hood goes up\n'
-                 '(L4 shown; L1 also gets two 3x3 plugs over the retainer flange edges)', fontsize=13)
+    fig.suptitle('EPDM: black goes on the hood rim, red is pressed into the skirt-mount corners first\n'
+                 '(L3 shown; L2 is its mirror; L1 and L4 have no red pieces)', fontsize=13)
     fig.savefig(os.path.join(IMG, 'epdm_placement.png')); plt.close(fig)
 
 

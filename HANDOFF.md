@@ -2,7 +2,14 @@
 
 Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6, its comparison with the original ChatGPT conversation. Earlier handoffs are kept in [docs/history/](docs/history/): the [R3 repo handoff](docs/history/HANDOFF_R3_2026-12-06.md) and the [consolidated R3 handoff](docs/history/Engineering_Handoff_R3_consolidated_2026-12-06.md). Their requirements, test data and safety constraints still apply. Their ordering of next steps is replaced below.
 
-## Read this first: R5 re-cut for the LDO tray (2026-12-11)
+## Read this first: R5 hoods ready to print (2026-12-12)
+**The owner asked to assume the current gauge fits** (rear wall on the cross-rib, jogged around the three holes; tongue 3 mm lower). The hoods, gauge and TPU seals are final for printing, and [`print/`](print/) is rebuilt for them.
+- **Lead port:** moved to (29.0, 189.0) so the BT-H21 lip clears the right screw boss by 2.26 mm.
+- **Checks (CAD):** all four lanes sealed at 0° and 7°.
+- **Physically tested:** only the gauges, for insert positions and flat walls. The hoods themselves are untested.
+- **L1:** still needs the AFC board's real position.
+
+## R5 re-cut for the LDO tray (2026-12-11)
 **CAD only. The hoods are re-cut to the LDO moulded tray, modelled from the owner's measurements (not a scan).** See [revisions/R5 › LDO re-cut](revisions/R5/README.md#ldo-re-cut-2026-12-11-current).
 - **Tray model** (`geom5.LDO`):
   - Flat underside at Z 57, no lip or seam, 2.5 mm end wall up to the rail tab.

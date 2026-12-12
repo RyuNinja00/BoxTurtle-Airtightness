@@ -35,6 +35,12 @@ Changes from the owner's photo:
   - Behind the middle hole the bar is only 2.6 mm deep: the 2.4 mm wall fits with about 0.17 mm to spare, and the 3 mm strip overhangs about 0.2 mm each side.
   - The screw inserts are on the rib, so the bosses are part of the wall. Their tops are at rim height and the 3×3 strip runs over them; the M3x20s clamp through it, with no hard stop, so tighten snug only.
   - The hood is now 89.3 × 59 × 28.2 mm, 19.9 cm³; the gauge is 9.1 cm³. All four lanes are re-checked: sealed at 0° and 7°, with clearances unchanged.
+- **Ready to print (later on 2026-12-12, owner: assume the rib gauge fits):**
+  - The lead port moved 1.5 mm −X and 0.8 mm +Y, to (29.0, 189.0), so the BT-H21 grommet's top lip clears the right screw boss by 2.26 mm (it was 0.64 mm). The PTFE grommet's lip clears by 18.7 mm.
+  - The bottom flanges clear every part under the floor; only the PTFE tube passes through its own grommet.
+  - `check5.py` now records both lip clearances. The TPU print files are unchanged; only their placement moved.
+  - The checks were rerun on all four lanes: sealed at 0° and 7°, with clearances unchanged.
+  - [`print/`](../../print/) is rebuilt for this design (STLs, pictures, guide); BT-H24 is removed from it.
 - **Rear-wall towers (superseded the same day by the rib seat above):** the rear wall (Y 174–176.4) lands on ribs over only about 20 % of its length in the printed-tray cross-hatch, which the owner's old gauge showed matches the real tray. Behind Y 177.5 the tray model now uses that lattice (`LDO['lattice_y']`), and the rear wall's rim follows it.
   - Towers rise into each cell the wall crosses, 0.5 mm off the ribs, at most 6 mm above the flat rim (top Z 61.2).
   - They follow the tray alone, so the V1-CAD AFC board doesn't pull L1's wall down.
