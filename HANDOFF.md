@@ -7,7 +7,7 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 - **Lead port:** moved to (29.0, 189.0) so the BT-H21 lip clears the right screw boss by 2.26 mm.
 - **Checks (CAD):** all four lanes sealed at 0° and 7°.
 - **Physically tested:** only the gauges, for insert positions and flat walls. The hoods themselves are untested.
-- **L1:** still needs the AFC board's real position.
+- **L1:** the owner is moving the AFC-Lite board out from under L1 (2026-12-12). With it gone (`AFC_MOVED=1`, the default) L1 checks clean like L4: nearest part 0.62 mm, bracket 1.12 mm, sealed at 0° and 7°. No hood change was needed; L1 and L4 were already the same shape.
 
 ## R5 re-cut for the LDO tray (2026-12-11)
 **CAD only. The hoods are re-cut to the LDO moulded tray, modelled from the owner's measurements (not a scan).** See [revisions/R5 › LDO re-cut](revisions/R5/README.md#ldo-re-cut-2026-12-11-current).
@@ -21,7 +21,7 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
   - Two M3x20 go up into the tray inserts (the boss tops are the hard stop). The retainer post, BT-H24, the rail jacks, the seam strips, the patches and the rib-notch plug are gone.
   - The bracket and its bolt are inside and untouched, 1.1 mm clear.
 - **Leak trace (CAD):** sealed at 0° and 7° on all four lanes with the full kit: 3×3 rim, 3×1 step faces (required), grommets and screws. L2/L3 also need a 3×1 piece at the centre skirt mount-to-rail corner.
-- **L1 blocker:** the V1 CAD puts the AFC-Lite board under L1's right half, inside the hood. Confirm where the board really is before fitting L1.
+- **L1 blocker (resolved 2026-12-12):** the V1 CAD put the AFC-Lite board under L1's right half, inside the hood. The owner is moving the board.
 - **Not checked:** the LDO lattice-boss positions. The printed tray's boss holes, used as stand-ins, sit under the rear and side rims; the gauge will show it.
 - **Fusion (2026-12-11):** the LDO-cut parts replace the old R5 meshes in the owner's "Box Turtle AirTight" design, in the R5 Lane L1–L4 components and the rim gauge (hidden). They're placed with the same 180° turn. Imported but **not saved**; the owner saves when ready.
 - **Gauge test and adjustment (2026-12-12, physically tested: gauge only):** the webbed gauge screws into the inserts and the holes line up, so the inserts are confirmed. The side walls and end-wall segments sit on flat walls. At the owner's request, the outer outline moved 1.5 mm −X (bosses and tongue unchanged; the tray model's pockets moved with it), and the tongue front wall moved back 1 mm to Y 236 (1.5 mm off the panel, clear of the blue skirt bracket). The front-face strip is dropped. L2/L3 gain a second 3×1 piece where the front wall crosses the centre mount's end. All four lanes trace sealed at 0° and 7°, and the arm first touches at 10.25°. The owner's printed-tray-cut gauge fitted with its towers in the cross-hatch, so the rear wall (which crosses cells over about 80 % of its length in that lattice) now has towers cut to it, with 3×1 EPDM on their faces. All four lanes are re-checked: sealed at 0° and 7°. Still open: the bracket-side rear corner, flat per the owner's photo although the lattice suggests cells; the next gauge print checks it.
@@ -82,7 +82,7 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
    - **Hood:** then print one BT-H20 and fit it powered off: unplug the PTFE at the extruder inlet and the lead connectors, remove the black wire anchors and re-route the harness below the floor, then fit the hood with 2 × M3x20 into the tray inserts. Leave the switch bracket and its bolt alone.
    - **After fitting:** cycle the trigger by hand, check the switch and the LED, load and unload filament, then flashlight test and humidity A/B against the step 2 baseline.
    - If the hood can't be used, fall back to the R4 BT-S10 blade + wire-slot putty.
-6. **Physical facts still missing.** The space under the hood floor for the re-routed harness. **L1: where the AFC board sits** (in the V1 CAD it is inside the L1 hood). The LDO lattice-boss positions near the rim.
+6. **Physical facts still missing.** The space under the hood floor for the re-routed harness. **L1:** the AFC board is being moved by the owner (in the V1 CAD it is inside the L1 hood). The LDO lattice-boss positions near the rim.
 7. **Design only for proven paths (Phase 3).**
    - **Hood:** R5 BT-H20 meets the earlier requirements (pass-throughs, compliant gasket, a mount that loads the seal toward the tray, front and rear clearances). Re-cut the rim if the gauge shows the LDO tray differs.
    - **Slots and ends:** commercial 2020 slot covers and end caps where those paths leak.

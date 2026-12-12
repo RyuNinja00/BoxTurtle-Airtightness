@@ -67,7 +67,7 @@ Changes from the owner's photo:
 ### Per lane
 | Lane | V1 lane | Hood | Extra |
 |---|---|---|---|
-| L1 | 4 | Same as L4 | **Clashes with the AFC-Lite board where the V1 CAD puts it** (board, PCB, TMC2209s and header at X 28.6–56.9, Y 174–197.6, Z 37–55). In that position the bracket can't be enclosed without touching it. Don't fit L1 until the board's real position is confirmed (the owner's photo shows it elsewhere) |
+| L1 | 4 | Same as L4 | **The owner is moving the AFC-Lite board** out from under L1 (2026-12-12). It used to clash: board, PCB, TMC2209s and header at X 28.6–56.9, Y 174–197.6, Z 37–55. L1 is now checked without it (`AFC_MOVED=1`, the default) and clears like L4. `AFC_MOVED=0` restores the V1-CAD board |
 | L2 | 3 | Tongue top lowered 2 mm (66.2) under the centre skirt mount, left half | Two 3×1 EPDM pieces (about 3.5 mm): one at the mount end over the front wall (X ≈ 8.5), and one pressed into the mount-to-rail corner over the left tongue wall |
 | L3 | 2 | Same, right half | Same two pieces: the mount end over the front wall (X ≈ 21.8) and the right tongue wall |
 | L4 | 1 | Standard | None. The rim gauge BT-H20G is cut for this lane |
@@ -80,7 +80,7 @@ The mount piece closes a sliver channel (about 0.25 mm) that the mount's chamfer
 | Leak, full kit, 0° and 7° | sealed | sealed | sealed | sealed |
 | Without the 3×1 step-face strips | open (tongue corner at the end wall) | open | open | open |
 | Without the front-face 3×1 | sealed | sealed | sealed | sealed |
-| Static parts (excl. boss seats) | **0.0: AFC board** | 0.49 | 0.49 | 0.38 (tray just outside the boss seats) |
+| Static parts (excl. boss seats) | 0.62 (AFC board moved) | 0.62 | 0.62 | 0.38 (tray just outside the boss seats) |
 | Switch bracket and bolt | (board in the box) | 1.12 | 1.12 | 1.12 |
 | Trigger 0° / 7° / swept 0–10° | 2.38 / 2.38 / 0.12 | same | same | same |
 | PTFE (CAD route) | 1.02 | 1.02 | 1.02 | 1.02 |
@@ -99,7 +99,6 @@ Clearances are in mm. "Hood only" and "+ EPDM" stay open through the screw holes
 - **Measurements that would firm up the model:**
   - whether the rear wall (Y 174–176.4) sits on a continuous flat rib, or crosses lattice cells;
   - boss positions in the strip Y 172–178 and along the side walls;
-  - the AFC board's position under L1.
 
 
 ---

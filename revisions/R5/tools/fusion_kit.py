@@ -37,7 +37,7 @@ def rim_strip(sfx):
 
 
 DOOR_DESC = {1: 'left end from the door, AFC side', 2: 'second from left', 3: 'third from left', 4: 'right end from the door'}
-VARIANT = {1: 'standard; clashes with the AFC-Lite board where the V1 CAD puts it', 2: 'tongue lowered under the enclosure skirt mount',
+VARIANT = {1: 'standard (AFC-Lite board moved out from under L1)', 2: 'tongue lowered under the enclosure skirt mount',
            3: 'tongue lowered under the enclosure skirt mount', 4: 'standard'}
 
 

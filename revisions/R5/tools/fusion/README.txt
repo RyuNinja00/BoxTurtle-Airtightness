@@ -24,8 +24,8 @@ COMPONENTS AND BODIES (mm)
   BoxTurtle Enclosure BTE V1.0                     official enclosure (carries its own simplified BoxTurtle copy:
                                                    hide its "Lanes"/"Extrusions" if they double up)
   R5 Lane L1..L4                                   per lane, L1 = left end standing at the door (AFC side):
-     BT-H20 hood L<n> (ABS)                        LDO cut (2026-12-11): L1 and L4 are standard (L1 clashes with the AFC
-                                                   board where the V1 CAD puts it), L2/L3 lower the tongue under the skirt mount
+     BT-H20 hood L<n> (ABS)                        LDO cut: L1 and L4 are the same (the owner moves the AFC
+                                                   board out from under L1), L2/L3 lower the tongue under the skirt mount
      BT-H21 lead grommet half +Y / -Y (TPU)        orange, in the lead port (1.4 mm channels shown)
      BT-H22 PTFE grommet A / B (TPU)               orange, in the PTFE port
      EPDM 3x3 rim strip, compressed (marker)       black, shows where the 3x3 strip sits (3x1 step strips not drawn)
