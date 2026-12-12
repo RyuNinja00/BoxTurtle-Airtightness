@@ -23,7 +23,7 @@ Lane-local R2 coordinates (V1 lane 1, lane centre X 15, front face Y 230, unders
 | Switch bracket and bolt | Owner photo (~33 mm back); CAD retainer | The V1 CAD retainer and its M3x8 + washer, bolt at (38.0, 197.0), 33 mm from the front face. Untouched |
 
 ### What changed on the hood (BT-H20, all lanes)
-- **Outline:** 89.3 × 63 × 31.2 mm, 22.8 cm³ (about 24 g ABS).
+- **Outline:** 89.3 × 63 × 31.2 mm, 23.3–23.4 cm³ (about 25 g ABS).
   - **Spans both pockets.** The bracket hangs under the right pocket, so no wall can cross that open pocket mouth. The pockets become part of the hood volume, which is fine because they're closed to the chamber.
   - **Side walls** (2.4 mm) are centred on the outer pocket-wall bottoms, X −29.67…−27.27 and 57.27…59.67. That leaves 0.65 mm to the next lane's hood.
   - **Rear wall** at Y 174.0–176.4, behind the inserts and the tray through-holes.
@@ -33,7 +33,7 @@ Lane-local R2 coordinates (V1 lane 1, lane centre X 15, front face Y 230, unders
   - Outside the slot the front gap doesn't reach the chamber (solid end wall, closed pockets), so it doesn't need closing.
   - This also keeps the end lanes clear of the enclosure's side skirt mounts, which fill the front corners below the rail.
   - The arm reaches Y 230.9 at 7° (233.75 at 10°), so the tongue has to reach under the rail.
-- **Mounting:** two Ø9 bosses with M3x20 SHCS from below into the tray's own inserts. The head sits in a counterbore (Z 37–42), the shank runs 15 mm through the boss, and 5 mm goes into the insert. The boss tops bear on the tray: a hard stop that sets the gasket gap.
+- **Mounting:** two Ø9 bosses, each tied to the rear wall by a 6 mm web (added 2026-12-12; top at rim height, no EPDM on it), with M3x20 SHCS from below into the tray's own inserts. The head sits in a counterbore (Z 37–42), the shank runs 15 mm through the boss, and 5 mm goes into the insert. The boss tops bear on the tray: a hard stop that sets the gasket gap.
   - The R5 retainer post, the BT-H24 washer and the front rail jacks are gone.
 - **Removed sealing aids:** the seam strips, the seam-end patches and the rib-notch plug (the LDO tray has no seam, lip or rib notch), and L1's retainer plugs.
 - **Unchanged:** the floor (Z 37–39), the PTFE port and BT-H22, the lead port at (30.5, 188.2) and BT-H21, and the 3×1 EPDM on the step faces and the front face.
@@ -67,7 +67,7 @@ Clearances are in mm. "Hood only" and "+ EPDM" stay open through the screw holes
 - **Lattice bosses:** the LDO boss positions aren't measured. As a stand-in, the check lists the printed tray's 4.5–7 mm boss holes the strip would cross. They are (6.8, 174.5) under the rear rim, and (−24.7, 178.2) and (54.7, 182.1 / 212.1) at the side walls. On the flat LDO underside these may not exist. **Check them with the gauge.**
 
 ### Gauge and next physical checks
-- **Gauge:** print BT-H20G (PLA, 89 × 63 × 26.2 mm, 10.7 cm³): the wall band and both insert bosses above Z 42. Screw it up into the two inserts under L4 (2 × M3x20). It should pull up flat with an even 1.8 mm gap all round and no contact with the bracket.
+- **Gauge:** print BT-H20G (PLA, 89 × 63 × 26.2 mm, 11.2 cm³): the wall band and both insert bosses above Z 42, with the bosses webbed to the rear wall. **The 2026-12-11 gauge file had the bosses as loose tubes (not joined to the walls); reprint from the 2026-12-12 file.** Screw it up into the two inserts under L4 (2 × M3x20). It should pull up flat with an even 1.8 mm gap all round and no contact with the bracket.
   - The strip must land on flat underside everywhere, with no boss holes under it.
   - The side walls must sit on the pocket wall bottoms.
   - The tongue walls must sit beside the slot on the end wall.

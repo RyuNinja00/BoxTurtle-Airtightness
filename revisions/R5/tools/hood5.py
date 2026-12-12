@@ -37,7 +37,7 @@ STEP_FOAM = 1.0              # 3 mm wide x 1 mm EPDM on the vertical step faces 
 OPEN_MIN = 1.0               # narrowest step the rim top may form
 UNDER = L['under']           # flat LDO underside
 INSERTS = [tuple(c) for c in L['inserts']]
-BOSS = dict(r=4.5, clr=1.7, cbore=3.1, z_cb=42.0, z_top=UNDER)   # M3x20 SHCS from below: head in the counterbore, 15 mm
+BOSS = dict(r=4.5, clr=1.7, cbore=3.1, z_cb=42.0, z_top=UNDER, web=6.0)   # web: rib to the rear wall, top at the rim height   # M3x20 SHCS from below: head in the counterbore, 15 mm
 # through the boss, 5 mm into the insert; the boss top bears on the tray (hard stop that sets the 1.8 mm gasket gap)
 # Front tongue: only the slot needs closing in front of the tray (the end wall is solid and the pockets are closed), so the
 # tall front wall to the rail spans just the slot, with its side walls on the end-wall bottom either side of the slot.
@@ -139,6 +139,10 @@ def build(r):
     wp = ((X - WIRE_PORT['c'][0]) / WIRE_PORT['ax']) ** 2 + ((Y - WIRE_PORT['c'][1]) / WIRE_PORT['ay']) ** 2 <= 1
     for m in (port, wp):
         m &= inner; b[m] = np.nan; t[m] = np.nan
+    # webs tying each insert boss to the rear wall (without them the gauge's bosses print as loose tubes)
+    for (cx, cy) in INSERTS:
+        m = (np.abs(X - cx) <= BOSS['web'] / 2) & (Y >= YO[0] + WALL - 0.25) & (Y <= cy) & inside_o
+        b[m] = Z_BOT; t[m] = UNDER - GAP
     # insert bosses (the switch bracket and its bolt are inside the hood and untouched)
     for (cx, cy) in INSERTS:
         R = np.hypot(X - cx, Y - cy)
