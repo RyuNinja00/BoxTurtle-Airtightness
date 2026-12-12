@@ -3,8 +3,8 @@ Current R5 and R4 parts first, then the historical R2+R3 list. **Nothing has bee
 
 | Part | Status | Per lane / system |
 |---|---|---|
-| **BT-H20G R5 rim gauge, PLA** (LDO cut 2026-12-11: wall band + insert bosses, 10.7 cm³) | **Print first**: screw it into L4's inserts to check the rim on the real LDO tray ([R5](../revisions/R5/README.md#ldo-re-cut-2026-12-11-current)) | 1 (one lane) |
-| **BT-H20 R5 lane trigger hoods L1–L4, ABS/ASA** (LDO cut; one per lane, door view left to right; 89.3 × 63 × 31.2 mm, 22.7–22.8 cm³; L1 blocked by the AFC board as placed in the V1 CAD) | Modeled and CAD-checked per lane; print after the gauge fits | 1 of each |
+| **BT-H20G R5 rim gauge, PLA** (LDO cut, 2026-12-12 file: wall band + insert bosses webbed to the rear wall, 11.2 cm³) | **Print first**: screw it into L4's inserts to check the rim on the real LDO tray ([R5](../revisions/R5/README.md#ldo-re-cut-2026-12-11-current)) | 1 (one lane) |
+| **BT-H20 R5 lane trigger hoods L1–L4, ABS/ASA** (LDO cut; one per lane, door view left to right; 89.3 × 63 × 31.2 mm, 23.3–23.4 cm³; L1 blocked by the AFC board as placed in the V1 CAD) | Modeled and CAD-checked per lane; print after the gauge fits | 1 of each |
 | **BT-H21 R5 lead grommet half, TPU** (5 channels; 1.2 / 1.4 / 1.6 mm wire sizes) | Modeled; pick the size from the wire OD | 2 / 8 |
 | **BT-H22 R5 PTFE grommet halves A + B, TPU** (3.9 mm bore) | Modeled | 1 pair / 4 pairs |
 | ~~BT-H24 R5 post washer, TPU~~ | Dropped with the LDO re-cut (no retainer post) | 0 |

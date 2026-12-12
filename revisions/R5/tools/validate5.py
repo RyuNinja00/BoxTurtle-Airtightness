@@ -11,7 +11,7 @@ import geom5 as g, hood5 as h
 def reimport(fn):
     import trimesh
     m = trimesh.load(fn, force='mesh', process=True)
-    return dict(triangles=int(len(m.faces)), watertight=bool(m.is_watertight), winding_consistent=bool(m.is_winding_consistent),
+    return dict(triangles=int(len(m.faces)), bodies=len(m.split(only_watertight=False)), watertight=bool(m.is_watertight), winding_consistent=bool(m.is_winding_consistent),
                 genus=int(round(1 - m.euler_number / 2)) if m.is_watertight else None, volume_mm3=round(float(m.volume), 1),
                 extents_mm=[round(float(v), 2) for v in m.extents], sha256=hashlib.sha256(open(fn, 'rb').read()).hexdigest())
 
@@ -52,7 +52,7 @@ def main():
     json.dump(out, open('validation.json', 'w'), indent=1)
     for k, v in lanes.items():
         print(k, {n: r['sealed'] for n, r in v['leak'].items() if 'full kit (' in n}, v['fit']['static_parts_excl_insert_boss_seats_mm'])
-    for k, v in stls.items(): print(k, v['watertight'], v['volume_mm3'], v['extents_mm'])
+    for k, v in stls.items(): print(k, v['bodies'], v['watertight'], v['volume_mm3'], v['extents_mm'])
 
 
 if __name__ == '__main__':

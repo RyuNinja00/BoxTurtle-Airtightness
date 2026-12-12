@@ -1,6 +1,6 @@
 {
  "revision": "R5, LDO re-cut (2026-12-11)",
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "status": "CAD only; nothing printed, fitted or physically tested",
  "lane_naming": "L1..L4 left to right standing at the enclosure door = V1 STEP lanes 4..1",
  "tray_source": "LDO injection-moulded tray modelled from owner measurements (geom5.LDO): flat underside at Z 57, 33.73 mm slot for the blue block (joints, LED lead notch and block-to-rail gap treated as open), 22.0 mm open-bottom pockets 29.5 mm back from the 2.5 mm end wall and 30.0 mm deep (closed to the chamber), no front lip or seam; through-holes, slot rear edge and leg top surface taken from the upstream printed-tray STL. Pockets assumed centred in the legs (3.07 mm wall bottoms). Not a scan.",
@@ -62,7 +62,8 @@
    "clr": 1.7,
    "cbore": 3.1,
    "z_cb": 42.0,
-   "z_top": 57.0
+   "z_top": 57.0,
+   "web": 6.0
   },
   "removed": [
    "retainer post + BT-H24 washer",
@@ -151,14 +152,14 @@
     "trigger_angle_first_touching_hood_deg": 11.5
    },
    "rim_landing": {
-    "rim_pixels": 7880,
-    "on_solid_underside": 7880,
+    "rim_pixels": 8424,
+    "on_solid_underside": 8424,
     "min_rim_to_opening_mm": 0.62,
     "rim_to_insert_mm": [
-     4.88,
-     4.88
+     2.18,
+     2.18
     ],
-    "rim_to_bracket_bolt_hole_mm": 17.41,
+    "rim_to_bracket_bolt_hole_mm": 15.36,
     "printed_tray_boss_holes_crossed (not confirmed on LDO)": [
      {
       "c": [
@@ -361,14 +362,14 @@
     "trigger_angle_first_touching_hood_deg": 11.5
    },
    "rim_landing": {
-    "rim_pixels": 7880,
-    "on_solid_underside": 7880,
+    "rim_pixels": 8424,
+    "on_solid_underside": 8424,
     "min_rim_to_opening_mm": 0.62,
     "rim_to_insert_mm": [
-     4.88,
-     4.88
+     2.18,
+     2.18
     ],
-    "rim_to_bracket_bolt_hole_mm": 17.41,
+    "rim_to_bracket_bolt_hole_mm": 15.36,
     "printed_tray_boss_holes_crossed (not confirmed on LDO)": [
      {
       "c": [
@@ -573,14 +574,14 @@
     "trigger_angle_first_touching_hood_deg": 11.5
    },
    "rim_landing": {
-    "rim_pixels": 7880,
-    "on_solid_underside": 7880,
+    "rim_pixels": 8424,
+    "on_solid_underside": 8424,
     "min_rim_to_opening_mm": 0.62,
     "rim_to_insert_mm": [
-     4.88,
-     4.88
+     2.18,
+     2.18
     ],
-    "rim_to_bracket_bolt_hole_mm": 17.41,
+    "rim_to_bracket_bolt_hole_mm": 15.36,
     "printed_tray_boss_holes_crossed (not confirmed on LDO)": [
      {
       "c": [
@@ -785,14 +786,14 @@
     "trigger_angle_first_touching_hood_deg": 11.5
    },
    "rim_landing": {
-    "rim_pixels": 7880,
-    "on_solid_underside": 7880,
+    "rim_pixels": 8424,
+    "on_solid_underside": 8424,
     "min_rim_to_opening_mm": 0.62,
     "rim_to_insert_mm": [
-     4.88,
-     4.88
+     2.18,
+     2.18
     ],
-    "rim_to_bracket_bolt_hole_mm": 17.41,
+    "rim_to_bracket_bolt_hole_mm": 15.36,
     "printed_tray_boss_holes_crossed (not confirmed on LDO)": [
      {
       "c": [
@@ -927,9 +928,9 @@
  },
  "mesh_reports": {
   "BT-H20G_rim_gauge_PLA_mesh.json": {
-   "triangles": 14012,
+   "triangles": 14568,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 10722.6,
+   "volume_mm3": 11171.4,
    "tube_floor_point": [
     14.04,
     203.26,
@@ -985,9 +986,9 @@
    ]
   },
   "BT-H20_L1_trigger_hood_ABS_mesh.json": {
-   "triangles": 86284,
+   "triangles": 86296,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 22811.2,
+   "volume_mm3": 23362.0,
    "tube_floor_point": [
     14.04,
     203.26,
@@ -1043,9 +1044,9 @@
    ]
   },
   "BT-H20_L2_trigger_hood_ABS_mesh.json": {
-   "triangles": 86304,
+   "triangles": 86316,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 22741.2,
+   "volume_mm3": 23292.0,
    "tube_floor_point": [
     14.04,
     203.26,
@@ -1101,9 +1102,9 @@
    ]
   },
   "BT-H20_L3_trigger_hood_ABS_mesh.json": {
-   "triangles": 86304,
+   "triangles": 86316,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 22741.2,
+   "volume_mm3": 23292.0,
    "tube_floor_point": [
     14.04,
     203.26,
@@ -1159,9 +1160,9 @@
    ]
   },
   "BT-H20_L4_trigger_hood_ABS_mesh.json": {
-   "triangles": 86284,
+   "triangles": 86296,
    "unpaired_or_dup_edges": 0,
-   "volume_mm3": 22811.2,
+   "volume_mm3": 23362.0,
    "tube_floor_point": [
     14.04,
     203.26,
@@ -1278,72 +1279,78 @@
  },
  "stl_reimport": {
   "BT-H20G_rim_gauge_PLA_print.stl": {
-   "triangles": 14012,
+   "triangles": 14568,
+   "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
-   "genus": 1,
-   "volume_mm3": 10722.6,
+   "genus": 3,
+   "volume_mm3": 11171.4,
    "extents_mm": [
     89.0,
     63.0,
     26.2
    ],
-   "sha256": "a38f4f6f0dc9af411cfed3585c0b323dfaa2dfc1dcec332aff96c47763eb37a5"
+   "sha256": "9bf0eddb477adcd08fc4ff0a9a354c87d9c1337bde46d109cb67c9bcd8763ede"
   },
   "BT-H20_L1_trigger_hood_ABS_print.stl": {
-   "triangles": 86284,
+   "triangles": 86296,
+   "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 4,
-   "volume_mm3": 22811.2,
+   "volume_mm3": 23362.0,
    "extents_mm": [
     89.0,
     63.0,
     31.2
    ],
-   "sha256": "b6c3f6561e61ac2b869ee87433693c7cb64d913eaf1215272fd5791a271f6380"
+   "sha256": "b338ed9cce112c40c00421f4d54eb21192818214b356993bf96b29280e2f271a"
   },
   "BT-H20_L2_trigger_hood_ABS_print.stl": {
-   "triangles": 86304,
+   "triangles": 86316,
+   "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 4,
-   "volume_mm3": 22741.2,
+   "volume_mm3": 23292.0,
    "extents_mm": [
     89.0,
     63.0,
     31.2
    ],
-   "sha256": "9688261dea951ce646ae2561bb8705e1920e85fb1a99d99138919b1373bd7f8d"
+   "sha256": "cad1bb189aeaebc3fae442f343147d2a40b8827b20628708b51b6c5652e206e5"
   },
   "BT-H20_L3_trigger_hood_ABS_print.stl": {
-   "triangles": 86304,
+   "triangles": 86316,
+   "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 4,
-   "volume_mm3": 22741.2,
+   "volume_mm3": 23292.0,
    "extents_mm": [
     89.0,
     63.0,
     31.2
    ],
-   "sha256": "769c256b4d2863160e167756859dec734a47392fba72d4e176070e374b491383"
+   "sha256": "7aa489fdbad8c2c6792512082a99f5302f3ab24fd8f1117584193f8d09841604"
   },
   "BT-H20_L4_trigger_hood_ABS_print.stl": {
-   "triangles": 86284,
+   "triangles": 86296,
+   "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 4,
-   "volume_mm3": 22811.2,
+   "volume_mm3": 23362.0,
    "extents_mm": [
     89.0,
     63.0,
     31.2
    ],
-   "sha256": "bd1e6b283e2dcf37ea60d1d3d9d8478db048172f2739ace8ed71abf08b1a4936"
+   "sha256": "1eb458b342d510fcf8ae9f6c70d1768112df4ab17adc73a79183132cb89d414b"
   },
   "BT-H21_lead_grommet_half_w1.2_TPU_print.stl": {
    "triangles": 19622,
+   "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 0,
@@ -1357,6 +1364,7 @@
   },
   "BT-H21_lead_grommet_half_w1.4_TPU_print.stl": {
    "triangles": 19958,
+   "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 0,
@@ -1370,6 +1378,7 @@
   },
   "BT-H21_lead_grommet_half_w1.6_TPU_print.stl": {
    "triangles": 20350,
+   "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 0,
@@ -1383,6 +1392,7 @@
   },
   "BT-H22_ptfe_grommet_A_TPU_print.stl": {
    "triangles": 18140,
+   "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 0,
@@ -1396,6 +1406,7 @@
   },
   "BT-H22_ptfe_grommet_B_TPU_print.stl": {
    "triangles": 18140,
+   "bodies": 1,
    "watertight": true,
    "winding_consistent": true,
    "genus": 0,
