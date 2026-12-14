@@ -1,0 +1,38 @@
+{
+ "slots_per_cartridge": 343,
+ "spool_centre_YZ": [
+  138.72,
+  168.21
+ ],
+ "parts": {
+  "BT-D01_desiccant_cartridge": {
+   "volume_cm3": 28.96,
+   "print_bbox_mm": [
+    64.0,
+    68.0,
+    84.0
+   ],
+   "valid": true
+  },
+  "BT-D02_cartridge_rail": {
+   "volume_cm3": 9.41,
+   "print_bbox_mm": [
+    84.0,
+    14.5,
+    18.0
+   ],
+   "valid": true
+  },
+  "BT-D03_refill_cap": {
+   "volume_cm3": 11.14,
+   "print_bbox_mm": [
+    58.0,
+    50.0,
+    10.0
+   ],
+   "valid": true
+  }
+ },
+ "cavity_cm3": 170.6,
+ "profile_area_mm2": 2608.9
+}

@@ -61,3 +61,10 @@ Release gates: actual molded-tray fit, full mechanism motion and return, skirt/P
   - **TPU parts:** BT-H21, BT-H22 and BT-H24 are separate heightfields normal to their split faces. Saddle points are removed before meshing, and every STL reimports watertight.
   - **Ports:** in the leak trace the grommets fill the ports. Their interference fits are design values only.
   - **Reproducibility:** a clean `run_r5.sh` rerun reproduced every result.
+
+## D1 desiccant cartridges (2026-12-14)
+- **Reference:** official enclosure STEP `BTE V1.0.step` (ArmoredTurtle/BoxTurtle-Enclosure @b01329d, CAD.zip SHA-256 752a3a59…), meshed part by part with OCP (`revisions/D1/tools/bte_mesh.py`, 620 leaf parts, door excluded because it is modelled swung open).
+- **Spool envelope:** 200 mm spool solved tangent to the front tyre and rear roller: centre Y 138.7, Z 168.2; its rear rim meets the rear panel, so 200 mm is the enclosure's limit. Width 80 mm (roller shaft).
+- **Checks, all four lanes (`revisions/D1/validation.json`):** no interference with any enclosure or BoxTurtle part (nearest: back rib 0.5 mm from the rear panel by design; L4 cap 2.0 mm from the corner post); spool radial clearance 26.2 mm; the spool can be lifted 31.5 mm before touching; lift-off and the first 15 mm forward are free; a 2D (Y–Z, lane-projected) removal path to the door exists with obstacles grown 6 mm all round (not 8 mm).
+- **Exports:** all STLs watertight; print STEPs and the L1 assembly STEP re-import as valid solids with matching volumes.
+- **Not done:** no print, no fit, no humidity data. Bead size unmeasured (1.4 mm slots assumed adequate; test cup provided). Dryer port airflow with a cartridge 26 mm below a live rear port not assessed.

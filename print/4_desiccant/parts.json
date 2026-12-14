@@ -1,0 +1,66 @@
+{
+ "kit": "D1 desiccant cartridges",
+ "parts": [
+  {
+   "file": "BT-D01T_slot_test_cup_ABS.stl",
+   "qty": 1,
+   "material": "ABS or ASA",
+   "size_mm": [
+    24.0,
+    24.0,
+    22.0
+   ],
+   "bed_contact_mm2": 576.0,
+   "volume_cm3": 2.84,
+   "mass_g_solid": 3.0,
+   "note": "print first: shake your beads in it"
+  },
+  {
+   "file": "BT-D02_cartridge_rail_ABS.stl",
+   "qty": 4,
+   "material": "ABS or ASA",
+   "size_mm": [
+    84.0,
+    14.5,
+    18.0
+   ],
+   "bed_contact_mm2": 1218.0,
+   "volume_cm3": 9.41,
+   "mass_g_solid": 9.8,
+   "note": "one per cartridge, 2 x M3x8 BHCS + roll-in T-nuts"
+  },
+  {
+   "file": "BT-D01_desiccant_cartridge_ABS.stl",
+   "qty": 4,
+   "material": "ABS or ASA",
+   "size_mm": [
+    64.0,
+    68.0,
+    84.0
+   ],
+   "bed_contact_mm2": 2745.0,
+   "volume_cm3": 28.96,
+   "mass_g_solid": 30.1,
+   "note": "closed end down, no supports"
+  },
+  {
+   "file": "BT-D03_refill_cap_ABS.stl",
+   "qty": 4,
+   "material": "ABS or ASA",
+   "size_mm": [
+    58.0,
+    50.0,
+    10.0
+   ],
+   "bed_contact_mm2": 2594.0,
+   "volume_cm3": 11.14,
+   "mass_g_solid": 11.6,
+   "note": "flange down"
+  }
+ ],
+ "total_mass_g_ABS": 209.0,
+ "min_bed_mm": [
+  84.0,
+  68.0
+ ]
+}
