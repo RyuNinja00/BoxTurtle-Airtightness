@@ -3,6 +3,10 @@ Current R5 and R4 parts first, then the historical R2+R3 list. **Only R5 rim gau
 
 | Part | Status | Per lane / system |
 |---|---|---|
+| **BT-D01 D1 desiccant cartridge, ABS/ASA** (meshed, 84 × 64 × 50 mm body, 170.6 cm³ inside, 1.4 mm slots; hangs from the rear top extrusion behind each lane) | **Modeled, CAD-checked against the enclosure STEP; not printed** ([D1](../revisions/D1/README.md), `print/4_desiccant/`) | 1 / 4 |
+| **BT-D02 D1 cartridge rail, ABS/ASA** (U-channel on the rear top extrusion's front slot, 2 × M3x8 BHCS + M3 roll-in T-nuts) | Modeled; check the slot is free on the real enclosure | 1 / 4 |
+| **BT-D03 D1 refill cap, ABS/ASA** (snap-in plug) | Modeled | 1 / 4 |
+| **BT-D01T D1 slot test cup** (bead retention) | Print first | 1 |
 | **BT-H20G R5 rim gauge, PLA** (LDO cut, final: wall band on the cross-rib with the jog around the three holes, insert bosses in the wall, lowered tongue, 9.1 cm³) | Test fit under L4 before the hoods (earlier versions printed and fitted; this one assumed to fit). Screw it into L4's inserts to check the rim on the real LDO tray ([R5](../revisions/R5/README.md#current-design-ldo-moulded-tray-2026-12-12)) | 1 (one lane) |
 | **BT-H20 R5 lane trigger hoods L1–L4, ABS/ASA** (LDO cut; one per lane, door view left to right; 89.3 × 59 × 28.2 mm, 19.9 cm³; L1 needs the AFC-Lite board moved out from under it, which the owner is doing) | **Ready to print** (`print/2_hoods_ABS/`); CAD-checked per lane; the final gauge is assumed to fit | 1 of each |
 | **BT-H21 R5 lead grommet half, TPU** (5 channels; 1.2 / 1.4 / 1.6 mm wire sizes) | Modeled; pick the size from the wire OD | 2 / 8 |

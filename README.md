@@ -4,6 +4,8 @@
 
 > **New in R5:** the [lane trigger hood](revisions/R5/README.md) (BT-H20), one printed box per lane under the trigger area, cut for the LDO moulded tray. Its rim seals on flat tray underside: on the outer pocket walls, and on the cross-rib with a jog around the three tray holes. A front tongue closes the slot toward the rail, and two M3x20 go into the tray's own heat-set inserts. Split TPU grommets seal the PTFE tube and the switch/LED leads, and the gaskets are 3×3 and 3×1 mm EPDM strip. In the CAD leak trace all four lanes are sealed at 0° and 7°. The owner's gauge prints confirmed the insert positions and flat walls; the hoods themselves are untested.
 >
+> **New (2026-12-14): [D1 desiccant cartridges](revisions/D1/README.md)**, four meshed bead cartridges that hang from the rear top extrusion, clear of the spools. CAD only; print kit in [`print/4_desiccant/`](print/4_desiccant/README.md).
+>
 > **Printing it:** the [print kit](print/README.md) has every printable STL sorted by step and material, plus a picture guide to what to print and how the parts go together.
 
 > **R4:** the [trigger-arm channel seal](revisions/R4/README.md). A drop-in saddle blade (BT-S10: chamfered, no disassembly or adhesive, 0.4 / 0.6 mm clearance variants) plus putty in the wire slot cuts the modelled bay-to-chamber opening per lane from 139–170 mm² to about 55–90 mm².
@@ -34,6 +36,7 @@ Current direction is **R5** (BT-H20 hood, gauge first), with **R4** (BT-S10 blad
 | R3 | [revisions/R3](revisions/R3/README.md) | Rail plugs, lane caps, penetration investigation |
 | R4 | [revisions/R4](revisions/R4/README.md) | Trigger-arm channel seal BT-S10 + wire-slot putty; voxel min-cut analysis pipeline |
 | R5 | [revisions/R5](revisions/R5/README.md) | Lane trigger hood BT-H20 + rim gauge BT-H20G; tray-following rim, PTFE/lead ports, leak trace |
+| D1 | [revisions/D1](revisions/D1/README.md) | Meshed desiccant cartridges BT-D01 on rails BT-D02 under the rear top extrusion, refill cap BT-D03; checked against the enclosure STEP |
 
 ![R2 actual CAD preview](revisions/R2/CAD_preview.png)
 

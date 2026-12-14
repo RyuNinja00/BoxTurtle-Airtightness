@@ -15,6 +15,7 @@ Design details, measurements and the leak analysis are in [revisions/R5/README.m
 | [`1_test_first/`](1_test_first/) | `BT-H20G_rim_gauge_PLA.stl`: the hood's wall band and screw bosses only, for a test fit | PLA |
 | [`2_hoods_ABS/`](2_hoods_ABS/) | `BT-H20_L1_hood_ABS.stl` … `BT-H20_L4_hood_ABS.stl`: one per lane | ABS or ASA |
 | [`3_TPU_seals/`](3_TPU_seals/) | Lead grommet halves BT-H21 (3 wire sizes), PTFE grommet halves BT-H22 A and B | TPU 95A or softer |
+| [`4_desiccant/`](4_desiccant/README.md) | D1 meshed desiccant cartridges (BT-D01), rails (BT-D02), refill caps (BT-D03) and a bead slot test cup: a separate job with its own guide | ABS or ASA |
 | [`images/`](images/) | The pictures in this guide | |
 
 All STLs are in millimetres and already in print orientation: load them and slice, no rotating or supports needed.

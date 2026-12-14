@@ -1,0 +1,244 @@
+{
+ "frame": "BTE V1.0 STEP frame, mm",
+ "spool_centre_YZ": [
+  138.72,
+  168.21
+ ],
+ "lanes": {
+  "L1": {
+   "static": {
+    "cart": {
+     "min_clearance_mm": 0.5,
+     "nearest_part": "rear:1",
+     "penetrates": []
+    },
+    "rail": {
+     "min_clearance_mm": 0.0,
+     "nearest_part": "360mm 2020 (2):1",
+     "penetrates": []
+    },
+    "cap": {
+     "min_clearance_mm": 2.5,
+     "nearest_part": "rear:1",
+     "penetrates": []
+    },
+    "cart_to_rail_min_mm": 0.0,
+    "cart_in_rail": false
+   },
+   "spool": {
+    "cart": {
+     "radial_clearance_mm": 26.2,
+     "spool_can_lift_mm": 31.5
+    },
+    "cap": {
+     "radial_clearance_mm": 28.0,
+     "spool_can_lift_mm": 33.5
+    },
+    "rail": {
+     "radial_clearance_mm": 80.0,
+     "spool_can_lift_mm": 98.7
+    },
+    "neighbour_spool_overlap_x": false
+   },
+   "removal": {
+    "lift_off_free": true,
+    "slide_15mm_free": true,
+    "path_with_0mm_all_round": true,
+    "path_with_2mm_all_round": true,
+    "path_with_4mm_all_round": true,
+    "path_with_6mm_all_round": true,
+    "path_with_8mm_all_round": false,
+    "path_with_10mm_all_round": false,
+    "path_with_12mm_all_round": false,
+    "removal_possible": true,
+    "removal_margin_mm": 6
+   }
+  },
+  "L2": {
+   "static": {
+    "cart": {
+     "min_clearance_mm": 0.5,
+     "nearest_part": "rear:1",
+     "penetrates": []
+    },
+    "rail": {
+     "min_clearance_mm": 0.0,
+     "nearest_part": "360mm 2020 (2):1",
+     "penetrates": []
+    },
+    "cap": {
+     "min_clearance_mm": 2.5,
+     "nearest_part": "rear:1",
+     "penetrates": []
+    },
+    "cart_to_rail_min_mm": 0.0,
+    "cart_in_rail": false
+   },
+   "spool": {
+    "cart": {
+     "radial_clearance_mm": 26.2,
+     "spool_can_lift_mm": 31.5
+    },
+    "cap": {
+     "radial_clearance_mm": 28.0,
+     "spool_can_lift_mm": 33.5
+    },
+    "rail": {
+     "radial_clearance_mm": 80.0,
+     "spool_can_lift_mm": 98.7
+    },
+    "neighbour_spool_overlap_x": false
+   },
+   "removal": {
+    "lift_off_free": true,
+    "slide_15mm_free": true,
+    "path_with_0mm_all_round": true,
+    "path_with_2mm_all_round": true,
+    "path_with_4mm_all_round": true,
+    "path_with_6mm_all_round": true,
+    "path_with_8mm_all_round": false,
+    "path_with_10mm_all_round": false,
+    "path_with_12mm_all_round": false,
+    "removal_possible": true,
+    "removal_margin_mm": 6
+   }
+  },
+  "L3": {
+   "static": {
+    "cart": {
+     "min_clearance_mm": 0.5,
+     "nearest_part": "rear:1",
+     "penetrates": []
+    },
+    "rail": {
+     "min_clearance_mm": 0.0,
+     "nearest_part": "360mm 2020 (2):1",
+     "penetrates": []
+    },
+    "cap": {
+     "min_clearance_mm": 2.5,
+     "nearest_part": "rear:1",
+     "penetrates": []
+    },
+    "cart_to_rail_min_mm": 0.0,
+    "cart_in_rail": false
+   },
+   "spool": {
+    "cart": {
+     "radial_clearance_mm": 26.2,
+     "spool_can_lift_mm": 31.5
+    },
+    "cap": {
+     "radial_clearance_mm": 28.0,
+     "spool_can_lift_mm": 33.5
+    },
+    "rail": {
+     "radial_clearance_mm": 80.0,
+     "spool_can_lift_mm": 98.7
+    },
+    "neighbour_spool_overlap_x": false
+   },
+   "removal": {
+    "lift_off_free": true,
+    "slide_15mm_free": true,
+    "path_with_0mm_all_round": true,
+    "path_with_2mm_all_round": true,
+    "path_with_4mm_all_round": true,
+    "path_with_6mm_all_round": true,
+    "path_with_8mm_all_round": false,
+    "path_with_10mm_all_round": false,
+    "path_with_12mm_all_round": false,
+    "removal_possible": true,
+    "removal_margin_mm": 6
+   }
+  },
+  "L4": {
+   "static": {
+    "cart": {
+     "min_clearance_mm": 0.5,
+     "nearest_part": "rear:1",
+     "penetrates": []
+    },
+    "rail": {
+     "min_clearance_mm": 0.0,
+     "nearest_part": "360mm 2020 (2):1",
+     "penetrates": []
+    },
+    "cap": {
+     "min_clearance_mm": 2.0,
+     "nearest_part": "360mm 2020 (1):1",
+     "penetrates": []
+    },
+    "cart_to_rail_min_mm": 0.0,
+    "cart_in_rail": false
+   },
+   "spool": {
+    "cart": {
+     "radial_clearance_mm": 26.2,
+     "spool_can_lift_mm": 31.5
+    },
+    "cap": {
+     "radial_clearance_mm": 28.0,
+     "spool_can_lift_mm": 33.5
+    },
+    "rail": {
+     "radial_clearance_mm": 80.0,
+     "spool_can_lift_mm": 98.7
+    },
+    "neighbour_spool_overlap_x": false
+   },
+   "removal": {
+    "lift_off_free": true,
+    "slide_15mm_free": true,
+    "path_with_0mm_all_round": true,
+    "path_with_2mm_all_round": true,
+    "path_with_4mm_all_round": true,
+    "path_with_6mm_all_round": true,
+    "path_with_8mm_all_round": false,
+    "path_with_10mm_all_round": false,
+    "path_with_12mm_all_round": false,
+    "removal_possible": true,
+    "removal_margin_mm": 6
+   }
+  }
+ },
+ "rear_dryer_ports": [
+  {
+   "port_X": [
+    1.5,
+    94.5
+   ],
+   "port_Y": [
+    169.7,
+    218.7
+   ],
+   "covered_fraction": 0.78,
+   "gap_below_port_mm": 26.0
+  },
+  {
+   "port_X": [
+    103.5,
+    196.5
+   ],
+   "port_Y": [
+    169.7,
+    218.7
+   ],
+   "covered_fraction": 0.78,
+   "gap_below_port_mm": 26.0
+  },
+  {
+   "port_X": [
+    205.5,
+    298.5
+   ],
+   "port_Y": [
+    169.7,
+    218.7
+   ],
+   "covered_fraction": 0.78,
+   "gap_below_port_mm": 26.0
+  }
+ ],
+ "cavity_cm3": 170.6
+}

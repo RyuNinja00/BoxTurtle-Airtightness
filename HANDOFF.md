@@ -1,4 +1,4 @@
-# Engineering handoff — 2026-12-12 (R5 hoods ready to print)
+# Engineering handoff — 2026-12-14 (R5 hoods ready to print; D1 desiccant cartridges modelled)
 
 Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6, its comparison with the original ChatGPT conversation. Earlier handoffs are kept in [docs/history/](docs/history/): the [R3 repo handoff](docs/history/HANDOFF_R3_2026-12-06.md) and the [consolidated R3 handoff](docs/history/Engineering_Handoff_R3_consolidated_2026-12-06.md). Their requirements, test data and safety constraints still apply. Their ordering of next steps is replaced below.
 
@@ -21,7 +21,12 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
   - **Untested:** the hoods, the grommets, and any leak or humidity result with hoods fitted.
 - **L1:** the owner is moving the AFC-Lite board out from under L1. With it gone, L1 checks like L4; the board's old position in the V1 CAD is kept behind `AFC_MOVED=0`.
 - **Fusion:** the owner's "Box Turtle AirTight" design holds R5 parts from an **earlier** revision (with towers, before the tongue lowering and the cross-rib rear wall). It is **unsaved**. Re-sync from the current kit before saving; never touch "PolyBox Frame assembly".
-- **Repository:** everything is on `main`, with `MANIFEST.sha256` regenerated. The printed-tray cut is archived in `revisions/R5/archive_printed_tray_cut/`.
+- **D1 desiccant cartridges (2026-12-14, CAD only):** four identical meshed cartridges (BT-D01) hang from rails (BT-D02) on the rear top extrusion's front T-slot, one behind each lane, in the rear top corner that spools never use. Details in [revisions/D1](revisions/D1/README.md); print kit in [`print/4_desiccant/`](print/4_desiccant/README.md).
+  - **Checked against the enclosure STEP:** no interference; 26.2 mm from a 200 mm spool, which can still be lifted 31.5 mm; lift-off 4.5 mm; a way out over the spools through the door with 6 mm all round.
+  - **Capacity:** 170.6 cm³ each (about 110–125 g of 3A beads); the existing 249 g half-fills all four.
+  - **Refill:** snap-in cap BT-D03. Regenerate the beads outside the ABS cartridge.
+  - **Unknowns:** bead size (1.4 mm slots; print the test cup BT-D01T first), and which dryer ports are live (cartridges sit 26 mm under the rear port rings).
+- **Repository:** R5 is on `main`; D1 is on branch `d1-desiccant-cartridges` (PR), with `MANIFEST.sha256` regenerated. The printed-tray cut is archived in `revisions/R5/archive_printed_tray_cut/`.
 
 ## Next work, ordered
 1. **Print and fit one lane (L4), powered off.** Follow [print/README.md](print/README.md):
@@ -33,17 +38,18 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
       - the rear end of the bracket-side wall sits flat;
       - the tongue clears the front skirt bracket.
    4. Then cycle the trigger by hand, check the switch and the LED, and load and unload filament.
-2. **Flashlight and humidity checks with the hood on.** Run a dark-room flashlight test, then the humidity A/B against a baseline (step 4).
+2. **Flashlight and humidity checks with the hood on.** Run a dark-room flashlight test, then the humidity A/B against a baseline (step 5).
 3. **Re-sync Fusion** from the current kit (`fusion_kit.py` → parts folder on the owner's PC), then save when the owner says so.
-4. **Instrument and baseline (Phase 0–1, can run in parallel).**
+4. **Desiccant cartridges (D1), can run in parallel with step 1.** Print the slot test cup and check your beads stay in. Then print one rail, cartridge and cap, and fit it behind L4 following [print/4_desiccant/README.md](print/4_desiccant/README.md): rail into the rear top extrusion's front slot, hang it, roll and respool the spool, lift a spool and take the cartridge out over the spools. Then make the other three. Use them as the "desiccant" in the step 5 baselines.
+5. **Instrument and baseline (Phase 0–1, can run in parallel).**
    - **Sensors and scale:** two logged digital RH/T sensors (inside and room) and a 0.01 g scale for the sieves. Record the panel material, thickness and inside dimensions.
    - **Exchange rate:** measure the no-desiccant exchange rate k (closed, powered off; then powered with bay fans running; log fan state and the PolyDryer configuration).
    - **Steady state:** at least 24 h with desiccant. Weigh the sieves before and after.
    - **Side tests:** a sieve jar test, and a dryer A/B (running / connected but off / removed with ports sealed).
    - **Desiccant:** regenerate the sieves (confirm by mass loss) and spread them thin. Stop if the target is met.
-5. **Leak localisation (Phase 2).** Flashlight, then slight positive pressure through a dryer port with smoke or incense at the seams, door corners, extrusion ends and tray notches. Seal one suspect at a time and measure Δk or Δg/day.
-6. **Roll out to all four lanes** once L4 passes, then one supervised powered lane (switch, feed, unload, respool, cooling) before four-lane use.
-7. **Only if needed:** commercial 2020 slot covers and end caps, then BT-S06/BT-S07 (dryer ducts, door corners), as ranked by step 5. If the hood can't be used, fall back to the R4 BT-S10 blade plus wire-slot putty.
+6. **Leak localisation (Phase 2).** Flashlight, then slight positive pressure through a dryer port with smoke or incense at the seams, door corners, extrusion ends and tray notches. Seal one suspect at a time and measure Δk or Δg/day.
+7. **Roll out to all four lanes** once L4 passes, then one supervised powered lane (switch, feed, unload, respool, cooling) before four-lane use.
+8. **Only if needed:** commercial 2020 slot covers and end caps, then BT-S06/BT-S07 (dryer ducts, door corners), as ranked by step 6. If the hood can't be used, fall back to the R4 BT-S10 blade plus wire-slot putty.
 
 ## Constraints (unchanged)
 - **Machine:** V1 (not V1.1), four lanes, LDO injection-moulded trays, official gasketed enclosure, existing respoolers, extruders and switches.
@@ -67,6 +73,7 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 - **Humidity data:** Test C (2.04 → 2.21 g/m³) is within sensor noise. The target needs roughly a 1.2–3× better desiccant-to-leak ratio (review §3).
 
 ## Starting files
+- **D1 cartridges:** `revisions/D1/tools/run_d1.sh` (about 3 min: fetches the enclosure CAD at a pinned commit, rebuilds and re-checks); dimensions in `d1params.py`. Uses the enclosure STEP's own frame (door at −Y, L1 at the left).
 - **Print kit:** `print/` (STLs, pictures, guide). Regenerate with `revisions/R5/tools/make_print_kit.py`.
 - **R5 pipeline:** `revisions/R5/tools/run_r5.sh` (needs the R4 caches and a BTE STEP cache; about 20 min), then `validate5.py`.
   - `geom5.py`: the LDO tray model (`LDO`), `TRAY_MODEL`, `AFC_MOVED`.
@@ -80,5 +87,6 @@ Read [docs/REVIEW-2026-12-06.md](docs/REVIEW-2026-12-06.md) first, including §6
 - **Coordinates:** R2 frame, lane-local for V1 lane 1. The enclosure STEP holds the BoxTurtle turned 180° about Z through (150, 120).
 
 ## Open questions for the owner
+- Desiccant bead size (for the D1 slot width), and which PolyDryer ports are connected (front or rear row, which column).
 - Panel material and inside dimensions (enclosure volume).
 - After the first fit: does the screw-clamped strip compress evenly, and does the tongue clear the skirt bracket on L2/L3 as well as L4?
